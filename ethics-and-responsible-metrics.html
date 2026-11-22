@@ -20,8 +20,8 @@
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"/>
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
 <script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="libs/vis-9.1.0/vis-network.min.css" rel="stylesheet"/>
 <script src="libs/vis-9.1.0/vis-network.min.js"></script><script src="libs/visNetwork-binding-2.1.4/visNetwork.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet"/>
@@ -323,10 +323,10 @@
 <span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">authors</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Rows: 30
 #&gt; Columns: 4
-#&gt; $ id             &lt;chr&gt; "https://openalex.org/A5052318349", "https://openalex.o…
-#&gt; $ display_name   &lt;chr&gt; "Massimo Barbieri", "Chengzhi Zhang", "Malgorzata Lagis…
-#&gt; $ works_count    &lt;int&gt; 89, 278, 479, 52, 70, 54, 84, 348, 280, 79, 72, 51, 110…
-#&gt; $ cited_by_count &lt;int&gt; 173, 2752, 9305, 1148, 1, 4932, 325, 7644, 11417, 104, …</code></pre>
+#&gt; $ id             &lt;chr&gt; "https://openalex.org/A5052369892", "https://openalex.o…
+#&gt; $ display_name   &lt;chr&gt; "Wei Hua Zhou", "А. Н. Либкинд", "Lauren Lanahan", "Fra…
+#&gt; $ works_count    &lt;int&gt; 284, 59, 75, 395, 107, 408, 53, 86, 144, 204, 74, 66, 7…
+#&gt; $ cited_by_count &lt;int&gt; 4151, 271, 1324, 40, 483, 7081, 136, 674, 2061, 1, 1816…</code></pre>
 </div>
 <div class="section level3" id="fetching-works-and-computing-self-citations" number="3.4.2">
 <h3>
@@ -869,10 +869,10 @@
 <div class="inline-table"><table class="gt_table" data-quarto-bootstrap="false" data-quarto-disable-processing="false">
 <thead>
 <tr class="gt_heading">
-<td class="gt_heading gt_title gt_font_normal" colspan="5" style="">Self-citation rates among sampled scientometrics authors</td>
+<td class="gt_heading gt_title gt_font_normal" colspan="7" style="">Self-citation rates among sampled scientometrics authors</td>
 </tr>
 <tr class="gt_heading">
-<td class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" colspan="5" style="">Based on references in up to 50 recent works per author</td>
+<td class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" colspan="7" style="">Based on references in up to 50 recent works per author</td>
 </tr>
 <tr class="gt_col_headings">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" colspan="1" id="author_name" rowspan="1" scope="col">Author</th>
@@ -880,78 +880,91 @@
 <th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="total_references" rowspan="1" scope="col">Total references</th>
 <th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="self_references" rowspan="1" scope="col">Self-references</th>
 <th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="self_cite_rate" rowspan="1" scope="col">Self-citation rate</th>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="total_citations" rowspan="1" scope="col">total_citations</th>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="self_citations" rowspan="1" scope="col">self_citations</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr>
-<td class="gt_row gt_left" headers="author_name">Manuel Escabias</td>
-<td class="gt_row gt_right" headers="n_works">24</td>
-<td class="gt_row gt_right" headers="total_references">744</td>
-<td class="gt_row gt_right" headers="self_references">20</td>
-<td class="gt_row gt_right" headers="self_cite_rate">2.7%</td>
+<td class="gt_row gt_left" headers="author_name">George W. Chacko</td>
+<td class="gt_row gt_right" headers="n_works">43</td>
+<td class="gt_row gt_right" headers="total_references">1165</td>
+<td class="gt_row gt_right" headers="self_references">65</td>
+<td class="gt_row gt_right" headers="self_cite_rate">5.6%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Enrique Orduña‐Malea</td>
-<td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">971</td>
-<td class="gt_row gt_right" headers="self_references">20</td>
+<td class="gt_row gt_left" headers="author_name">Jennifer Tetzlaff</td>
+<td class="gt_row gt_right" headers="n_works">18</td>
+<td class="gt_row gt_right" headers="total_references">1057</td>
+<td class="gt_row gt_right" headers="self_references">27</td>
+<td class="gt_row gt_right" headers="self_cite_rate">2.6%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="author_name">Mehmet Boyraz</td>
+<td class="gt_row gt_right" headers="n_works">45</td>
+<td class="gt_row gt_right" headers="total_references">857</td>
+<td class="gt_row gt_right" headers="self_references">18</td>
 <td class="gt_row gt_right" headers="self_cite_rate">2.1%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Frank Hernández-García</td>
+<td class="gt_row gt_left" headers="author_name">Khaled Moustafa</td>
 <td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">592</td>
-<td class="gt_row gt_right" headers="self_references">11</td>
-<td class="gt_row gt_right" headers="self_cite_rate">1.9%</td>
+<td class="gt_row gt_right" headers="total_references">915</td>
+<td class="gt_row gt_right" headers="self_references">15</td>
+<td class="gt_row gt_right" headers="self_cite_rate">1.6%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Mirelys Puerta-Díaz</td>
+<td class="gt_row gt_left" headers="author_name">Adrián A. Díaz‐Faes</td>
 <td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">496</td>
-<td class="gt_row gt_right" headers="self_references">7</td>
-<td class="gt_row gt_right" headers="self_cite_rate">1.4%</td>
+<td class="gt_row gt_right" headers="total_references">1199</td>
+<td class="gt_row gt_right" headers="self_references">13</td>
+<td class="gt_row gt_right" headers="self_cite_rate">1.1%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Maryam Shekofteh</td>
-<td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">917</td>
-<td class="gt_row gt_right" headers="self_references">9</td>
-<td class="gt_row gt_right" headers="self_cite_rate">1.0%</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="author_name">Ming Liu</td>
+<td class="gt_row gt_left" headers="author_name">Catalina Martínez</td>
 <td class="gt_row gt_right" headers="n_works">22</td>
-<td class="gt_row gt_right" headers="total_references">599</td>
-<td class="gt_row gt_right" headers="self_references">5</td>
-<td class="gt_row gt_right" headers="self_cite_rate">0.8%</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="author_name">Andrei-Flavius Radu</td>
-<td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">5404</td>
-<td class="gt_row gt_right" headers="self_references">34</td>
+<td class="gt_row gt_right" headers="total_references">1110</td>
+<td class="gt_row gt_right" headers="self_references">7</td>
 <td class="gt_row gt_right" headers="self_cite_rate">0.6%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Wei William Wang</td>
+<td class="gt_row gt_left" headers="author_name">Ramakanth R. Yakkanti</td>
 <td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">1985</td>
-<td class="gt_row gt_right" headers="self_references">8</td>
-<td class="gt_row gt_right" headers="self_cite_rate">0.4%</td>
+<td class="gt_row gt_right" headers="total_references">1391</td>
+<td class="gt_row gt_right" headers="self_references">3</td>
+<td class="gt_row gt_right" headers="self_cite_rate">0.2%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Yixin Chen</td>
-<td class="gt_row gt_right" headers="n_works">44</td>
-<td class="gt_row gt_right" headers="total_references">1994</td>
-<td class="gt_row gt_right" headers="self_references">8</td>
-<td class="gt_row gt_right" headers="self_cite_rate">0.4%</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="author_name">Juergen Wastl</td>
-<td class="gt_row gt_right" headers="n_works">8</td>
-<td class="gt_row gt_right" headers="total_references">24</td>
+<td class="gt_row gt_left" headers="author_name">Françoise Gouzi</td>
+<td class="gt_row gt_right" headers="n_works">26</td>
+<td class="gt_row gt_right" headers="total_references">29</td>
 <td class="gt_row gt_right" headers="self_references">0</td>
 <td class="gt_row gt_right" headers="self_cite_rate">0.0%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="author_name">Keith J. Sweeney</td>
+<td class="gt_row gt_right" headers="n_works">21</td>
+<td class="gt_row gt_right" headers="total_references">420</td>
+<td class="gt_row gt_right" headers="self_references">0</td>
+<td class="gt_row gt_right" headers="self_cite_rate">0.0%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 </tr>
 </tbody>
 </table></div>
@@ -1142,21 +1155,21 @@ Figure 3.2: Self-citation rates by author, sorted from highest to lowest.
 #&gt;  [1] gt_1.4.0        tidytext_0.4.3  glue_1.8.1      openalexR_3.1.2
 #&gt;  [5] lubridate_1.9.5 forcats_1.0.1   stringr_1.6.0   dplyr_1.2.1    
 #&gt;  [9] purrr_1.2.2     readr_2.2.0     tidyr_1.3.2     tibble_3.3.1   
-#&gt; [13] ggplot2_4.0.3   tidyverse_2.0.0
+#&gt; [13] ggplot2_4.0.4   tidyverse_2.0.0
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
 #&gt;  [1] gtable_0.3.6       xfun_0.62          bslib_0.12.0       lattice_0.22-9    
 #&gt;  [5] tzdb_0.5.0         vctrs_0.7.3        tools_4.6.1        generics_0.1.4    
 #&gt;  [9] curl_8.1.0         janeaustenr_1.0.0  pkgconfig_2.0.3    tokenizers_0.3.0  
-#&gt; [13] Matrix_1.7-5       RColorBrewer_1.1-3 S7_0.2.2           lifecycle_1.0.5   
+#&gt; [13] Matrix_1.7-5       RColorBrewer_1.1-3 S7_1.0.0           lifecycle_1.0.5   
 #&gt; [17] compiler_4.6.1     farver_2.1.2       SnowballC_0.7.1    htmltools_0.5.9   
-#&gt; [21] sass_0.4.10        yaml_2.3.12        pillar_1.11.1      jquerylib_0.1.4   
+#&gt; [21] sass_0.5.0         yaml_2.3.12        pillar_1.11.1      jquerylib_0.1.4   
 #&gt; [25] cachem_1.1.0       viridis_0.6.5      stopwords_2.3      tidyselect_1.2.1  
 #&gt; [29] digest_0.6.39      stringi_1.8.9      bookdown_0.48      labeling_0.4.3    
 #&gt; [33] rprojroot_2.1.1    fastmap_1.2.0      grid_4.6.1         here_1.0.2        
 #&gt; [37] cli_3.6.6          magrittr_2.0.5     utf8_1.2.6         withr_3.0.3       
 #&gt; [41] scales_1.4.0       timechange_0.4.0   rmarkdown_2.32     httr_1.4.9        
-#&gt; [45] otel_0.2.0         gridExtra_2.3.1    hms_1.1.4          memoise_2.0.1     
+#&gt; [45] otel_0.3.0         gridExtra_2.3.1    hms_1.1.4          memoise_2.0.1     
 #&gt; [49] evaluate_1.0.5     knitr_1.52         viridisLite_0.4.3  rlang_1.3.0       
 #&gt; [53] Rcpp_1.1.2         downlit_0.4.5      xml2_1.6.0         rstudioapi_0.19.0 
 #&gt; [57] jsonlite_2.0.0     R6_2.6.1           fs_2.1.0</code></pre>

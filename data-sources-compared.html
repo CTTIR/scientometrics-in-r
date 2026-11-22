@@ -20,8 +20,8 @@
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"/>
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
 <script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="libs/vis-9.1.0/vis-network.min.css" rel="stylesheet"/>
 <script src="libs/vis-9.1.0/vis-network.min.js"></script><script src="libs/visNetwork-binding-2.1.4/visNetwork.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet"/>
@@ -285,9 +285,9 @@
 #&gt; $ doi          &lt;chr&gt; "https://doi.org/10.1016/j.joi.2017.08.007", "https://doi…
 #&gt; $ source       &lt;chr&gt; "OpenAlex", "OpenAlex", "OpenAlex", "OpenAlex", "OpenAlex…
 #&gt; $ title        &lt;chr&gt; "bibliometrix : An R-tool for comprehensive science mappi…
-#&gt; $ year         &lt;int&gt; 2017, 2005, 2015, 2021, 2006, 1955, 2021, 2022
-#&gt; $ cited_by     &lt;int&gt; 20080, 12197, 3331, 2592, 2480, 2456, 1135, 1313
-#&gt; $ has_abstract &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, TRUE, TRUE
+#&gt; $ year         &lt;int&gt; 2017, 2005, 2015, 1955, 2006, 2021, 2021, 2022
+#&gt; $ cited_by     &lt;int&gt; 22850, 13774, 4009, 3109, 2906, 2844, 1254, 1448
+#&gt; $ has_abstract &lt;lgl&gt; FALSE, TRUE, FALSE, TRUE, FALSE, FALSE, TRUE, TRUE
 #&gt; $ type         &lt;chr&gt; "article", "article", "article", "article", "article", "a…</code></pre>
 </div>
 <div class="section level3" id="fetching-from-crossref" number="4.4.3">
@@ -320,7 +320,7 @@
 #&gt; $ source       &lt;chr&gt; "Crossref", "Crossref", "Crossref", "Crossref", "Crossref…
 #&gt; $ title        &lt;chr&gt; "Bibliometrics: The Leiden Manifesto for research metrics…
 #&gt; $ year         &lt;int&gt; 2015, 2005, 2006, 2017, 1955, 2021, 2021
-#&gt; $ cited_by     &lt;int&gt; 2317, 8946, 1930, 14800, 1845, 824, 1964
+#&gt; $ cited_by     &lt;int&gt; 2328, 8968, 1935, 14950, 1852, 839, 1976
 #&gt; $ has_abstract &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE
 #&gt; $ type         &lt;chr&gt; "journal-article", "journal-article", "journal-article", …</code></pre>
 </div>
@@ -831,8 +831,8 @@
 <td class="gt_row gt_left" headers="short_doi">10.1016/j.joi.2017.08.007</td>
 <td class="gt_row gt_right" headers="OpenAlex_year">2017</td>
 <td class="gt_row gt_right" headers="Crossref_year">2017</td>
-<td class="gt_row gt_right" headers="OpenAlex_cited_by">20080</td>
-<td class="gt_row gt_right" headers="Crossref_cited_by">14800</td>
+<td class="gt_row gt_right" headers="OpenAlex_cited_by">22850</td>
+<td class="gt_row gt_right" headers="Crossref_cited_by">14950</td>
 <td class="gt_row gt_center" headers="OpenAlex_has_abstract">FALSE</td>
 <td class="gt_row gt_center" headers="Crossref_has_abstract">FALSE</td>
 <td class="gt_row gt_left" headers="OpenAlex_type">article</td>
@@ -842,8 +842,8 @@
 <td class="gt_row gt_left" headers="short_doi">10.1073/pnas.0507655102</td>
 <td class="gt_row gt_right" headers="OpenAlex_year">2005</td>
 <td class="gt_row gt_right" headers="Crossref_year">2005</td>
-<td class="gt_row gt_right" headers="OpenAlex_cited_by">12197</td>
-<td class="gt_row gt_right" headers="Crossref_cited_by">8946</td>
+<td class="gt_row gt_right" headers="OpenAlex_cited_by">13774</td>
+<td class="gt_row gt_right" headers="Crossref_cited_by">8968</td>
 <td class="gt_row gt_center" headers="OpenAlex_has_abstract">TRUE</td>
 <td class="gt_row gt_center" headers="Crossref_has_abstract">TRUE</td>
 <td class="gt_row gt_left" headers="OpenAlex_type">article</td>
@@ -853,30 +853,8 @@
 <td class="gt_row gt_left" headers="short_doi">10.1038/520429a</td>
 <td class="gt_row gt_right" headers="OpenAlex_year">2015</td>
 <td class="gt_row gt_right" headers="Crossref_year">2015</td>
-<td class="gt_row gt_right" headers="OpenAlex_cited_by">3331</td>
-<td class="gt_row gt_right" headers="Crossref_cited_by">2317</td>
-<td class="gt_row gt_center" headers="OpenAlex_has_abstract">FALSE</td>
-<td class="gt_row gt_center" headers="Crossref_has_abstract">FALSE</td>
-<td class="gt_row gt_left" headers="OpenAlex_type">article</td>
-<td class="gt_row gt_left" headers="Crossref_type">journal-article</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="short_doi">10.1007/s11192-021-03948-5</td>
-<td class="gt_row gt_right" headers="OpenAlex_year">2021</td>
-<td class="gt_row gt_right" headers="Crossref_year">2021</td>
-<td class="gt_row gt_right" headers="OpenAlex_cited_by">2592</td>
-<td class="gt_row gt_right" headers="Crossref_cited_by">1964</td>
-<td class="gt_row gt_center" headers="OpenAlex_has_abstract">FALSE</td>
-<td class="gt_row gt_center" headers="Crossref_has_abstract">FALSE</td>
-<td class="gt_row gt_left" headers="OpenAlex_type">article</td>
-<td class="gt_row gt_left" headers="Crossref_type">journal-article</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="short_doi">10.1007/s11192-006-0144-7</td>
-<td class="gt_row gt_right" headers="OpenAlex_year">2006</td>
-<td class="gt_row gt_right" headers="Crossref_year">2006</td>
-<td class="gt_row gt_right" headers="OpenAlex_cited_by">2480</td>
-<td class="gt_row gt_right" headers="Crossref_cited_by">1930</td>
+<td class="gt_row gt_right" headers="OpenAlex_cited_by">4009</td>
+<td class="gt_row gt_right" headers="Crossref_cited_by">2328</td>
 <td class="gt_row gt_center" headers="OpenAlex_has_abstract">FALSE</td>
 <td class="gt_row gt_center" headers="Crossref_has_abstract">FALSE</td>
 <td class="gt_row gt_left" headers="OpenAlex_type">article</td>
@@ -886,9 +864,31 @@
 <td class="gt_row gt_left" headers="short_doi">10.1126/science.122.3159.108</td>
 <td class="gt_row gt_right" headers="OpenAlex_year">1955</td>
 <td class="gt_row gt_right" headers="Crossref_year">1955</td>
-<td class="gt_row gt_right" headers="OpenAlex_cited_by">2456</td>
-<td class="gt_row gt_right" headers="Crossref_cited_by">1845</td>
+<td class="gt_row gt_right" headers="OpenAlex_cited_by">3109</td>
+<td class="gt_row gt_right" headers="Crossref_cited_by">1852</td>
 <td class="gt_row gt_center" headers="OpenAlex_has_abstract">TRUE</td>
+<td class="gt_row gt_center" headers="Crossref_has_abstract">FALSE</td>
+<td class="gt_row gt_left" headers="OpenAlex_type">article</td>
+<td class="gt_row gt_left" headers="Crossref_type">journal-article</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="short_doi">10.1007/s11192-006-0144-7</td>
+<td class="gt_row gt_right" headers="OpenAlex_year">2006</td>
+<td class="gt_row gt_right" headers="Crossref_year">2006</td>
+<td class="gt_row gt_right" headers="OpenAlex_cited_by">2906</td>
+<td class="gt_row gt_right" headers="Crossref_cited_by">1935</td>
+<td class="gt_row gt_center" headers="OpenAlex_has_abstract">FALSE</td>
+<td class="gt_row gt_center" headers="Crossref_has_abstract">FALSE</td>
+<td class="gt_row gt_left" headers="OpenAlex_type">article</td>
+<td class="gt_row gt_left" headers="Crossref_type">journal-article</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="short_doi">10.1007/s11192-021-03948-5</td>
+<td class="gt_row gt_right" headers="OpenAlex_year">2021</td>
+<td class="gt_row gt_right" headers="Crossref_year">2021</td>
+<td class="gt_row gt_right" headers="OpenAlex_cited_by">2844</td>
+<td class="gt_row gt_right" headers="Crossref_cited_by">1976</td>
+<td class="gt_row gt_center" headers="OpenAlex_has_abstract">FALSE</td>
 <td class="gt_row gt_center" headers="Crossref_has_abstract">FALSE</td>
 <td class="gt_row gt_left" headers="OpenAlex_type">article</td>
 <td class="gt_row gt_left" headers="Crossref_type">journal-article</td>
@@ -897,8 +897,8 @@
 <td class="gt_row gt_left" headers="short_doi">10.1162/qss_a_00112</td>
 <td class="gt_row gt_right" headers="OpenAlex_year">2021</td>
 <td class="gt_row gt_right" headers="Crossref_year">2021</td>
-<td class="gt_row gt_right" headers="OpenAlex_cited_by">1135</td>
-<td class="gt_row gt_right" headers="Crossref_cited_by">824</td>
+<td class="gt_row gt_right" headers="OpenAlex_cited_by">1254</td>
+<td class="gt_row gt_right" headers="Crossref_cited_by">839</td>
 <td class="gt_row gt_center" headers="OpenAlex_has_abstract">TRUE</td>
 <td class="gt_row gt_center" headers="Crossref_has_abstract">TRUE</td>
 <td class="gt_row gt_left" headers="OpenAlex_type">article</td>
@@ -908,7 +908,7 @@
 <td class="gt_row gt_left" headers="short_doi">10.48550/arxiv.2205.01833</td>
 <td class="gt_row gt_right" headers="OpenAlex_year">2022</td>
 <td class="gt_row gt_right" headers="Crossref_year">NA</td>
-<td class="gt_row gt_right" headers="OpenAlex_cited_by">1313</td>
+<td class="gt_row gt_right" headers="OpenAlex_cited_by">1448</td>
 <td class="gt_row gt_right" headers="Crossref_cited_by">NA</td>
 <td class="gt_row gt_center" headers="OpenAlex_has_abstract">TRUE</td>
 <td class="gt_row gt_center" headers="Crossref_has_abstract">NA</td>
@@ -1690,25 +1690,25 @@ Figure 4.1: Citation counts reported by OpenAlex vs. Crossref for the same set 
 #&gt;  [1] rcrossref_1.2.1 gt_1.4.0        tidytext_0.4.3  glue_1.8.1     
 #&gt;  [5] openalexR_3.1.2 lubridate_1.9.5 forcats_1.0.1   stringr_1.6.0  
 #&gt;  [9] dplyr_1.2.1     purrr_1.2.2     readr_2.2.0     tidyr_1.3.2    
-#&gt; [13] tibble_3.3.1    ggplot2_4.0.3   tidyverse_2.0.0
+#&gt; [13] tibble_3.3.1    ggplot2_4.0.4   tidyverse_2.0.0
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
 #&gt;  [1] tidyselect_1.2.1   viridisLite_0.4.3  farver_2.1.2       urltools_1.7.3.1  
-#&gt;  [5] viridis_0.6.5      S7_0.2.2           fastmap_1.2.0      janeaustenr_1.0.0 
+#&gt;  [5] viridis_0.6.5      S7_1.0.0           fastmap_1.2.0      janeaustenr_1.0.0 
 #&gt;  [9] promises_1.5.0     digest_0.6.39      timechange_0.4.0   mime_0.13         
 #&gt; [13] lifecycle_1.0.5    tokenizers_0.3.0   magrittr_2.0.5     compiler_4.6.1    
-#&gt; [17] rlang_1.3.0        sass_0.4.10        tools_4.6.1        utf8_1.2.6        
+#&gt; [17] rlang_1.3.0        sass_0.5.0         tools_4.6.1        utf8_1.2.6        
 #&gt; [21] yaml_2.3.12        knitr_1.52         labeling_0.4.3     stopwords_2.3     
 #&gt; [25] htmlwidgets_1.6.4  curl_8.1.0         here_1.0.2         plyr_1.8.9        
 #&gt; [29] xml2_1.6.0         RColorBrewer_1.1-3 httpcode_0.3.0     miniUI_0.1.2      
 #&gt; [33] withr_3.0.3        triebeard_0.4.1    grid_4.6.1         xtable_1.8-8      
 #&gt; [37] scales_1.4.0       crul_1.6.0         cli_3.6.6          rmarkdown_2.32    
-#&gt; [41] generics_0.1.4     otel_0.2.0         rstudioapi_0.19.0  httr_1.4.9        
+#&gt; [41] generics_0.1.4     otel_0.3.0         rstudioapi_0.19.0  httr_1.4.9        
 #&gt; [45] tzdb_0.5.0         cachem_1.1.0       vctrs_0.7.3        Matrix_1.7-5      
 #&gt; [49] jsonlite_2.0.0     bookdown_0.48      hms_1.1.4          jquerylib_0.1.4   
 #&gt; [53] DT_0.34.0          stringi_1.8.9      gtable_0.3.6       later_1.4.8       
 #&gt; [57] downlit_0.4.5      pillar_1.11.1      htmltools_0.5.9    R6_2.6.1          
-#&gt; [61] rprojroot_2.1.1    evaluate_1.0.5     shiny_1.14.0       lattice_0.22-9    
+#&gt; [61] rprojroot_2.1.1    evaluate_1.0.5     shiny_1.15.0       lattice_0.22-9    
 #&gt; [65] SnowballC_0.7.1    memoise_2.0.1      httpuv_1.6.17      bslib_0.12.0      
 #&gt; [69] Rcpp_1.1.2         gridExtra_2.3.1    xfun_0.62          fs_2.1.0          
 #&gt; [73] pkgconfig_2.0.3</code></pre>
