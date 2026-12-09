@@ -246,16 +246,16 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents with abstracts: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents with abstracts: 133</code></pre>
+<pre><code>#&gt; Documents with abstracts: 135</code></pre>
 <div class="sourceCode" id="cb328"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">corp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://quanteda.io/reference/corpus.html">corpus</a></span><span class="op">(</span><span class="va">text_df</span>, docid_field <span class="op">=</span> <span class="st">"doc_id"</span>, text_field <span class="op">=</span> <span class="st">"text"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://quanteda.io/reference/docvars.html">docvars</a></span><span class="op">(</span><span class="va">corp</span>, <span class="st">"year"</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">text_df</span><span class="op">$</span><span class="va">year</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Corpus size: {ndoc(corp)} documents\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Corpus size: 133 documents</code></pre>
+<pre><code>#&gt; Corpus size: 135 documents</code></pre>
 <div class="sourceCode" id="cb330"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Total tokens: {sum(ntoken(corp))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Total tokens: 34466</code></pre>
+<pre><code>#&gt; Total tokens: 32700</code></pre>
 </div>
 <div class="section level3" id="tokenisation-and-preprocessing" number="21.4.2">
 <h3>
@@ -273,7 +273,7 @@
 <span>  <span class="fu"><a href="https://quanteda.io/reference/tokens_wordstem.html">tokens_wordstem</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Tokens after preprocessing: {sum(ntoken(toks))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Tokens after preprocessing: 17199</code></pre>
+<pre><code>#&gt; Tokens after preprocessing: 16474</code></pre>
 </div>
 <div class="section level3" id="document-feature-matrix" number="21.4.3">
 <h3>
@@ -284,10 +284,10 @@
 <span>  <span class="fu"><a href="https://quanteda.io/reference/dfm_trim.html">dfm_trim</a></span><span class="op">(</span>min_termfreq <span class="op">=</span> <span class="fl">5</span>, min_docfreq <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"DFM dimensions: {nrow(dfmat)} docs x {ncol(dfmat)} features\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; DFM dimensions: 133 docs x 722 features</code></pre>
+<pre><code>#&gt; DFM dimensions: 135 docs x 693 features</code></pre>
 <div class="sourceCode" id="cb336"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Sparsity: {scales::percent(sparsity(dfmat))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Sparsity: 91%</code></pre>
+<pre><code>#&gt; Sparsity: 92%</code></pre>
 <div class="sourceCode" id="cb338"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">top_terms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://quanteda.io/reference/topfeatures.html">topfeatures</a></span><span class="op">(</span><span class="va">dfmat</span>, <span class="fl">20</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/enframe.html">enframe</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"term"</span>, value <span class="op">=</span> <span class="st">"frequency"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -786,116 +786,116 @@ Figure 21.1: Top 20 most frequent terms in the Scientometrics corpus.
 <th class="gt_group_heading" colspan="2" id="a2019" scope="colgroup">2019</th>
 </tr>
 <tr class="gt_row_group_first">
-<td class="gt_row gt_left" headers="a2019 term">oa</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">16.5</td>
+<td class="gt_row gt_left" headers="a2019 term">index</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">12.1</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2019 term">promot</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">13.7</td>
+<td class="gt_row gt_left" headers="a2019 term">emerg</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">10.6</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2019 term">journal</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">13.6</td>
+<td class="gt_row gt_left" headers="a2019 term">academ</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">9.6</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2019 term">econom</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">13.6</td>
+<td class="gt_row gt_left" headers="a2019 term">technolog</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">8.1</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2019 term">collabor</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">13.3</td>
+<td class="gt_row gt_left" headers="a2019 term">field</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">7.5</td>
 </tr>
 <tr class="gt_group_heading_row">
 <th class="gt_group_heading" colspan="2" id="a2020" scope="colgroup">2020</th>
 </tr>
 <tr class="gt_row_group_first">
-<td class="gt_row gt_left" headers="a2020 term">review</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">32.1</td>
+<td class="gt_row gt_left" headers="a2020 term">innov</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">23.9</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2020 term">paper</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">24.6</td>
+<td class="gt_row gt_left" headers="a2020 term">retract</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">21.5</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2020 term">event</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">22.8</td>
+<td class="gt_row gt_left" headers="a2020 term">oa</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">21.5</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="a2020 term">citat</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">22.1</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">21.3</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2020 term">innov</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">21.5</td>
+<td class="gt_row gt_left" headers="a2020 term">basic</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">16.5</td>
 </tr>
 <tr class="gt_group_heading_row">
 <th class="gt_group_heading" colspan="2" id="a2021" scope="colgroup">2021</th>
 </tr>
 <tr class="gt_row_group_first">
-<td class="gt_row gt_left" headers="a2021 term">covid-19</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">24.4</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2021 term">et</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">18.8</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2021 term">al</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">18.8</td>
-</tr>
-<tr>
 <td class="gt_row gt_left" headers="a2021 term">journal</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">18.5</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">22.9</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2021 term">research</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">17.9</td>
+<td class="gt_row gt_left" headers="a2021 term">review</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">19.8</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2021 term">domain</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">19.3</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2021 term">peer</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">18.4</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2021 term">categori</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">15.8</td>
 </tr>
 <tr class="gt_group_heading_row">
 <th class="gt_group_heading" colspan="2" id="a2022" scope="colgroup">2022</th>
 </tr>
 <tr class="gt_row_group_first">
-<td class="gt_row gt_left" headers="a2022 term">univers</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">30.4</td>
+<td class="gt_row gt_left" headers="a2022 term">citat</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">33.8</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2022 term">citat</td>
+<td class="gt_row gt_left" headers="a2022 term">univers</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">31.5</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2022 term">public</td>
 <td class="gt_row gt_right" headers="a2022 tfidf">26.2</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2022 term">acknowledg</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">24.7</td>
+<td class="gt_row gt_left" headers="a2022 term">cite</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">26.1</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2022 term">tweet</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">22.8</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2022 term">scholar</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">22.0</td>
+<td class="gt_row gt_left" headers="a2022 term">network</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">23.8</td>
 </tr>
 <tr class="gt_group_heading_row">
 <th class="gt_group_heading" colspan="2" id="a2023" scope="colgroup">2023</th>
 </tr>
 <tr class="gt_row_group_first">
-<td class="gt_row gt_left" headers="a2023 term">oa</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">29.6</td>
+<td class="gt_row gt_left" headers="a2023 term">journal</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">33.1</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2023 term">delay</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">13.7</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2023 term">social</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">12.8</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2023 term">scienc</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">12.7</td>
+<td class="gt_row gt_left" headers="a2023 term">attent</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">22.6</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="a2023 term">articl</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">12.6</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">21.9</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2023 term">fund</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">21.9</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2023 term">altmetr</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">19.9</td>
 </tr>
 </tbody>
 </table></div>
@@ -1050,7 +1050,7 @@ Figure 21.2: Relative frequency of selected terms over time.
 #&gt;  [3] ggraph_2.2.2              tidygraph_1.3.1          
 #&gt;  [5] igraph_2.3.4              quanteda_4.5.1           
 #&gt;  [7] pdftools_3.9.1            arrow_26.0.1.1           
-#&gt;  [9] bibliometrix_5.5.0        RefManageR_1.4.0         
+#&gt;  [9] bibliometrix_5.6.0        RefManageR_1.4.0         
 #&gt; [11] bib2df_1.1.2.0            rcrossref_1.2.1          
 #&gt; [13] gt_1.4.0                  tidytext_0.4.3           
 #&gt; [15] glue_1.8.1                openalexR_3.1.2          
@@ -1058,14 +1058,14 @@ Figure 21.2: Relative frequency of selected terms over time.
 #&gt; [19] stringr_1.6.0             dplyr_1.2.1              
 #&gt; [21] purrr_1.2.2               readr_2.2.0              
 #&gt; [23] tidyr_1.3.2               tibble_3.3.1             
-#&gt; [25] ggplot2_4.0.4             tidyverse_2.0.0          
+#&gt; [25] ggplot2_4.0.5             tidyverse_2.0.0          
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
 #&gt;   [1] bibtex_0.5.3           RColorBrewer_1.1-3     rstudioapi_0.19.0     
 #&gt;   [4] jsonlite_2.0.0         magrittr_2.0.5         farver_2.1.2          
 #&gt;   [7] rmarkdown_2.32         fs_2.1.0               vctrs_0.7.3           
 #&gt;  [10] memoise_2.0.1          askpass_1.2.1          base64enc_0.1-6       
-#&gt;  [13] htmltools_0.5.9        contentanalysis_1.1.1  curl_8.1.0            
+#&gt;  [13] htmltools_0.5.9        contentanalysis_1.1.1  curl_8.2.0            
 #&gt;  [16] janeaustenr_1.0.0      cellranger_1.1.0       sass_0.5.0            
 #&gt;  [19] bslib_0.12.0           htmlwidgets_1.6.4      tokenizers_0.3.0      
 #&gt;  [22] plyr_1.8.9             httr2_1.3.0            plotly_4.12.1         
@@ -1076,8 +1076,8 @@ Figure 21.2: Relative frequency of selected terms over time.
 #&gt;  [37] rprojroot_2.1.1        SnowballC_0.7.1        labeling_0.4.3        
 #&gt;  [40] urltools_1.7.3.1       timechange_0.4.0       polyclip_1.10-7       
 #&gt;  [43] httr_1.4.9             compiler_4.6.1         here_1.0.2            
-#&gt;  [46] bit64_4.8.6            withr_3.0.3            S7_1.0.0              
-#&gt;  [49] viridis_0.6.5          ggforce_0.5.0          MASS_7.3-65           
+#&gt;  [46] bit64_4.8.6            withr_3.0.3            S7_1.0.1              
+#&gt;  [49] viridis_0.6.5          ggforce_0.6.0          MASS_7.3-65           
 #&gt;  [52] bibliometrixData_0.3.0 tools_4.6.1            otel_0.3.0            
 #&gt;  [55] stopwords_2.3          zip_3.0.2              httpuv_1.6.17         
 #&gt;  [58] rentrez_1.2.4          promises_1.5.0         grid_4.6.1            
@@ -1089,7 +1089,7 @@ Figure 21.2: Relative frequency of selected terms over time.
 #&gt;  [76] tweenr_2.0.3           lattice_0.22-9         bit_4.6.0             
 #&gt;  [79] tidyselect_1.2.1       miniUI_0.1.2           downlit_0.4.5         
 #&gt;  [82] knitr_1.52             gridExtra_2.3.1        bookdown_0.48         
-#&gt;  [85] crul_1.6.0             xfun_0.62              graphlayouts_1.2.5    
+#&gt;  [85] crul_1.6.0             xfun_0.63              graphlayouts_1.3.0    
 #&gt;  [88] DT_0.34.0              humaniformat_0.6.0     stringi_1.8.9         
 #&gt;  [91] qpdf_1.4.1             yaml_2.3.12            evaluate_1.0.5        
 #&gt;  [94] httpcode_0.3.0         cli_3.6.6              xtable_1.8-8          
@@ -1221,7 +1221,7 @@ Figure 21.2: Relative frequency of selected terms over time.
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-11-14.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

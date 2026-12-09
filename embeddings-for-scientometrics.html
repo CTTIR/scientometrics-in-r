@@ -258,7 +258,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents for embedding: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents for embedding: 107</code></pre>
+<pre><code>#&gt; Documents for embedding: 114</code></pre>
 </div>
 <div class="section level3" id="training-word2vec-embeddings" number="24.4.2">
 <h3>
@@ -274,7 +274,7 @@
 <span>                  type <span class="op">=</span> <span class="st">"skip-gram"</span>, threads <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Vocabulary size: {nrow(as.matrix(model))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Vocabulary size: 1417</code></pre>
+<pre><code>#&gt; Vocabulary size: 1401</code></pre>
 <div class="sourceCode" id="cb374"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="st">"citation"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">nn</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model</span>, newdata <span class="op">=</span> <span class="st">"citation"</span>, type <span class="op">=</span> <span class="st">"nearest"</span>, top_n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
@@ -283,17 +283,17 @@
 <span><span class="op">}</span></span></code></pre></div>
 <pre><code>#&gt; Nearest neighbours of 'citation':
 #&gt; $citation
-#&gt;       term1          term2 similarity rank
-#&gt; 1  citation     normalised      0.715    1
-#&gt; 2  citation        similar      0.655    2
-#&gt; 3  citation recommendation      0.653    3
-#&gt; 4  citation          mixed      0.653    4
-#&gt; 5  citation           cnci      0.644    5
-#&gt; 6  citation             pp      0.644    6
-#&gt; 7  citation  normalisation      0.643    7
-#&gt; 8  citation  bibliometrics      0.634    8
-#&gt; 9  citation           here      0.634    9
-#&gt; 10 citation         months      0.633   10</code></pre>
+#&gt;       term1       term2 similarity rank
+#&gt; 1  citation   sentiment      0.731    1
+#&gt; 2  citation   citations      0.703    2
+#&gt; 3  citation      counts      0.694    3
+#&gt; 4  citation    meanings      0.681    4
+#&gt; 5  citation    classify      0.677    5
+#&gt; 6  citation        uses      0.665    6
+#&gt; 7  citation        meta      0.649    7
+#&gt; 8  citation description      0.648    8
+#&gt; 9  citation  additional      0.645    9
+#&gt; 10 citation       score      0.644   10</code></pre>
 </div>
 <div class="section level3" id="computing-document-embeddings-via-mean-pooling" number="24.4.3">
 <h3>
@@ -321,7 +321,7 @@ acronyms when matching them to the learned word vectors.</p>
 <span><span class="va">text_df_valid</span> <span class="op">&lt;-</span> <span class="va">text_df</span><span class="op">[</span><span class="va">valid</span>, <span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Valid document embeddings: {nrow(embed_mat)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Valid document embeddings: 107</code></pre>
+<pre><code>#&gt; Valid document embeddings: 114</code></pre>
 </div>
 <div class="section level3" id="dimensionality-reduction-with-umap" number="24.4.4">
 <h3>
@@ -361,7 +361,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <span><span class="va">top_similar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">sims</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Query: {text_df_valid$title[query_idx]}\n\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Query: The world-systemic network of global elite sociology: the western male monoculture at faculties of the top one-hundred sociology departments of the world</code></pre>
+<pre><code>#&gt; Query: Topic space trajectories: A case study on machine learning literature</code></pre>
 <div class="sourceCode" id="cb382"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Most similar documents:\n"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Most similar documents:</code></pre>
@@ -369,7 +369,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">top_similar</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"  [{round(sims[i], 3)}] {text_df_valid$title[i]}\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; [0.907] An analysis of international mobility and research productivity in computer science[0.904] Publication outperformance among global South researchers: An analysis of individual-level and publication-level predictors of positive deviance[0.894] Coronavirus mapping in scientific publications: When science advances rapidly and collectively, is access to this knowledge open to society?[0.891] Analysis of scientific collaboration network of Italian Institute of Technology[0.887] Sample size in bibliometric analysis</code></pre>
+<pre><code>#&gt; [0.95] Impact of model settings on the text-based Rao diversity index[0.943] Thirty years of research into hate speech: topics of interest and their evolution[0.941] A Deep Multi-Tasking Approach Leveraging on Cited-Citing Paper Relationship For Citation Intent Classification[0.94] Evolution of research topics in LIS between 1996 and 2019: an analysis based on latent Dirichlet allocation topic model[0.938] Analyzing the impact of companies on AI research based on publications</code></pre>
 </div>
 <div class="section level3" id="embedding-clusters-vs.-citation-impact" number="24.4.6">
 <h3>
@@ -509,7 +509,7 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 #&gt;  [7] visNetwork_2.1.4          ggraph_2.2.2             
 #&gt;  [9] tidygraph_1.3.1           igraph_2.3.4             
 #&gt; [11] quanteda_4.5.1            pdftools_3.9.1           
-#&gt; [13] arrow_26.0.1.1            bibliometrix_5.5.0       
+#&gt; [13] arrow_26.0.1.1            bibliometrix_5.6.0       
 #&gt; [15] RefManageR_1.4.0          bib2df_1.1.2.0           
 #&gt; [17] rcrossref_1.2.1           gt_1.4.0                 
 #&gt; [19] tidytext_0.4.3            glue_1.8.1               
@@ -517,7 +517,7 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 #&gt; [23] forcats_1.0.1             stringr_1.6.0            
 #&gt; [25] dplyr_1.2.1               purrr_1.2.2              
 #&gt; [27] readr_2.2.0               tidyr_1.3.2              
-#&gt; [29] tibble_3.3.1              ggplot2_4.0.4            
+#&gt; [29] tibble_3.3.1              ggplot2_4.0.5            
 #&gt; [31] tidyverse_2.0.0          
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
@@ -526,7 +526,7 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 #&gt;   [7] farver_2.1.2           rmarkdown_2.32         fs_2.1.0              
 #&gt;  [10] vctrs_0.7.3            memoise_2.0.1          askpass_1.2.1         
 #&gt;  [13] base64enc_0.1-6        htmltools_0.5.9        contentanalysis_1.1.1 
-#&gt;  [16] curl_8.1.0             janeaustenr_1.0.0      cellranger_1.1.0      
+#&gt;  [16] curl_8.2.0             janeaustenr_1.0.0      cellranger_1.1.0      
 #&gt;  [19] sass_0.5.0             bslib_0.12.0           htmlwidgets_1.6.4     
 #&gt;  [22] tokenizers_0.3.0       plyr_1.8.9             httr2_1.3.0           
 #&gt;  [25] plotly_4.12.1          cachem_1.1.0           dimensionsR_0.0.3     
@@ -537,7 +537,7 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 #&gt;  [40] labeling_0.4.3         urltools_1.7.3.1       timechange_0.4.0      
 #&gt;  [43] polyclip_1.10-7        httr_1.4.9             compiler_4.6.1        
 #&gt;  [46] here_1.0.2             bit64_4.8.6            withr_3.0.3           
-#&gt;  [49] S7_1.0.0               viridis_0.6.5          ggforce_0.5.0         
+#&gt;  [49] S7_1.0.1               viridis_0.6.5          ggforce_0.6.0         
 #&gt;  [52] MASS_7.3-65            bibliometrixData_0.3.0 tools_4.6.1           
 #&gt;  [55] otel_0.3.0             stopwords_2.3          zip_3.0.2             
 #&gt;  [58] httpuv_1.6.17          rentrez_1.2.4          promises_1.5.0        
@@ -551,14 +551,14 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 #&gt;  [82] tidyselect_1.2.1       tm_0.7-20              miniUI_0.1.2          
 #&gt;  [85] downlit_0.4.5          knitr_1.52             gridExtra_2.3.1       
 #&gt;  [88] NLP_0.3-3              bookdown_0.48          stats4_4.6.1          
-#&gt;  [91] crul_1.6.0             xfun_0.62              graphlayouts_1.2.5    
+#&gt;  [91] crul_1.6.0             xfun_0.63              graphlayouts_1.3.0    
 #&gt;  [94] matrixStats_1.5.0      DT_0.34.0              humaniformat_0.6.0    
 #&gt;  [97] stringi_1.8.9          qpdf_1.4.1             yaml_2.3.12           
 #&gt; [100] evaluate_1.0.5         httpcode_0.3.0         cli_3.6.6             
 #&gt; [103] xtable_1.8-8           jquerylib_0.1.4        Rcpp_1.1.2            
 #&gt; [106] readxl_1.6.0           triebeard_0.4.1        XML_3.99-0.25         
 #&gt; [109] parallel_4.6.1         assertthat_0.2.1       pubmedR_1.1.0         
-#&gt; [112] slam_0.1-56            viridisLite_0.4.3      scales_1.4.0          
+#&gt; [112] slam_0.1-57            viridisLite_0.4.3      scales_1.4.0          
 #&gt; [115] crayon_1.5.3           openxlsx_4.2.9         rlang_1.3.0           
 #&gt; [118] fastmatch_1.1-8</code></pre>
 </div>
@@ -685,7 +685,7 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-11-14.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

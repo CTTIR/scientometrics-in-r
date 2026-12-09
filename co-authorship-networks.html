@@ -262,10 +262,10 @@
 <span>        name <span class="op">=</span> <span class="st">"weight"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Authors: {n_distinct(c(edges$author_id_1, edges$author_id_2))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Authors: 653</code></pre>
+<pre><code>#&gt; Authors: 649</code></pre>
 <div class="sourceCode" id="cb204"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Edges: {nrow(edges)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Edges: 881</code></pre>
+<pre><code>#&gt; Edges: 1117</code></pre>
 </div>
 <div class="section level3" id="building-the-network" number="15.4.3">
 <h3>
@@ -280,13 +280,13 @@
 <span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/simplify.html">simplify</a></span><span class="op">(</span><span class="va">g</span>, edge.attr.comb <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Nodes: {vcount(g)}, Edges: {ecount(g)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Nodes: 653, Edges: 881</code></pre>
+<pre><code>#&gt; Nodes: 649, Edges: 1117</code></pre>
 <div class="sourceCode" id="cb208"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Components: {components(g)$no}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Components: 187</code></pre>
+<pre><code>#&gt; Components: 180</code></pre>
 <div class="sourceCode" id="cb210"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Density: {round(graph.density(g), 4)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Density: 0.0041</code></pre>
+<pre><code>#&gt; Density: 0.0053</code></pre>
 </div>
 <div class="section level3" id="network-metrics" number="15.4.4">
 <h3>
@@ -313,18 +313,18 @@
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">author_name</span>, <span class="va">degree</span>, <span class="va">betweenness</span>, <span class="va">clustering</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; # A tibble: 10 × 4
-#&gt;    author_name     degree betweenness clustering
-#&gt;    &lt;chr&gt;            &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;
-#&gt;  1 Silvio Peroni       10 0.000127         0.4  
-#&gt;  2 Lin Zhang           10 0.000276         0.378
-#&gt;  3 Tom Hanika           9 0.0000283        0.639
-#&gt;  4 Ying Huang           8 0.000137         0.5  
-#&gt;  5 Gerd Stumme          8 0.0000283        0.786
-#&gt;  6 Haihua Chen          8 0.0000565        0.571
-#&gt;  7 Tobias Koopmann      7 0.000000673      1    
-#&gt;  8 Michael París        7 0.000000673      1    
-#&gt;  9 Robert Jäschke       7 0.000000673      1    
-#&gt; 10 Guido Buenstorf      7 0.000000673      1</code></pre>
+#&gt;    author_name      degree betweenness clustering
+#&gt;    &lt;chr&gt;             &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;
+#&gt;  1 Min Song             24  0.000439        0.696
+#&gt;  2 Xin Li               22  0.000234        0.827
+#&gt;  3 Hyeyoung Ryu         20  0.00000488      1    
+#&gt;  4 Chongyan Chen        20  0.00000488      1    
+#&gt;  5 Islam Akef Ebeid     20  0.00000488      1    
+#&gt;  6 Yi Bu                20  0.00000488      1    
+#&gt;  7 Keyuan Li            20  0.00000488      1    
+#&gt;  8 Chenwei Zhang        20  0.00000488      1    
+#&gt;  9 Yujia Zhai           20  0.00000488      1    
+#&gt; 10 Jian Xu              20  0.00000488      1</code></pre>
 </div>
 <div class="section level3" id="community-detection" number="15.4.5">
 <h3>
@@ -339,10 +339,10 @@
 <span><span class="fu"><a href="https://r.igraph.org/reference/V.html">V</a></span><span class="op">(</span><span class="va">giant</span><span class="op">)</span><span class="op">$</span><span class="va">community_louvain</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/communities.html">membership</a></span><span class="op">(</span><span class="va">louvain</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Louvain communities: {length(unique(membership(louvain)))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Louvain communities: 4</code></pre>
+<pre><code>#&gt; Louvain communities: 5</code></pre>
 <div class="sourceCode" id="cb216"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Louvain modularity: {round(modularity(louvain), 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Louvain modularity: 0.383</code></pre>
+<pre><code>#&gt; Louvain modularity: 0.572</code></pre>
 <div class="sourceCode" id="cb218"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">leiden_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/cluster_leiden.html">cluster_leiden</a></span><span class="op">(</span><span class="va">giant</span>, resolution_parameter <span class="op">=</span> <span class="fl">1.0</span>,</span>
 <span>                                objective_function <span class="op">=</span> <span class="st">"modularity"</span><span class="op">)</span></span>
@@ -352,7 +352,7 @@
 <pre><code>#&gt; Leiden communities: 4</code></pre>
 <div class="sourceCode" id="cb220"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Leiden modularity: {round(modularity(giant, membership(leiden_result)), 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Leiden modularity: 0.383</code></pre>
+<pre><code>#&gt; Leiden modularity: 0.548</code></pre>
 </div>
 <div class="section level3" id="comparing-community-assignments" number="15.4.6">
 <h3>
@@ -370,7 +370,7 @@
 <span>  method <span class="op">=</span> <span class="st">"nmi"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Normalized Mutual Information (Louvain vs Leiden): {round(nmi, 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Normalized Mutual Information (Louvain vs Leiden): 1</code></pre>
+<pre><code>#&gt; Normalized Mutual Information (Louvain vs Leiden): 0.726</code></pre>
 </div>
 <div class="section level3" id="visualization-7" number="15.4.7">
 <h3>
@@ -439,13 +439,13 @@ Figure 15.2: Degree distribution of the co-authorship network.
 <div class="sourceCode" id="cb226"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">giant_ratio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/gorder.html">vcount</a></span><span class="op">(</span><span class="va">giant</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://r.igraph.org/reference/gorder.html">vcount</a></span><span class="op">(</span><span class="va">g</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Giant component: {vcount(giant)}/{vcount(g)} nodes ({scales::percent(giant_ratio)})\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Giant component: 18/653 nodes (3%)</code></pre>
+<pre><code>#&gt; Giant component: 28/649 nodes (4%)</code></pre>
 <div class="sourceCode" id="cb228"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Mean degree: {round(mean(degree(giant)), 1)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Mean degree: 4</code></pre>
+<pre><code>#&gt; Mean degree: 3.8</code></pre>
 <div class="sourceCode" id="cb230"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Transitivity (global): {round(transitivity(giant, type = 'global'), 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Transitivity (global): 0.578</code></pre>
+<pre><code>#&gt; Transitivity (global): 0.514</code></pre>
 </div>
 <div class="section level2" id="coauth-limitations" number="15.6">
 <h2>
@@ -555,18 +555,18 @@ Figure 15.2: Degree distribution of the co-authorship network.
 #&gt; 
 #&gt; other attached packages:
 #&gt;  [1] ggraph_2.2.2       tidygraph_1.3.1    igraph_2.3.4       quanteda_4.5.1    
-#&gt;  [5] pdftools_3.9.1     arrow_26.0.1.1     bibliometrix_5.5.0 RefManageR_1.4.0  
+#&gt;  [5] pdftools_3.9.1     arrow_26.0.1.1     bibliometrix_5.6.0 RefManageR_1.4.0  
 #&gt;  [9] bib2df_1.1.2.0     rcrossref_1.2.1    gt_1.4.0           tidytext_0.4.3    
 #&gt; [13] glue_1.8.1         openalexR_3.1.2    lubridate_1.9.5    forcats_1.0.1     
 #&gt; [17] stringr_1.6.0      dplyr_1.2.1        purrr_1.2.2        readr_2.2.0       
-#&gt; [21] tidyr_1.3.2        tibble_3.3.1       ggplot2_4.0.4      tidyverse_2.0.0   
+#&gt; [21] tidyr_1.3.2        tibble_3.3.1       ggplot2_4.0.5      tidyverse_2.0.0   
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
 #&gt;   [1] bibtex_0.5.3           RColorBrewer_1.1-3     rstudioapi_0.19.0     
 #&gt;   [4] jsonlite_2.0.0         magrittr_2.0.5         farver_2.1.2          
 #&gt;   [7] rmarkdown_2.32         fs_2.1.0               vctrs_0.7.3           
 #&gt;  [10] memoise_2.0.1          askpass_1.2.1          base64enc_0.1-6       
-#&gt;  [13] htmltools_0.5.9        contentanalysis_1.1.1  curl_8.1.0            
+#&gt;  [13] htmltools_0.5.9        contentanalysis_1.1.1  curl_8.2.0            
 #&gt;  [16] janeaustenr_1.0.0      cellranger_1.1.0       sass_0.5.0            
 #&gt;  [19] bslib_0.12.0           htmlwidgets_1.6.4      tokenizers_0.3.0      
 #&gt;  [22] plyr_1.8.9             httr2_1.3.0            plotly_4.12.1         
@@ -577,8 +577,8 @@ Figure 15.2: Degree distribution of the co-authorship network.
 #&gt;  [37] SnowballC_0.7.1        labeling_0.4.3         urltools_1.7.3.1      
 #&gt;  [40] timechange_0.4.0       polyclip_1.10-7        httr_1.4.9            
 #&gt;  [43] compiler_4.6.1         here_1.0.2             bit64_4.8.6           
-#&gt;  [46] withr_3.0.3            S7_1.0.0               viridis_0.6.5         
-#&gt;  [49] ggforce_0.5.0          MASS_7.3-65            bibliometrixData_0.3.0
+#&gt;  [46] withr_3.0.3            S7_1.0.1               viridis_0.6.5         
+#&gt;  [49] ggforce_0.6.0          MASS_7.3-65            bibliometrixData_0.3.0
 #&gt;  [52] tools_4.6.1            otel_0.3.0             stopwords_2.3         
 #&gt;  [55] zip_3.0.2              httpuv_1.6.17          rentrez_1.2.4         
 #&gt;  [58] promises_1.5.0         grid_4.6.1             stringdist_0.9.17     
@@ -589,7 +589,7 @@ Figure 15.2: Degree distribution of the co-authorship network.
 #&gt;  [73] tweenr_2.0.3           lattice_0.22-9         bit_4.6.0             
 #&gt;  [76] tidyselect_1.2.1       miniUI_0.1.2           downlit_0.4.5         
 #&gt;  [79] knitr_1.52             gridExtra_2.3.1        bookdown_0.48         
-#&gt;  [82] crul_1.6.0             xfun_0.62              graphlayouts_1.2.5    
+#&gt;  [82] crul_1.6.0             xfun_0.63              graphlayouts_1.3.0    
 #&gt;  [85] DT_0.34.0              humaniformat_0.6.0     visNetwork_2.1.4      
 #&gt;  [88] stringi_1.8.9          qpdf_1.4.1             yaml_2.3.12           
 #&gt;  [91] evaluate_1.0.5         httpcode_0.3.0         cli_3.6.6             
@@ -723,7 +723,7 @@ Figure 15.2: Degree distribution of the co-authorship network.
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-11-14.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

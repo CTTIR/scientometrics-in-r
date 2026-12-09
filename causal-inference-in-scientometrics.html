@@ -261,7 +261,7 @@
 <pre><code>#&gt; Sampled complete records: 500</code></pre>
 <div class="sourceCode" id="cb471"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"OA: {sum(cohort_data$is_oa)}, Closed: {sum(!cohort_data$is_oa)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; OA: 210, Closed: 290</code></pre>
+<pre><code>#&gt; OA: 239, Closed: 261</code></pre>
 </div>
 <div class="section level3" id="descriptive-comparison" number="32.4.2">
 <h3>
@@ -759,38 +759,38 @@ Figure 32.1: Current cumulative citations in sampled papers, grouped by OA statu
 <tbody class="gt_table_body">
 <tr>
 <td class="gt_row gt_left" headers="term">(Intercept)</td>
-<td class="gt_row gt_right" headers="estimate">21.53</td>
-<td class="gt_row gt_right" headers="std.error">8.661</td>
-<td class="gt_row gt_right" headers="statistic">2.486</td>
-<td class="gt_row gt_right" headers="p.value">0.013</td>
+<td class="gt_row gt_right" headers="estimate">33.44</td>
+<td class="gt_row gt_right" headers="std.error">10.749</td>
+<td class="gt_row gt_right" headers="statistic">3.111</td>
+<td class="gt_row gt_right" headers="p.value">0.002</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">is_oaTRUE</td>
-<td class="gt_row gt_right" headers="estimate">19.36</td>
-<td class="gt_row gt_right" headers="std.error">11.010</td>
-<td class="gt_row gt_right" headers="statistic">1.758</td>
-<td class="gt_row gt_right" headers="p.value">0.079</td>
+<td class="gt_row gt_right" headers="estimate">15.34</td>
+<td class="gt_row gt_right" headers="std.error">13.469</td>
+<td class="gt_row gt_right" headers="statistic">1.139</td>
+<td class="gt_row gt_right" headers="p.value">0.255</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">recent_cohortTRUE</td>
-<td class="gt_row gt_right" headers="estimate">-18.30</td>
-<td class="gt_row gt_right" headers="std.error">9.880</td>
-<td class="gt_row gt_right" headers="statistic">-1.852</td>
-<td class="gt_row gt_right" headers="p.value">0.065</td>
+<td class="gt_row gt_right" headers="estimate">-18.58</td>
+<td class="gt_row gt_right" headers="std.error">13.076</td>
+<td class="gt_row gt_right" headers="statistic">-1.421</td>
+<td class="gt_row gt_right" headers="p.value">0.156</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">referenced_works_count</td>
-<td class="gt_row gt_right" headers="estimate">0.30</td>
-<td class="gt_row gt_right" headers="std.error">0.124</td>
-<td class="gt_row gt_right" headers="statistic">2.415</td>
-<td class="gt_row gt_right" headers="p.value">0.016</td>
+<td class="gt_row gt_right" headers="estimate">0.05</td>
+<td class="gt_row gt_right" headers="std.error">0.167</td>
+<td class="gt_row gt_right" headers="statistic">0.299</td>
+<td class="gt_row gt_right" headers="p.value">0.765</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">is_oaTRUE:recent_cohortTRUE</td>
-<td class="gt_row gt_right" headers="estimate">9.64</td>
-<td class="gt_row gt_right" headers="std.error">15.179</td>
-<td class="gt_row gt_right" headers="statistic">0.635</td>
-<td class="gt_row gt_right" headers="p.value">0.526</td>
+<td class="gt_row gt_right" headers="estimate">14.81</td>
+<td class="gt_row gt_right" headers="std.error">18.758</td>
+<td class="gt_row gt_right" headers="statistic">0.790</td>
+<td class="gt_row gt_right" headers="p.value">0.430</td>
 </tr>
 </tbody>
 </table></div>
@@ -817,16 +817,16 @@ Figure 32.1: Current cumulative citations in sampled papers, grouped by OA statu
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">ungroup</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Within-year pairs: {nrow(matched)} / {nrow(oa_papers)} OA papers\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Within-year pairs: 210 / 210 OA papers</code></pre>
+<pre><code>#&gt; Within-year pairs: 239 / 239 OA papers</code></pre>
 <div class="sourceCode" id="cb477"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Distinct closed-access controls: {n_distinct(matched$control_id)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Distinct closed-access controls: 142</code></pre>
+<pre><code>#&gt; Distinct closed-access controls: 150</code></pre>
 <div class="sourceCode" id="cb479"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Mean cites (OA): {round(mean(matched$cited_by_count), 1)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Mean cites (OA): 50.3</code></pre>
+<pre><code>#&gt; Mean cites (OA): 48.6</code></pre>
 <div class="sourceCode" id="cb481"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Mean cites (closed match): {round(mean(matched$cited_by_count_closed), 1)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Mean cites (closed match): 25.8</code></pre>
+<pre><code>#&gt; Mean cites (closed match): 25.7</code></pre>
 </div>
 <div class="section level3" id="publication-cohort-profile" number="32.4.5">
 <h3>
@@ -975,7 +975,7 @@ Figure 32.2: Current cumulative citations by OA status and publication year in t
 #&gt;  [7] visNetwork_2.1.4          ggraph_2.2.2             
 #&gt;  [9] tidygraph_1.3.1           igraph_2.3.4             
 #&gt; [11] quanteda_4.5.1            pdftools_3.9.1           
-#&gt; [13] arrow_26.0.1.1            bibliometrix_5.5.0       
+#&gt; [13] arrow_26.0.1.1            bibliometrix_5.6.0       
 #&gt; [15] RefManageR_1.4.0          bib2df_1.1.2.0           
 #&gt; [17] rcrossref_1.2.1           gt_1.4.0                 
 #&gt; [19] tidytext_0.4.3            glue_1.8.1               
@@ -983,7 +983,7 @@ Figure 32.2: Current cumulative citations by OA status and publication year in t
 #&gt; [23] forcats_1.0.1             stringr_1.6.0            
 #&gt; [25] dplyr_1.2.1               purrr_1.2.2              
 #&gt; [27] readr_2.2.0               tidyr_1.3.2              
-#&gt; [29] tibble_3.3.1              ggplot2_4.0.4            
+#&gt; [29] tibble_3.3.1              ggplot2_4.0.5            
 #&gt; [31] tidyverse_2.0.0          
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
@@ -992,7 +992,7 @@ Figure 32.2: Current cumulative citations by OA status and publication year in t
 #&gt;   [7] farver_2.1.2           rmarkdown_2.32         fs_2.1.0              
 #&gt;  [10] vctrs_0.7.3            memoise_2.0.1          askpass_1.2.1         
 #&gt;  [13] base64enc_0.1-6        htmltools_0.5.9        contentanalysis_1.1.1 
-#&gt;  [16] curl_8.1.0             broom_1.0.13           janeaustenr_1.0.0     
+#&gt;  [16] curl_8.2.0             broom_1.0.13           janeaustenr_1.0.0     
 #&gt;  [19] cellranger_1.1.0       sass_0.5.0             bslib_0.12.0          
 #&gt;  [22] htmlwidgets_1.6.4      tokenizers_0.3.0       plyr_1.8.9            
 #&gt;  [25] httr2_1.3.0            plotly_4.12.1          cachem_1.1.0          
@@ -1004,7 +1004,7 @@ Figure 32.2: Current cumulative citations by OA status and publication year in t
 #&gt;  [43] timechange_0.4.0       mgcv_1.9-4             polyclip_1.10-7       
 #&gt;  [46] httr_1.4.9             compiler_4.6.1         here_1.0.2            
 #&gt;  [49] bit64_4.8.6            withr_3.0.3            backports_1.5.1       
-#&gt;  [52] S7_1.0.0               viridis_0.6.5          ggforce_0.5.0         
+#&gt;  [52] S7_1.0.1               viridis_0.6.5          ggforce_0.6.0         
 #&gt;  [55] MASS_7.3-65            bibliometrixData_0.3.0 tools_4.6.1           
 #&gt;  [58] otel_0.3.0             stopwords_2.3          zip_3.0.2             
 #&gt;  [61] httpuv_1.6.17          rentrez_1.2.4          nlme_3.1-169          
@@ -1019,13 +1019,13 @@ Figure 32.2: Current cumulative citations by OA status and publication year in t
 #&gt;  [88] tm_0.7-20              miniUI_0.1.2           downlit_0.4.5         
 #&gt;  [91] knitr_1.52             gridExtra_2.3.1        NLP_0.3-3             
 #&gt;  [94] bookdown_0.48          stats4_4.6.1           crul_1.6.0            
-#&gt;  [97] xfun_0.62              graphlayouts_1.2.5     matrixStats_1.5.0     
+#&gt;  [97] xfun_0.63              graphlayouts_1.3.0     matrixStats_1.5.0     
 #&gt; [100] DT_0.34.0              humaniformat_0.6.0     stringi_1.8.9         
 #&gt; [103] qpdf_1.4.1             yaml_2.3.12            evaluate_1.0.5        
 #&gt; [106] httpcode_0.3.0         cli_3.6.6              xtable_1.8-8          
 #&gt; [109] jquerylib_0.1.4        Rcpp_1.1.2             readxl_1.6.0          
 #&gt; [112] triebeard_0.4.1        XML_3.99-0.25          parallel_4.6.1        
-#&gt; [115] assertthat_0.2.1       pubmedR_1.1.0          slam_0.1-56           
+#&gt; [115] assertthat_0.2.1       pubmedR_1.1.0          slam_0.1-57           
 #&gt; [118] viridisLite_0.4.3      scales_1.4.0           crayon_1.5.3          
 #&gt; [121] openxlsx_4.2.9         rlang_1.3.0            fastmatch_1.1-8</code></pre>
 </div>
@@ -1151,7 +1151,7 @@ Figure 32.2: Current cumulative citations by OA status and publication year in t
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-11-14.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

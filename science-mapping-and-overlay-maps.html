@@ -246,10 +246,10 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>cited_id <span class="op">=</span> <span class="va">referenced_works</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Citing papers with journal info: {n_distinct(journal_data$id)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Citing papers with journal info: 499</code></pre>
+<pre><code>#&gt; Citing papers with journal info: 496</code></pre>
 <div class="sourceCode" id="cb296"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Unique source journals: {n_distinct(journal_data$source_display_name)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Unique source journals: 467</code></pre>
+<pre><code>#&gt; Unique source journals: 471</code></pre>
 <div class="sourceCode" id="cb298"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">journal_cited</span> <span class="op">&lt;-</span> <span class="va">journal_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span>citing_journal <span class="op">=</span> <span class="va">source_display_name</span>, <span class="va">cited_id</span><span class="op">)</span></span>
@@ -271,7 +271,7 @@
 <span>  <span class="fu"><a href="https://r.igraph.org/reference/simplify.html">simplify</a></span><span class="op">(</span>edge.attr.comb <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Journal base map: {vcount(g_journals)} journals, {ecount(g_journals)} edges\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Journal base map: 117 journals, 252 edges</code></pre>
+<pre><code>#&gt; Journal base map: 5 journals, 10 edges</code></pre>
 </div>
 <div class="section level3" id="clustering-journals-into-disciplines" number="19.4.2">
 <h3>
@@ -296,23 +296,23 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html">desc</a></span><span class="op">(</span><span class="va">n_journals</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">cluster_table</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://gt.rstudio.com/reference/gt.html">gt</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div id="ntuaddsrnh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ntuaddsrnh table {
+<div id="qtmcvdvxlw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qtmcvdvxlw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ntuaddsrnh thead, #ntuaddsrnh tbody, #ntuaddsrnh tfoot, #ntuaddsrnh tr, #ntuaddsrnh td, #ntuaddsrnh th {
+#qtmcvdvxlw thead, #qtmcvdvxlw tbody, #qtmcvdvxlw tfoot, #qtmcvdvxlw tr, #qtmcvdvxlw td, #qtmcvdvxlw th {
   border-style: none;
 }
 
-#ntuaddsrnh p {
+#qtmcvdvxlw p {
   margin: 0;
   padding: 0;
 }
 
-#ntuaddsrnh .gt_table {
+#qtmcvdvxlw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -338,12 +338,12 @@
   border-left-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_caption {
+#qtmcvdvxlw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ntuaddsrnh .gt_title {
+#qtmcvdvxlw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -355,7 +355,7 @@
   border-bottom-width: 0;
 }
 
-#ntuaddsrnh .gt_subtitle {
+#qtmcvdvxlw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -367,7 +367,7 @@
   border-top-width: 0;
 }
 
-#ntuaddsrnh .gt_heading {
+#qtmcvdvxlw .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -379,13 +379,13 @@
   border-right-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_bottom_border {
+#qtmcvdvxlw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_col_headings {
+#qtmcvdvxlw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -400,7 +400,7 @@
   border-right-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_col_heading {
+#qtmcvdvxlw .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -420,7 +420,7 @@
   overflow-x: hidden;
 }
 
-#ntuaddsrnh .gt_column_spanner_outer {
+#qtmcvdvxlw .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -432,15 +432,15 @@
   padding-right: 4px;
 }
 
-#ntuaddsrnh .gt_column_spanner_outer:first-child {
+#qtmcvdvxlw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ntuaddsrnh .gt_column_spanner_outer:last-child {
+#qtmcvdvxlw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ntuaddsrnh .gt_column_spanner {
+#qtmcvdvxlw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -452,11 +452,11 @@
   width: 100%;
 }
 
-#ntuaddsrnh .gt_spanner_row {
+#qtmcvdvxlw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ntuaddsrnh .gt_group_heading {
+#qtmcvdvxlw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -482,7 +482,7 @@
   text-align: left;
 }
 
-#ntuaddsrnh .gt_empty_group_heading {
+#qtmcvdvxlw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -497,15 +497,15 @@
   vertical-align: middle;
 }
 
-#ntuaddsrnh .gt_from_md > :first-child {
+#qtmcvdvxlw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ntuaddsrnh .gt_from_md > :last-child {
+#qtmcvdvxlw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ntuaddsrnh .gt_row {
+#qtmcvdvxlw .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -524,7 +524,7 @@
   overflow-x: hidden;
 }
 
-#ntuaddsrnh .gt_stub {
+#qtmcvdvxlw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -537,7 +537,7 @@
   padding-right: 5px;
 }
 
-#ntuaddsrnh .gt_stub_row_group {
+#qtmcvdvxlw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -551,15 +551,15 @@
   vertical-align: top;
 }
 
-#ntuaddsrnh .gt_row_group_first td {
+#qtmcvdvxlw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ntuaddsrnh .gt_row_group_first th {
+#qtmcvdvxlw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ntuaddsrnh .gt_summary_row {
+#qtmcvdvxlw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -569,16 +569,16 @@
   padding-right: 5px;
 }
 
-#ntuaddsrnh .gt_first_summary_row {
+#qtmcvdvxlw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_first_summary_row.thick {
+#qtmcvdvxlw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ntuaddsrnh .gt_last_summary_row {
+#qtmcvdvxlw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -588,7 +588,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_grand_summary_row {
+#qtmcvdvxlw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -598,7 +598,7 @@
   padding-right: 5px;
 }
 
-#ntuaddsrnh .gt_first_grand_summary_row {
+#qtmcvdvxlw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -608,7 +608,7 @@
   border-top-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_last_grand_summary_row_top {
+#qtmcvdvxlw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -618,11 +618,11 @@
   border-bottom-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_striped {
+#qtmcvdvxlw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ntuaddsrnh .gt_table_body {
+#qtmcvdvxlw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -631,7 +631,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_footnotes {
+#qtmcvdvxlw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -645,7 +645,7 @@
   border-right-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_footnote {
+#qtmcvdvxlw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -654,7 +654,7 @@
   padding-right: 5px;
 }
 
-#ntuaddsrnh .gt_sourcenotes {
+#qtmcvdvxlw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -668,7 +668,7 @@
   border-right-color: #D3D3D3;
 }
 
-#ntuaddsrnh .gt_sourcenote {
+#qtmcvdvxlw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -676,72 +676,72 @@
   padding-right: 5px;
 }
 
-#ntuaddsrnh .gt_left {
+#qtmcvdvxlw .gt_left {
   text-align: left;
 }
 
-#ntuaddsrnh .gt_center {
+#qtmcvdvxlw .gt_center {
   text-align: center;
 }
 
-#ntuaddsrnh .gt_right {
+#qtmcvdvxlw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ntuaddsrnh .gt_font_normal {
+#qtmcvdvxlw .gt_font_normal {
   font-weight: normal;
 }
 
-#ntuaddsrnh .gt_font_bold {
+#qtmcvdvxlw .gt_font_bold {
   font-weight: bold;
 }
 
-#ntuaddsrnh .gt_font_italic {
+#qtmcvdvxlw .gt_font_italic {
   font-style: italic;
 }
 
-#ntuaddsrnh .gt_super {
+#qtmcvdvxlw .gt_super {
   font-size: 65%;
 }
 
-#ntuaddsrnh .gt_footnote_marks {
+#qtmcvdvxlw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ntuaddsrnh .gt_asterisk {
+#qtmcvdvxlw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ntuaddsrnh .gt_indent_1 {
+#qtmcvdvxlw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ntuaddsrnh .gt_indent_2 {
+#qtmcvdvxlw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ntuaddsrnh .gt_indent_3 {
+#qtmcvdvxlw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ntuaddsrnh .gt_indent_4 {
+#qtmcvdvxlw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ntuaddsrnh .gt_indent_5 {
+#qtmcvdvxlw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ntuaddsrnh .katex-display {
+#qtmcvdvxlw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ntuaddsrnh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qtmcvdvxlw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -751,18 +751,11 @@
 <th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="n_journals" rowspan="1" scope="col">n_journals</th>
 <th class="gt_col_heading gt_columns_bottom_border gt_left" colspan="1" id="top_journals" rowspan="1" scope="col">top_journals</th>
 </tr></thead>
-<tbody class="gt_table_body">
-<tr>
+<tbody class="gt_table_body"><tr>
 <td class="gt_row gt_center" headers="cluster">1</td>
-<td class="gt_row gt_right" headers="n_journals">110</td>
-<td class="gt_row gt_left" headers="top_journals">DOAJ (DOAJ: Directory of Open Access Journals); Zenodo (CERN European Organization for Nuclear Research); Advance in Law</td>
-</tr>
-<tr>
-<td class="gt_row gt_center" headers="cluster">2</td>
-<td class="gt_row gt_right" headers="n_journals">7</td>
-<td class="gt_row gt_left" headers="top_journals">Digital Collections of Colorado (Colorado State University); European Heart Journal; European Journal of Public Health</td>
-</tr>
-</tbody>
+<td class="gt_row gt_right" headers="n_journals">5</td>
+<td class="gt_row gt_left" headers="top_journals">Foreign Language Science and Technology Journal Database Medicine and Health; Hispana; Institutional Repositories DataBase (IRDB)</td>
+</tr></tbody>
 </table></div>
 </div>
 </div>
@@ -815,7 +808,7 @@ Figure 19.1: Journal co-citation base map coloured by discipline cluster.
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">source_display_name</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">basemap_journals</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Institution journals matched to base map: {nrow(inst_journals_matched)} / {nrow(inst_journals)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Institution journals matched to base map: 4 / 254</code></pre>
+<pre><code>#&gt; Institution journals matched to base map: 1 / 246</code></pre>
 <div class="sourceCode" id="cb304"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">overlay_sizes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>journal <span class="op">=</span> <span class="fu"><a href="https://r.igraph.org/reference/V.html">V</a></span><span class="op">(</span><span class="va">g_journals</span><span class="op">)</span><span class="op">$</span><span class="va">name</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">inst_journals_matched</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"journal"</span> <span class="op">=</span> <span class="st">"source_display_name"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -963,18 +956,18 @@ Figure 19.2: Overlay map showing Oxford’s 2022 publication profile on the jour
 #&gt; 
 #&gt; other attached packages:
 #&gt;  [1] ggraph_2.2.2       tidygraph_1.3.1    igraph_2.3.4       quanteda_4.5.1    
-#&gt;  [5] pdftools_3.9.1     arrow_26.0.1.1     bibliometrix_5.5.0 RefManageR_1.4.0  
+#&gt;  [5] pdftools_3.9.1     arrow_26.0.1.1     bibliometrix_5.6.0 RefManageR_1.4.0  
 #&gt;  [9] bib2df_1.1.2.0     rcrossref_1.2.1    gt_1.4.0           tidytext_0.4.3    
 #&gt; [13] glue_1.8.1         openalexR_3.1.2    lubridate_1.9.5    forcats_1.0.1     
 #&gt; [17] stringr_1.6.0      dplyr_1.2.1        purrr_1.2.2        readr_2.2.0       
-#&gt; [21] tidyr_1.3.2        tibble_3.3.1       ggplot2_4.0.4      tidyverse_2.0.0   
+#&gt; [21] tidyr_1.3.2        tibble_3.3.1       ggplot2_4.0.5      tidyverse_2.0.0   
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
 #&gt;   [1] bibtex_0.5.3           RColorBrewer_1.1-3     rstudioapi_0.19.0     
 #&gt;   [4] jsonlite_2.0.0         magrittr_2.0.5         farver_2.1.2          
 #&gt;   [7] rmarkdown_2.32         fs_2.1.0               vctrs_0.7.3           
 #&gt;  [10] memoise_2.0.1          askpass_1.2.1          base64enc_0.1-6       
-#&gt;  [13] htmltools_0.5.9        contentanalysis_1.1.1  curl_8.1.0            
+#&gt;  [13] htmltools_0.5.9        contentanalysis_1.1.1  curl_8.2.0            
 #&gt;  [16] janeaustenr_1.0.0      cellranger_1.1.0       sass_0.5.0            
 #&gt;  [19] bslib_0.12.0           htmlwidgets_1.6.4      tokenizers_0.3.0      
 #&gt;  [22] plyr_1.8.9             httr2_1.3.0            plotly_4.12.1         
@@ -985,8 +978,8 @@ Figure 19.2: Overlay map showing Oxford’s 2022 publication profile on the jour
 #&gt;  [37] SnowballC_0.7.1        labeling_0.4.3         urltools_1.7.3.1      
 #&gt;  [40] timechange_0.4.0       polyclip_1.10-7        httr_1.4.9            
 #&gt;  [43] compiler_4.6.1         here_1.0.2             bit64_4.8.6           
-#&gt;  [46] withr_3.0.3            S7_1.0.0               viridis_0.6.5         
-#&gt;  [49] ggforce_0.5.0          MASS_7.3-65            bibliometrixData_0.3.0
+#&gt;  [46] withr_3.0.3            S7_1.0.1               viridis_0.6.5         
+#&gt;  [49] ggforce_0.6.0          MASS_7.3-65            bibliometrixData_0.3.0
 #&gt;  [52] tools_4.6.1            otel_0.3.0             stopwords_2.3         
 #&gt;  [55] zip_3.0.2              httpuv_1.6.17          rentrez_1.2.4         
 #&gt;  [58] promises_1.5.0         grid_4.6.1             stringdist_0.9.17     
@@ -997,7 +990,7 @@ Figure 19.2: Overlay map showing Oxford’s 2022 publication profile on the jour
 #&gt;  [73] tweenr_2.0.3           lattice_0.22-9         bit_4.6.0             
 #&gt;  [76] tidyselect_1.2.1       miniUI_0.1.2           downlit_0.4.5         
 #&gt;  [79] knitr_1.52             gridExtra_2.3.1        bookdown_0.48         
-#&gt;  [82] crul_1.6.0             xfun_0.62              graphlayouts_1.2.5    
+#&gt;  [82] crul_1.6.0             xfun_0.63              graphlayouts_1.3.0    
 #&gt;  [85] DT_0.34.0              humaniformat_0.6.0     visNetwork_2.1.4      
 #&gt;  [88] stringi_1.8.9          qpdf_1.4.1             yaml_2.3.12           
 #&gt;  [91] evaluate_1.0.5         httpcode_0.3.0         cli_3.6.6             
@@ -1128,7 +1121,7 @@ Figure 19.2: Overlay map showing Oxford’s 2022 publication profile on the jour
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-11-14.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -256,7 +256,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents with abstracts: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents with abstracts: 56</code></pre>
+<pre><code>#&gt; Documents with abstracts: 68</code></pre>
 </div>
 <div class="section level3" id="rake-keyword-extraction" number="23.4.2">
 <h3>
@@ -732,16 +732,16 @@
 </tr></thead>
 <tbody class="gt_table_body">
 <tr>
-<td class="gt_row gt_left" headers="title">Visibility, impact, and applications of bibliometric software tools through citation analysis</td>
-<td class="gt_row gt_left" headers="rake_keywords">identify specific research areas; eight bibliometric software tools; bibliometric software tools; cited reference search; open access level; wos core collection; citing research articles; software tools</td>
+<td class="gt_row gt_left" headers="title">Topic space trajectories: A case study on machine learning literature</td>
+<td class="gt_row gt_left" headers="rake_keywords">employ non-negative matrix factorization; eight different analysis approaches; present topic space trajectories; novel analysis method may; topic space trajectories; machine learning literature; purely numerical representations; submitting unpublished work</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="title">Philosophers’ appraisals of bibliometric indicators and their use in evaluation: from recognition to knee-jerk rejection</td>
-<td class="gt_row gt_left" headers="rake_keywords">researchers regarding bibliometric indicators; fairly high self-perception; four main positions; little explored areas; qualitative data points; self-administered questionnaire completed; survey data suggest; researchers selected according</td>
+<td class="gt_row gt_left" headers="title">Cardiovascular and cancer risk factors analysis for 2001–2020 from the global research output and European newspapers</td>
+<td class="gt_row gt_left" headers="rake_keywords">gl ä nzel et al; different possible risk factors causing; factors influencing cvd can also; high systolic blood pressure; continental regions correlated positively; also non-interventional genetic risks; tobacco control closely followed; cancer risk factors analysis</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="title">Publication outperformance among global South researchers: An analysis of individual-level and publication-level predictors of positive deviance</td>
-<td class="gt_row gt_left" headers="rake_keywords">developed using partial least squares regression; publication outperformance among global south researchers; mixed-methods approach involving interviews; research performance lags behind; among southern researchers; challenges facing researchers; information systems researchers; publication outlets targeted</td>
+<td class="gt_row gt_left" headers="title">Imaginary carrot or effective fertiliser? A rejoinder on funding and productivity</td>
+<td class="gt_row gt_left" headers="rake_keywords">extent research funding enables researchers; project-based research funding; inappropriate allocation mechanisms; mariethoz et al; bibliometric productivity measures; analyses reported; crucial one; effective fertiliser</td>
 </tr>
 </tbody>
 </table></div>
@@ -806,7 +806,7 @@ Figure 23.1: Top 20 keywords by total extraction frequency across the corpus.
 <span>                    \<span class="op">(</span><span class="va">r</span>, <span class="va">t</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/setops.html">intersect</a></span><span class="op">(</span><span class="va">r</span>, <span class="va">t</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/setops.html">union</a></span><span class="op">(</span><span class="va">r</span>, <span class="va">t</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Mean Jaccard overlap (RAKE vs TF-IDF): {round(mean(overlap, na.rm = TRUE), 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Mean Jaccard overlap (RAKE vs TF-IDF): 0.001</code></pre>
+<pre><code>#&gt; Mean Jaccard overlap (RAKE vs TF-IDF): 0</code></pre>
 <div class="sourceCode" id="cb366"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>jaccard <span class="op">=</span> <span class="va">overlap</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">jaccard</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -939,7 +939,7 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 #&gt;  [5] ggraph_2.2.2              tidygraph_1.3.1          
 #&gt;  [7] igraph_2.3.4              quanteda_4.5.1           
 #&gt;  [9] pdftools_3.9.1            arrow_26.0.1.1           
-#&gt; [11] bibliometrix_5.5.0        RefManageR_1.4.0         
+#&gt; [11] bibliometrix_5.6.0        RefManageR_1.4.0         
 #&gt; [13] bib2df_1.1.2.0            rcrossref_1.2.1          
 #&gt; [15] gt_1.4.0                  tidytext_0.4.3           
 #&gt; [17] glue_1.8.1                openalexR_3.1.2          
@@ -947,7 +947,7 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 #&gt; [21] stringr_1.6.0             dplyr_1.2.1              
 #&gt; [23] purrr_1.2.2               readr_2.2.0              
 #&gt; [25] tidyr_1.3.2               tibble_3.3.1             
-#&gt; [27] ggplot2_4.0.4             tidyverse_2.0.0          
+#&gt; [27] ggplot2_4.0.5             tidyverse_2.0.0          
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
 #&gt;   [1] bibtex_0.5.3           RColorBrewer_1.1-3     rstudioapi_0.19.0     
@@ -955,7 +955,7 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 #&gt;   [7] farver_2.1.2           rmarkdown_2.32         fs_2.1.0              
 #&gt;  [10] vctrs_0.7.3            memoise_2.0.1          askpass_1.2.1         
 #&gt;  [13] base64enc_0.1-6        htmltools_0.5.9        contentanalysis_1.1.1 
-#&gt;  [16] curl_8.1.0             janeaustenr_1.0.0      cellranger_1.1.0      
+#&gt;  [16] curl_8.2.0             janeaustenr_1.0.0      cellranger_1.1.0      
 #&gt;  [19] sass_0.5.0             bslib_0.12.0           htmlwidgets_1.6.4     
 #&gt;  [22] tokenizers_0.3.0       plyr_1.8.9             httr2_1.3.0           
 #&gt;  [25] plotly_4.12.1          cachem_1.1.0           dimensionsR_0.0.3     
@@ -966,7 +966,7 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 #&gt;  [40] labeling_0.4.3         urltools_1.7.3.1       timechange_0.4.0      
 #&gt;  [43] polyclip_1.10-7        httr_1.4.9             compiler_4.6.1        
 #&gt;  [46] here_1.0.2             bit64_4.8.6            withr_3.0.3           
-#&gt;  [49] S7_1.0.0               viridis_0.6.5          ggforce_0.5.0         
+#&gt;  [49] S7_1.0.1               viridis_0.6.5          ggforce_0.6.0         
 #&gt;  [52] MASS_7.3-65            bibliometrixData_0.3.0 tools_4.6.1           
 #&gt;  [55] otel_0.3.0             stopwords_2.3          zip_3.0.2             
 #&gt;  [58] httpuv_1.6.17          rentrez_1.2.4          promises_1.5.0        
@@ -980,13 +980,13 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 #&gt;  [82] tm_0.7-20              miniUI_0.1.2           downlit_0.4.5         
 #&gt;  [85] knitr_1.52             gridExtra_2.3.1        NLP_0.3-3             
 #&gt;  [88] bookdown_0.48          stats4_4.6.1           crul_1.6.0            
-#&gt;  [91] xfun_0.62              graphlayouts_1.2.5     matrixStats_1.5.0     
+#&gt;  [91] xfun_0.63              graphlayouts_1.3.0     matrixStats_1.5.0     
 #&gt;  [94] DT_0.34.0              humaniformat_0.6.0     stringi_1.8.9         
 #&gt;  [97] qpdf_1.4.1             yaml_2.3.12            evaluate_1.0.5        
 #&gt; [100] httpcode_0.3.0         cli_3.6.6              xtable_1.8-8          
 #&gt; [103] jquerylib_0.1.4        Rcpp_1.1.2             readxl_1.6.0          
 #&gt; [106] triebeard_0.4.1        XML_3.99-0.25          parallel_4.6.1        
-#&gt; [109] assertthat_0.2.1       pubmedR_1.1.0          slam_0.1-56           
+#&gt; [109] assertthat_0.2.1       pubmedR_1.1.0          slam_0.1-57           
 #&gt; [112] viridisLite_0.4.3      scales_1.4.0           crayon_1.5.3          
 #&gt; [115] openxlsx_4.2.9         rlang_1.3.0            fastmatch_1.1-8</code></pre>
 </div>
@@ -1112,7 +1112,7 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-11-14.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

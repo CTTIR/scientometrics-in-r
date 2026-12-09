@@ -244,7 +244,7 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">display_name</span>, <span class="va">cited_by_count</span>, <span class="va">funders</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Works with observed funder IDs: {nrow(funded)} / {nrow(works)} ({scales::percent(nrow(funded)/nrow(works))})\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Works with observed funder IDs: 228 / 400 (57%)</code></pre>
+<pre><code>#&gt; Works with observed funder IDs: 247 / 400 (62%)</code></pre>
 <div class="sourceCode" id="cb448"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">funded</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"No usable funder records occur in this sample. Funder summaries are unavailable; missing metadata does not establish that the papers were unfunded.\n"</span><span class="op">)</span></span>
@@ -261,10 +261,10 @@
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Funder-work pairs: {nrow(funder_data)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Funder-work pairs: 365</code></pre>
+<pre><code>#&gt; Funder-work pairs: 461</code></pre>
 <div class="sourceCode" id="cb451"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Unique funders: {n_distinct(funder_data$funder_id)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Unique funders: 195</code></pre>
+<pre><code>#&gt; Unique funders: 233</code></pre>
 </div>
 <div class="section level3" id="top-funders-by-publication-count" number="30.4.2">
 <h3>
@@ -775,74 +775,74 @@ Figure 30.1: Up to 15 funders by the number of sampled publications with observe
 </tr></thead>
 <tbody class="gt_table_body">
 <tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322025</td>
-<td class="gt_row gt_left" headers="funder">Conselho Nacional de Desenvolvimento Científico e Tecnológico</td>
-<td class="gt_row gt_right" headers="n_pubs">6</td>
-<td class="gt_row gt_right" headers="mean_cites">58.3</td>
-<td class="gt_row gt_right" headers="median_cites">45.5</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320335869</td>
-<td class="gt_row gt_left" headers="funder">National Social Science Fund of China</td>
-<td class="gt_row gt_right" headers="n_pubs">8</td>
-<td class="gt_row gt_right" headers="mean_cites">37.2</td>
-<td class="gt_row gt_right" headers="median_cites">20.0</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320327557</td>
-<td class="gt_row gt_left" headers="funder">National Office for Philosophy and Social Sciences</td>
-<td class="gt_row gt_right" headers="n_pubs">6</td>
-<td class="gt_row gt_right" headers="mean_cites">36.0</td>
-<td class="gt_row gt_right" headers="median_cites">25.5</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322120</td>
-<td class="gt_row gt_left" headers="funder">National Research Foundation of Korea</td>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320338464</td>
+<td class="gt_row gt_left" headers="funder">Natural Science Foundation of Zhejiang Province</td>
 <td class="gt_row gt_right" headers="n_pubs">5</td>
-<td class="gt_row gt_right" headers="mean_cites">34.2</td>
-<td class="gt_row gt_right" headers="median_cites">20.0</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321091</td>
-<td class="gt_row gt_left" headers="funder">Coordenação de Aperfeiçoamento de Pessoal de Nível Superior</td>
-<td class="gt_row gt_right" headers="n_pubs">8</td>
-<td class="gt_row gt_right" headers="mean_cites">30.8</td>
-<td class="gt_row gt_right" headers="median_cites">20.5</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321114</td>
-<td class="gt_row gt_left" headers="funder">Bundesministerium für Bildung und Forschung</td>
-<td class="gt_row gt_right" headers="n_pubs">10</td>
-<td class="gt_row gt_right" headers="mean_cites">30.8</td>
-<td class="gt_row gt_right" headers="median_cites">25.0</td>
+<td class="gt_row gt_right" headers="mean_cites">477.4</td>
+<td class="gt_row gt_right" headers="median_cites">71.0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321001</td>
 <td class="gt_row gt_left" headers="funder">National Natural Science Foundation of China</td>
-<td class="gt_row gt_right" headers="n_pubs">49</td>
-<td class="gt_row gt_right" headers="mean_cites">28.1</td>
-<td class="gt_row gt_right" headers="median_cites">24.0</td>
+<td class="gt_row gt_right" headers="n_pubs">57</td>
+<td class="gt_row gt_right" headers="mean_cites">64.6</td>
+<td class="gt_row gt_right" headers="median_cites">21.0</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320320879</td>
-<td class="gt_row gt_left" headers="funder">Deutsche Forschungsgemeinschaft</td>
-<td class="gt_row gt_right" headers="n_pubs">6</td>
-<td class="gt_row gt_right" headers="mean_cites">26.3</td>
-<td class="gt_row gt_right" headers="median_cites">25.5</td>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321114</td>
+<td class="gt_row gt_left" headers="funder">Bundesministerium für Forschung, Technologie und Raumfahrt</td>
+<td class="gt_row gt_right" headers="n_pubs">14</td>
+<td class="gt_row gt_right" headers="mean_cites">46.3</td>
+<td class="gt_row gt_right" headers="median_cites">34.5</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320320719</td>
-<td class="gt_row gt_left" headers="funder">Department of Science and Technology, Ministry of Science and Technology, India</td>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322930</td>
+<td class="gt_row gt_left" headers="funder">Ministerio de Ciencia e Innovación</td>
 <td class="gt_row gt_right" headers="n_pubs">5</td>
-<td class="gt_row gt_right" headers="mean_cites">26.2</td>
-<td class="gt_row gt_right" headers="median_cites">17.0</td>
+<td class="gt_row gt_right" headers="mean_cites">41.8</td>
+<td class="gt_row gt_right" headers="median_cites">31.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320327557</td>
+<td class="gt_row gt_left" headers="funder">National Office for Philosophy and Social Sciences</td>
+<td class="gt_row gt_right" headers="n_pubs">9</td>
+<td class="gt_row gt_right" headers="mean_cites">36.3</td>
+<td class="gt_row gt_right" headers="median_cites">28.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320335869</td>
+<td class="gt_row gt_left" headers="funder">National Social Science Fund of China</td>
+<td class="gt_row gt_right" headers="n_pubs">12</td>
+<td class="gt_row gt_right" headers="mean_cites">36.0</td>
+<td class="gt_row gt_right" headers="median_cites">30.5</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320320671</td>
+<td class="gt_row gt_left" headers="funder">National Research Foundation</td>
+<td class="gt_row gt_right" headers="n_pubs">5</td>
+<td class="gt_row gt_right" headers="mean_cites">35.4</td>
+<td class="gt_row gt_right" headers="median_cites">22.0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320334764</td>
 <td class="gt_row gt_left" headers="funder">Japan Society for the Promotion of Science</td>
-<td class="gt_row gt_right" headers="n_pubs">6</td>
-<td class="gt_row gt_right" headers="mean_cites">24.3</td>
-<td class="gt_row gt_right" headers="median_cites">17.0</td>
+<td class="gt_row gt_right" headers="n_pubs">5</td>
+<td class="gt_row gt_right" headers="mean_cites">34.2</td>
+<td class="gt_row gt_right" headers="median_cites">32.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320324116</td>
+<td class="gt_row gt_left" headers="funder">Wuhan University</td>
+<td class="gt_row gt_right" headers="n_pubs">5</td>
+<td class="gt_row gt_right" headers="mean_cites">29.8</td>
+<td class="gt_row gt_right" headers="median_cites">31.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320320300</td>
+<td class="gt_row gt_left" headers="funder">European Commission</td>
+<td class="gt_row gt_right" headers="n_pubs">9</td>
+<td class="gt_row gt_right" headers="mean_cites">28.9</td>
+<td class="gt_row gt_right" headers="median_cites">16.0</td>
 </tr>
 </tbody>
 </table></div>
@@ -990,7 +990,7 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 #&gt;  [7] visNetwork_2.1.4          ggraph_2.2.2             
 #&gt;  [9] tidygraph_1.3.1           igraph_2.3.4             
 #&gt; [11] quanteda_4.5.1            pdftools_3.9.1           
-#&gt; [13] arrow_26.0.1.1            bibliometrix_5.5.0       
+#&gt; [13] arrow_26.0.1.1            bibliometrix_5.6.0       
 #&gt; [15] RefManageR_1.4.0          bib2df_1.1.2.0           
 #&gt; [17] rcrossref_1.2.1           gt_1.4.0                 
 #&gt; [19] tidytext_0.4.3            glue_1.8.1               
@@ -998,7 +998,7 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 #&gt; [23] forcats_1.0.1             stringr_1.6.0            
 #&gt; [25] dplyr_1.2.1               purrr_1.2.2              
 #&gt; [27] readr_2.2.0               tidyr_1.3.2              
-#&gt; [29] tibble_3.3.1              ggplot2_4.0.4            
+#&gt; [29] tibble_3.3.1              ggplot2_4.0.5            
 #&gt; [31] tidyverse_2.0.0          
 #&gt; 
 #&gt; loaded via a namespace (and not attached):
@@ -1007,7 +1007,7 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 #&gt;   [7] farver_2.1.2           rmarkdown_2.32         fs_2.1.0              
 #&gt;  [10] vctrs_0.7.3            memoise_2.0.1          askpass_1.2.1         
 #&gt;  [13] base64enc_0.1-6        htmltools_0.5.9        contentanalysis_1.1.1 
-#&gt;  [16] curl_8.1.0             janeaustenr_1.0.0      cellranger_1.1.0      
+#&gt;  [16] curl_8.2.0             janeaustenr_1.0.0      cellranger_1.1.0      
 #&gt;  [19] sass_0.5.0             bslib_0.12.0           htmlwidgets_1.6.4     
 #&gt;  [22] tokenizers_0.3.0       plyr_1.8.9             httr2_1.3.0           
 #&gt;  [25] plotly_4.12.1          cachem_1.1.0           dimensionsR_0.0.3     
@@ -1018,8 +1018,8 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 #&gt;  [40] labeling_0.4.3         urltools_1.7.3.1       timechange_0.4.0      
 #&gt;  [43] mgcv_1.9-4             polyclip_1.10-7        httr_1.4.9            
 #&gt;  [46] compiler_4.6.1         here_1.0.2             bit64_4.8.6           
-#&gt;  [49] withr_3.0.3            S7_1.0.0               viridis_0.6.5         
-#&gt;  [52] ggforce_0.5.0          MASS_7.3-65            bibliometrixData_0.3.0
+#&gt;  [49] withr_3.0.3            S7_1.0.1               viridis_0.6.5         
+#&gt;  [52] ggforce_0.6.0          MASS_7.3-65            bibliometrixData_0.3.0
 #&gt;  [55] tools_4.6.1            otel_0.3.0             stopwords_2.3         
 #&gt;  [58] zip_3.0.2              httpuv_1.6.17          rentrez_1.2.4         
 #&gt;  [61] nlme_3.1-169           promises_1.5.0         grid_4.6.1            
@@ -1033,14 +1033,14 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 #&gt;  [85] tidyselect_1.2.1       tm_0.7-20              miniUI_0.1.2          
 #&gt;  [88] downlit_0.4.5          knitr_1.52             gridExtra_2.3.1       
 #&gt;  [91] NLP_0.3-3              bookdown_0.48          stats4_4.6.1          
-#&gt;  [94] crul_1.6.0             xfun_0.62              graphlayouts_1.2.5    
+#&gt;  [94] crul_1.6.0             xfun_0.63              graphlayouts_1.3.0    
 #&gt;  [97] matrixStats_1.5.0      DT_0.34.0              humaniformat_0.6.0    
 #&gt; [100] stringi_1.8.9          qpdf_1.4.1             yaml_2.3.12           
 #&gt; [103] evaluate_1.0.5         httpcode_0.3.0         cli_3.6.6             
 #&gt; [106] xtable_1.8-8           jquerylib_0.1.4        Rcpp_1.1.2            
 #&gt; [109] readxl_1.6.0           triebeard_0.4.1        XML_3.99-0.25         
 #&gt; [112] parallel_4.6.1         assertthat_0.2.1       pubmedR_1.1.0         
-#&gt; [115] slam_0.1-56            viridisLite_0.4.3      scales_1.4.0          
+#&gt; [115] slam_0.1-57            viridisLite_0.4.3      scales_1.4.0          
 #&gt; [118] crayon_1.5.3           openxlsx_4.2.9         rlang_1.3.0           
 #&gt; [121] fastmatch_1.1-8</code></pre>
 </div>
@@ -1165,7 +1165,7 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-11-14.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
