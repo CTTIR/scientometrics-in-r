@@ -284,16 +284,16 @@
 <pre><code>#&gt; Nearest neighbours of 'citation':
 #&gt; $citation
 #&gt;       term1       term2 similarity rank
-#&gt; 1  citation   sentiment      0.731    1
-#&gt; 2  citation   citations      0.703    2
-#&gt; 3  citation      counts      0.694    3
-#&gt; 4  citation    meanings      0.681    4
-#&gt; 5  citation    classify      0.677    5
-#&gt; 6  citation        uses      0.665    6
-#&gt; 7  citation        meta      0.649    7
-#&gt; 8  citation description      0.648    8
-#&gt; 9  citation  additional      0.645    9
-#&gt; 10 citation       score      0.644   10</code></pre>
+#&gt; 1  citation   citations      0.725    1
+#&gt; 2  citation        uses      0.691    2
+#&gt; 3  citation description      0.672    3
+#&gt; 4  citation       novel      0.669    4
+#&gt; 5  citation   sentiment      0.667    5
+#&gt; 6  citation      intent      0.664    6
+#&gt; 7  citation      counts      0.662    7
+#&gt; 8  citation    classify      0.653    8
+#&gt; 9  citation      citing      0.646    9
+#&gt; 10 citation        cite      0.644   10</code></pre>
 </div>
 <div class="section level3" id="computing-document-embeddings-via-mean-pooling" number="24.4.3">
 <h3>
@@ -369,7 +369,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">top_similar</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"  [{round(sims[i], 3)}] {text_df_valid$title[i]}\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; [0.95] Impact of model settings on the text-based Rao diversity index[0.943] Thirty years of research into hate speech: topics of interest and their evolution[0.941] A Deep Multi-Tasking Approach Leveraging on Cited-Citing Paper Relationship For Citation Intent Classification[0.94] Evolution of research topics in LIS between 1996 and 2019: an analysis based on latent Dirichlet allocation topic model[0.938] Analyzing the impact of companies on AI research based on publications</code></pre>
+<pre><code>#&gt; [0.944] Impact of model settings on the text-based Rao diversity index[0.939] A Deep Multi-Tasking Approach Leveraging on Cited-Citing Paper Relationship For Citation Intent Classification[0.938] Thirty years of research into hate speech: topics of interest and their evolution[0.936] Analyzing the impact of companies on AI research based on publications[0.936] The aging effect in evolving scientific citation networks</code></pre>
 </div>
 <div class="section level3" id="embedding-clusters-vs.-citation-impact" number="24.4.6">
 <h3>
