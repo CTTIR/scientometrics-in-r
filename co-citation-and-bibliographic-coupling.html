@@ -18,7 +18,7 @@
 <meta content="Chapter 16 Co-citation and Bibliographic Coupling | Scientometrics in R" name="twitter:title"/>
 <meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   16.1 Learning objectives After completing this chapter, you will be able to: Distinguish co-citation analysis from bibliographic coupling..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
 <link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
@@ -248,10 +248,10 @@
 <pre><code>#&gt; Citing works: 200</code></pre>
 <div class="sourceCode" id="cb237"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Cited works: {n_distinct(refs$cited_id)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Cited works: 7925</code></pre>
+<pre><code>#&gt; Cited works: 7859</code></pre>
 <div class="sourceCode" id="cb239"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Citation links: {nrow(refs)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Citation links: 9015</code></pre>
+<pre><code>#&gt; Citation links: 9134</code></pre>
 </div>
 <div class="section level3" id="building-a-co-citation-network" number="16.4.2">
 <h3>
@@ -269,7 +269,7 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">cocit_count</span> <span class="op">&gt;=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Co-citation pairs (count &gt;= 3): {nrow(cocit_top)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Co-citation pairs (count &gt;= 3): 112</code></pre>
+<pre><code>#&gt; Co-citation pairs (count &gt;= 3): 137</code></pre>
 <div class="sourceCode" id="cb243"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">g_cocit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/graph_from_data_frame.html">graph_from_data_frame</a></span><span class="op">(</span></span>
 <span>  <span class="va">cocit_top</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">cited_id_a</span>, <span class="va">cited_id_b</span>, weight <span class="op">=</span> <span class="va">cocit_count</span><span class="op">)</span>,</span>
@@ -278,7 +278,7 @@
 <span>  <span class="fu"><a href="https://r.igraph.org/reference/simplify.html">simplify</a></span><span class="op">(</span>edge.attr.comb <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Co-citation network: {vcount(g_cocit)} nodes, {ecount(g_cocit)} edges\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Co-citation network: 83 nodes, 112 edges</code></pre>
+<pre><code>#&gt; Co-citation network: 99 nodes, 137 edges</code></pre>
 </div>
 <div class="section level3" id="building-a-bibliographic-coupling-network" number="16.4.3">
 <h3>
@@ -296,7 +296,7 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">shared_refs</span> <span class="op">&gt;=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Bibliographic coupling pairs (shared refs &gt;= 5): {nrow(bibcoup_top)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Bibliographic coupling pairs (shared refs &gt;= 5): 43</code></pre>
+<pre><code>#&gt; Bibliographic coupling pairs (shared refs &gt;= 5): 52</code></pre>
 <div class="sourceCode" id="cb247"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">g_bibcoup</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/graph_from_data_frame.html">graph_from_data_frame</a></span><span class="op">(</span></span>
 <span>  <span class="va">bibcoup_top</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">citing_id_a</span>, <span class="va">citing_id_b</span>, weight <span class="op">=</span> <span class="va">shared_refs</span><span class="op">)</span>,</span>
@@ -305,7 +305,7 @@
 <span>  <span class="fu"><a href="https://r.igraph.org/reference/simplify.html">simplify</a></span><span class="op">(</span>edge.attr.comb <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Coupling network: {vcount(g_bibcoup)} nodes, {ecount(g_bibcoup)} edges\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Coupling network: 47 nodes, 43 edges</code></pre>
+<pre><code>#&gt; Coupling network: 60 nodes, 52 edges</code></pre>
 </div>
 <div class="section level3" id="visualisation" number="16.4.4">
 <h3>
@@ -382,23 +382,23 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">comparison</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://gt.rstudio.com/reference/gt.html">gt</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div id="ybydsfpwfl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ybydsfpwfl table {
+<div id="gbpjzsoaxj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gbpjzsoaxj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ybydsfpwfl thead, #ybydsfpwfl tbody, #ybydsfpwfl tfoot, #ybydsfpwfl tr, #ybydsfpwfl td, #ybydsfpwfl th {
+#gbpjzsoaxj thead, #gbpjzsoaxj tbody, #gbpjzsoaxj tfoot, #gbpjzsoaxj tr, #gbpjzsoaxj td, #gbpjzsoaxj th {
   border-style: none;
 }
 
-#ybydsfpwfl p {
+#gbpjzsoaxj p {
   margin: 0;
   padding: 0;
 }
 
-#ybydsfpwfl .gt_table {
+#gbpjzsoaxj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -424,12 +424,12 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-left-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_caption {
+#gbpjzsoaxj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ybydsfpwfl .gt_title {
+#gbpjzsoaxj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -441,7 +441,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-bottom-width: 0;
 }
 
-#ybydsfpwfl .gt_subtitle {
+#gbpjzsoaxj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -453,7 +453,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-top-width: 0;
 }
 
-#ybydsfpwfl .gt_heading {
+#gbpjzsoaxj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -465,13 +465,13 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-right-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_bottom_border {
+#gbpjzsoaxj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_col_headings {
+#gbpjzsoaxj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -486,7 +486,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-right-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_col_heading {
+#gbpjzsoaxj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -506,7 +506,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   overflow-x: hidden;
 }
 
-#ybydsfpwfl .gt_column_spanner_outer {
+#gbpjzsoaxj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -518,15 +518,15 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   padding-right: 4px;
 }
 
-#ybydsfpwfl .gt_column_spanner_outer:first-child {
+#gbpjzsoaxj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ybydsfpwfl .gt_column_spanner_outer:last-child {
+#gbpjzsoaxj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ybydsfpwfl .gt_column_spanner {
+#gbpjzsoaxj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -538,11 +538,11 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   width: 100%;
 }
 
-#ybydsfpwfl .gt_spanner_row {
+#gbpjzsoaxj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ybydsfpwfl .gt_group_heading {
+#gbpjzsoaxj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -568,7 +568,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   text-align: left;
 }
 
-#ybydsfpwfl .gt_empty_group_heading {
+#gbpjzsoaxj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -583,15 +583,15 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   vertical-align: middle;
 }
 
-#ybydsfpwfl .gt_from_md > :first-child {
+#gbpjzsoaxj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ybydsfpwfl .gt_from_md > :last-child {
+#gbpjzsoaxj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ybydsfpwfl .gt_row {
+#gbpjzsoaxj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -610,7 +610,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   overflow-x: hidden;
 }
 
-#ybydsfpwfl .gt_stub {
+#gbpjzsoaxj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -623,7 +623,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   padding-right: 5px;
 }
 
-#ybydsfpwfl .gt_stub_row_group {
+#gbpjzsoaxj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -637,15 +637,15 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   vertical-align: top;
 }
 
-#ybydsfpwfl .gt_row_group_first td {
+#gbpjzsoaxj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ybydsfpwfl .gt_row_group_first th {
+#gbpjzsoaxj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ybydsfpwfl .gt_summary_row {
+#gbpjzsoaxj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -655,16 +655,16 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   padding-right: 5px;
 }
 
-#ybydsfpwfl .gt_first_summary_row {
+#gbpjzsoaxj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_first_summary_row.thick {
+#gbpjzsoaxj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ybydsfpwfl .gt_last_summary_row {
+#gbpjzsoaxj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -674,7 +674,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-bottom-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_grand_summary_row {
+#gbpjzsoaxj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -684,7 +684,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   padding-right: 5px;
 }
 
-#ybydsfpwfl .gt_first_grand_summary_row {
+#gbpjzsoaxj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -694,7 +694,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-top-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_last_grand_summary_row_top {
+#gbpjzsoaxj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -704,11 +704,11 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-bottom-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_striped {
+#gbpjzsoaxj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ybydsfpwfl .gt_table_body {
+#gbpjzsoaxj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -717,7 +717,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-bottom-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_footnotes {
+#gbpjzsoaxj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -731,7 +731,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-right-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_footnote {
+#gbpjzsoaxj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -740,7 +740,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   padding-right: 5px;
 }
 
-#ybydsfpwfl .gt_sourcenotes {
+#gbpjzsoaxj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -754,7 +754,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   border-right-color: #D3D3D3;
 }
 
-#ybydsfpwfl .gt_sourcenote {
+#gbpjzsoaxj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -762,72 +762,72 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
   padding-right: 5px;
 }
 
-#ybydsfpwfl .gt_left {
+#gbpjzsoaxj .gt_left {
   text-align: left;
 }
 
-#ybydsfpwfl .gt_center {
+#gbpjzsoaxj .gt_center {
   text-align: center;
 }
 
-#ybydsfpwfl .gt_right {
+#gbpjzsoaxj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ybydsfpwfl .gt_font_normal {
+#gbpjzsoaxj .gt_font_normal {
   font-weight: normal;
 }
 
-#ybydsfpwfl .gt_font_bold {
+#gbpjzsoaxj .gt_font_bold {
   font-weight: bold;
 }
 
-#ybydsfpwfl .gt_font_italic {
+#gbpjzsoaxj .gt_font_italic {
   font-style: italic;
 }
 
-#ybydsfpwfl .gt_super {
+#gbpjzsoaxj .gt_super {
   font-size: 65%;
 }
 
-#ybydsfpwfl .gt_footnote_marks {
+#gbpjzsoaxj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ybydsfpwfl .gt_asterisk {
+#gbpjzsoaxj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ybydsfpwfl .gt_indent_1 {
+#gbpjzsoaxj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ybydsfpwfl .gt_indent_2 {
+#gbpjzsoaxj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ybydsfpwfl .gt_indent_3 {
+#gbpjzsoaxj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ybydsfpwfl .gt_indent_4 {
+#gbpjzsoaxj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ybydsfpwfl .gt_indent_5 {
+#gbpjzsoaxj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ybydsfpwfl .katex-display {
+#gbpjzsoaxj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ybydsfpwfl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gbpjzsoaxj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -842,17 +842,17 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
 <tbody class="gt_table_body">
 <tr>
 <td class="gt_row gt_left" headers="Method">Co-citation</td>
-<td class="gt_row gt_right" headers="Nodes">83</td>
-<td class="gt_row gt_right" headers="Edges">112</td>
-<td class="gt_row gt_right" headers="Components">20</td>
-<td class="gt_row gt_right" headers="Density">0.0329</td>
+<td class="gt_row gt_right" headers="Nodes">99</td>
+<td class="gt_row gt_right" headers="Edges">137</td>
+<td class="gt_row gt_right" headers="Components">21</td>
+<td class="gt_row gt_right" headers="Density">0.0282</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Method">Bibliographic coupling</td>
-<td class="gt_row gt_right" headers="Nodes">47</td>
-<td class="gt_row gt_right" headers="Edges">43</td>
-<td class="gt_row gt_right" headers="Components">13</td>
-<td class="gt_row gt_right" headers="Density">0.0398</td>
+<td class="gt_row gt_right" headers="Nodes">60</td>
+<td class="gt_row gt_right" headers="Edges">52</td>
+<td class="gt_row gt_right" headers="Components">17</td>
+<td class="gt_row gt_right" headers="Density">0.0294</td>
 </tr>
 </tbody>
 </table></div>
@@ -1021,30 +1021,175 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
 #&gt; [106] rlang_1.3.0            fastmatch_1.1-8</code></pre>
 </div>
 </div>
-<!-- Dark/light mode toggle -->
-<div class="sticky-item">
-<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
-<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
-</button>
-</div>
+<button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
 <script>
-  (function () {
-    var stored = localStorage.getItem('themeMode');
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var initial = stored || (prefersDark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', initial);
-
-    document.addEventListener('DOMContentLoaded', function () {
-      var btn = document.getElementById('mode-switch');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme');
-        var next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('themeMode', next);
-      });
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
     });
-  })();
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
 </script><!-- Links are limited to nonempty artifacts inventoried after rendering. --><script>
   document.addEventListener("DOMContentLoaded", function () {
     var extraList = document.querySelector(".book-extra ul.list-unstyled");
@@ -1142,7 +1287,7 @@ Figure 16.2: Bibliographic coupling network of Scientometrics articles (2020–2
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

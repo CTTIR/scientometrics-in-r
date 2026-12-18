@@ -18,7 +18,7 @@
 <meta content="Chapter 30 Funding Analysis and Grant-to-Publication Linkage | Scientometrics in R" name="twitter:title"/>
 <meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   30.1 Learning objectives After completing this chapter, you will be able to: Extract funder information from OpenAlex work records Compute..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
 <link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
@@ -244,7 +244,7 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">display_name</span>, <span class="va">cited_by_count</span>, <span class="va">funders</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Works with observed funder IDs: {nrow(funded)} / {nrow(works)} ({scales::percent(nrow(funded)/nrow(works))})\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Works with observed funder IDs: 247 / 400 (62%)</code></pre>
+<pre><code>#&gt; Works with observed funder IDs: 250 / 400 (62%)</code></pre>
 <div class="sourceCode" id="cb448"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">funded</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"No usable funder records occur in this sample. Funder summaries are unavailable; missing metadata does not establish that the papers were unfunded.\n"</span><span class="op">)</span></span>
@@ -261,10 +261,10 @@
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Funder-work pairs: {nrow(funder_data)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Funder-work pairs: 461</code></pre>
+<pre><code>#&gt; Funder-work pairs: 667</code></pre>
 <div class="sourceCode" id="cb451"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Unique funders: {n_distinct(funder_data$funder_id)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Unique funders: 233</code></pre>
+<pre><code>#&gt; Unique funders: 424</code></pre>
 </div>
 <div class="section level3" id="top-funders-by-publication-count" number="30.4.2">
 <h3>
@@ -775,74 +775,74 @@ Figure 30.1: Up to 15 funders by the number of sampled publications with observe
 </tr></thead>
 <tbody class="gt_table_body">
 <tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320338464</td>
-<td class="gt_row gt_left" headers="funder">Natural Science Foundation of Zhejiang Province</td>
-<td class="gt_row gt_right" headers="n_pubs">5</td>
-<td class="gt_row gt_right" headers="mean_cites">477.4</td>
-<td class="gt_row gt_right" headers="median_cites">71.0</td>
-</tr>
-<tr>
 <td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321001</td>
 <td class="gt_row gt_left" headers="funder">National Natural Science Foundation of China</td>
-<td class="gt_row gt_right" headers="n_pubs">57</td>
-<td class="gt_row gt_right" headers="mean_cites">64.6</td>
-<td class="gt_row gt_right" headers="median_cites">21.0</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321114</td>
-<td class="gt_row gt_left" headers="funder">Bundesministerium für Forschung, Technologie und Raumfahrt</td>
-<td class="gt_row gt_right" headers="n_pubs">14</td>
-<td class="gt_row gt_right" headers="mean_cites">46.3</td>
-<td class="gt_row gt_right" headers="median_cites">34.5</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322930</td>
-<td class="gt_row gt_left" headers="funder">Ministerio de Ciencia e Innovación</td>
-<td class="gt_row gt_right" headers="n_pubs">5</td>
-<td class="gt_row gt_right" headers="mean_cites">41.8</td>
-<td class="gt_row gt_right" headers="median_cites">31.0</td>
+<td class="gt_row gt_right" headers="n_pubs">50</td>
+<td class="gt_row gt_right" headers="mean_cites">63.2</td>
+<td class="gt_row gt_right" headers="median_cites">20.5</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320327557</td>
 <td class="gt_row gt_left" headers="funder">National Office for Philosophy and Social Sciences</td>
-<td class="gt_row gt_right" headers="n_pubs">9</td>
-<td class="gt_row gt_right" headers="mean_cites">36.3</td>
-<td class="gt_row gt_right" headers="median_cites">28.0</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320335869</td>
-<td class="gt_row gt_left" headers="funder">National Social Science Fund of China</td>
-<td class="gt_row gt_right" headers="n_pubs">12</td>
-<td class="gt_row gt_right" headers="mean_cites">36.0</td>
-<td class="gt_row gt_right" headers="median_cites">30.5</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320320671</td>
-<td class="gt_row gt_left" headers="funder">National Research Foundation</td>
-<td class="gt_row gt_right" headers="n_pubs">5</td>
-<td class="gt_row gt_right" headers="mean_cites">35.4</td>
-<td class="gt_row gt_right" headers="median_cites">22.0</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320334764</td>
-<td class="gt_row gt_left" headers="funder">Japan Society for the Promotion of Science</td>
-<td class="gt_row gt_right" headers="n_pubs">5</td>
-<td class="gt_row gt_right" headers="mean_cites">34.2</td>
-<td class="gt_row gt_right" headers="median_cites">32.0</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320324116</td>
-<td class="gt_row gt_left" headers="funder">Wuhan University</td>
-<td class="gt_row gt_right" headers="n_pubs">5</td>
-<td class="gt_row gt_right" headers="mean_cites">29.8</td>
+<td class="gt_row gt_right" headers="n_pubs">6</td>
+<td class="gt_row gt_right" headers="mean_cites">35.0</td>
 <td class="gt_row gt_right" headers="median_cites">31.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321114</td>
+<td class="gt_row gt_left" headers="funder">Bundesministerium für Forschung, Technologie und Raumfahrt</td>
+<td class="gt_row gt_right" headers="n_pubs">11</td>
+<td class="gt_row gt_right" headers="mean_cites">32.5</td>
+<td class="gt_row gt_right" headers="median_cites">25.0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320320300</td>
 <td class="gt_row gt_left" headers="funder">European Commission</td>
 <td class="gt_row gt_right" headers="n_pubs">9</td>
-<td class="gt_row gt_right" headers="mean_cites">28.9</td>
-<td class="gt_row gt_right" headers="median_cites">16.0</td>
+<td class="gt_row gt_right" headers="mean_cites">32.2</td>
+<td class="gt_row gt_right" headers="median_cites">25.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322930</td>
+<td class="gt_row gt_left" headers="funder">Ministerio de Ciencia e Innovación</td>
+<td class="gt_row gt_right" headers="n_pubs">8</td>
+<td class="gt_row gt_right" headers="mean_cites">29.5</td>
+<td class="gt_row gt_right" headers="median_cites">23.5</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322025</td>
+<td class="gt_row gt_left" headers="funder">Conselho Nacional de Desenvolvimento Científico e Tecnológico</td>
+<td class="gt_row gt_right" headers="n_pubs">9</td>
+<td class="gt_row gt_right" headers="mean_cites">29.1</td>
+<td class="gt_row gt_right" headers="median_cites">20.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321091</td>
+<td class="gt_row gt_left" headers="funder">Coordenação de Aperfeiçoamento de Pessoal de Nível Superior</td>
+<td class="gt_row gt_right" headers="n_pubs">12</td>
+<td class="gt_row gt_right" headers="mean_cites">26.8</td>
+<td class="gt_row gt_right" headers="median_cites">18.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320335869</td>
+<td class="gt_row gt_left" headers="funder">National Social Science Fund of China</td>
+<td class="gt_row gt_right" headers="n_pubs">10</td>
+<td class="gt_row gt_right" headers="mean_cites">25.9</td>
+<td class="gt_row gt_right" headers="median_cites">21.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322120</td>
+<td class="gt_row gt_left" headers="funder">National Research Foundation of Korea</td>
+<td class="gt_row gt_right" headers="n_pubs">7</td>
+<td class="gt_row gt_right" headers="mean_cites">23.7</td>
+<td class="gt_row gt_right" headers="median_cites">27.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322725</td>
+<td class="gt_row gt_left" headers="funder">China Scholarship Council</td>
+<td class="gt_row gt_right" headers="n_pubs">7</td>
+<td class="gt_row gt_right" headers="mean_cites">23.4</td>
+<td class="gt_row gt_right" headers="median_cites">17.0</td>
 </tr>
 </tbody>
 </table></div>
@@ -1045,30 +1045,175 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 #&gt; [121] fastmatch_1.1-8</code></pre>
 </div>
 </div>
-<!-- Dark/light mode toggle -->
-<div class="sticky-item">
-<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
-<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
-</button>
-</div>
+<button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
 <script>
-  (function () {
-    var stored = localStorage.getItem('themeMode');
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var initial = stored || (prefersDark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', initial);
-
-    document.addEventListener('DOMContentLoaded', function () {
-      var btn = document.getElementById('mode-switch');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme');
-        var next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('themeMode', next);
-      });
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
     });
-  })();
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
 </script><!-- Links are limited to nonempty artifacts inventoried after rendering. --><script>
   document.addEventListener("DOMContentLoaded", function () {
     var extraList = document.querySelector(".book-extra ul.list-unstyled");
@@ -1165,7 +1310,7 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

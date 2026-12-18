@@ -18,7 +18,7 @@
 <meta content="Chapter 1 What Is Scientometrics? | Scientometrics in R" name="twitter:title"/>
 <meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   1.1 Learning objectives After completing this chapter, you will be able to: Define scientometrics, bibliometrics, and informetrics and..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script crossorigin="anonymous" src="https://kit.fontawesome.com/6ecbd6c532.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
 <link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
@@ -275,51 +275,51 @@
 <code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">works</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Rows: 500
 #&gt; Columns: 45
-#&gt; $ id                            &lt;chr&gt; "https://openalex.org/W3000543377", "htt…
-#&gt; $ title                         &lt;chr&gt; "Researchers who lead the trends", "Efic…
-#&gt; $ display_name                  &lt;chr&gt; "Researchers who lead the trends", "Efic…
-#&gt; $ authorships                   &lt;list&gt; [&lt;tbl_df[3 x 9]&gt;], [&lt;tbl_df[1 x 9]&gt;], […
-#&gt; $ abstract                      &lt;chr&gt; "Xuan-Hung Doan, Phuong-Tram T. Nguyen, …
-#&gt; $ doi                           &lt;chr&gt; NA, NA, "https://doi.org/10.1007/s11301-…
-#&gt; $ publication_date              &lt;date&gt; 2019-01-01, 2023-02-28, 2022-07-05, 201…
-#&gt; $ publication_year              &lt;int&gt; 2019, 2023, 2022, 2017, 2014, 2022, 2021…
+#&gt; $ id                            &lt;chr&gt; "https://openalex.org/W3021979189", "htt…
+#&gt; $ title                         &lt;chr&gt; "ROSI - Visualising open scientometric i…
+#&gt; $ display_name                  &lt;chr&gt; "ROSI - Visualising open scientometric i…
+#&gt; $ authorships                   &lt;list&gt; [&lt;tbl_df[2 x 9]&gt;], [&lt;tbl_df[1 x 9]&gt;], […
+#&gt; $ abstract                      &lt;chr&gt; "Many researchers and research instituti…
+#&gt; $ doi                           &lt;chr&gt; "https://doi.org/10.5281/zenodo.3900105"…
+#&gt; $ publication_date              &lt;date&gt; 2020-01-01, 2017-09-23, 2021-12-30, 202…
+#&gt; $ publication_year              &lt;int&gt; 2020, 2017, 2021, 2023, 2015, 2022, 2020…
 #&gt; $ relevance_score               &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…
-#&gt; $ fwci                          &lt;dbl&gt; 0.000, NA, 2.102, NA, 50.151, 0.000, 0.0…
-#&gt; $ cited_by_count                &lt;int&gt; 0, 0, 26, 5, 150, 1, 0, 14, 1, 1, 110, 2…
-#&gt; $ counts_by_year                &lt;list&gt; NA, NA, [&lt;data.frame[4 x 2]&gt;], [&lt;data.f…
-#&gt; $ ids                           &lt;list&gt; &lt;"https://openalex.org/W3000543377", "3…
-#&gt; $ type                          &lt;chr&gt; "article", "dissertation", "article", "e…
-#&gt; $ is_oa                         &lt;lgl&gt; TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, TR…
+#&gt; $ fwci                          &lt;dbl&gt; NA, 0.000, 0.231, 0.341, 8.404, 1.477, 0…
+#&gt; $ cited_by_count                &lt;int&gt; 0, 0, 36, 3, 86, 14, 3, 2, 0, 1, 13, 2, …
+#&gt; $ counts_by_year                &lt;list&gt; NA, NA, [&lt;data.frame[5 x 2]&gt;], [&lt;data.f…
+#&gt; $ ids                           &lt;list&gt; &lt;"https://openalex.org/W3021979189", "h…
+#&gt; $ type                          &lt;chr&gt; "other", "article", "review", "article",…
+#&gt; $ is_oa                         &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, TRU…
 #&gt; $ is_oa_anywhere                &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE…
-#&gt; $ oa_status                     &lt;chr&gt; "green", "green", "green", "green", "hyb…
-#&gt; $ oa_url                        &lt;chr&gt; "https://philarchive.org/rec/DOARWL", "h…
+#&gt; $ oa_status                     &lt;chr&gt; "green", "diamond", "diamond", "diamond"…
+#&gt; $ oa_url                        &lt;chr&gt; "https://zenodo.org/records/3900106/file…
 #&gt; $ any_repository_has_fulltext   &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE…
-#&gt; $ source_display_name           &lt;chr&gt; "PhilPapers (PhilPapers Foundation)", "L…
-#&gt; $ source_id                     &lt;chr&gt; "https://openalex.org/S4306402130", "htt…
-#&gt; $ issn_l                        &lt;chr&gt; NA, NA, "2198-1639", "0350-199X", "0138-…
-#&gt; $ host_organization             &lt;chr&gt; NA, "https://openalex.org/I4383465926", …
-#&gt; $ host_organization_name        &lt;chr&gt; NA, "LA Referencia", "Springer Science+B…
-#&gt; $ landing_page_url              &lt;chr&gt; "https://philarchive.org/rec/DOARWL", "h…
-#&gt; $ pdf_url                       &lt;chr&gt; NA, "https://repositorio.ufpe.br/bitstre…
-#&gt; $ license                       &lt;chr&gt; NA, "cc-by-nc-nd", NA, NA, "other-oa", "…
-#&gt; $ version                       &lt;chr&gt; "submittedVersion", "publishedVersion", …
-#&gt; $ referenced_works              &lt;list&gt; &lt;"https://openalex.org/W1839630246", "h…
-#&gt; $ referenced_works_count        &lt;int&gt; 5, 76, 125, 4, 12, 7, 12, 39, 34, 35, 33…
-#&gt; $ related_works                 &lt;list&gt; &lt;"https://openalex.org/W2982273902", "h…
-#&gt; $ concepts                      &lt;list&gt; [&lt;data.frame[3 x 5]&gt;], [&lt;data.frame[10 …
+#&gt; $ source_display_name           &lt;chr&gt; "Zenodo (CERN European Organization for …
+#&gt; $ source_id                     &lt;chr&gt; "https://openalex.org/S4306400562", "htt…
+#&gt; $ issn_l                        &lt;chr&gt; NA, "2423-3773", "1511-1369", "1995-459X…
+#&gt; $ host_organization             &lt;chr&gt; "https://openalex.org/I67311998", "https…
+#&gt; $ host_organization_name        &lt;chr&gt; "European Organization for Nuclear Resea…
+#&gt; $ landing_page_url              &lt;chr&gt; "https://doi.org/10.5281/zenodo.3900105"…
+#&gt; $ pdf_url                       &lt;chr&gt; "https://zenodo.org/records/3900106/file…
+#&gt; $ license                       &lt;chr&gt; "cc-by", "cc-by", "cc-by-nc-sa", "cc-by"…
+#&gt; $ version                       &lt;chr&gt; NA, "publishedVersion", "publishedVersio…
+#&gt; $ referenced_works              &lt;list&gt; NA, NA, &lt;"https://openalex.org/W3984642…
+#&gt; $ referenced_works_count        &lt;int&gt; 0, 0, 49, 84, 119, 50, 41, 4, 24, 27, 96…
+#&gt; $ related_works                 &lt;list&gt; &lt;"https://openalex.org/W6962425843", "h…
+#&gt; $ concepts                      &lt;list&gt; [&lt;data.frame[3 x 5]&gt;], [&lt;data.frame[1 x…
 #&gt; $ topics                        &lt;list&gt; [&lt;tbl_df[12 x 5]&gt;], [&lt;tbl_df[12 x 5]&gt;],…
-#&gt; $ keywords                      &lt;list&gt; [&lt;data.frame[2 x 3]&gt;], [&lt;data.frame[10 …
+#&gt; $ keywords                      &lt;list&gt; [&lt;data.frame[10 x 3]&gt;], [&lt;data.frame[3 …
 #&gt; $ is_paratext                   &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE…
 #&gt; $ is_retracted                  &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE…
-#&gt; $ language                      &lt;chr&gt; "en", "pt", "en", "en", "en", "en", "en"…
-#&gt; $ sustainable_development_goals &lt;list&gt; NA, [&lt;data.frame[1 x 3]&gt;], NA, NA, NA, …
-#&gt; $ awards                        &lt;list&gt; NA, NA, &lt;"https://openalex.org/G5025884…
-#&gt; $ funders                       &lt;list&gt; NA, [&lt;data.frame[8 x 3]&gt;], [&lt;data.frame…
-#&gt; $ apc                           &lt;list&gt; NA, NA, [&lt;data.frame[2 x 5]&gt;], NA, [&lt;da…
-#&gt; $ first_page                    &lt;chr&gt; NA, NA, "1351", "236", "1773", "50", NA,…
-#&gt; $ last_page                     &lt;chr&gt; NA, NA, "1384", "238", "1779", "55", NA,…
-#&gt; $ volume                        &lt;chr&gt; NA, NA, "73", "71", "102", "12", NA, "20…
-#&gt; $ issue                         &lt;chr&gt; NA, NA, "3", "4", "2", "2", NA, NA, NA, …</code></pre>
+#&gt; $ language                      &lt;chr&gt; "en", "fa", "en", "en", "en", "en", "en"…
+#&gt; $ sustainable_development_goals &lt;list&gt; NA, NA, [&lt;data.frame[1 x 3]&gt;], [&lt;data.f…
+#&gt; $ awards                        &lt;list&gt; NA, NA, NA, NA, NA, &lt;"https://openalex.…
+#&gt; $ funders                       &lt;list&gt; NA, NA, NA, NA, NA, [&lt;data.frame[2 x 3]…
+#&gt; $ apc                           &lt;list&gt; NA, NA, NA, NA, [&lt;data.frame[2 x 5]&gt;], …
+#&gt; $ first_page                    &lt;chr&gt; NA, "1", "23", "20", "926", "S62", "2995…
+#&gt; $ last_page                     &lt;chr&gt; NA, "3", "37", "31", "945", "S76", "3004…
+#&gt; $ volume                        &lt;chr&gt; NA, "3", "9", "17", "112", "12", "9", "4…
+#&gt; $ issue                         &lt;chr&gt; NA, "6", "1", "3", NA, "Suppl", "6", NA,…</code></pre>
 <p>Each row is a scholarly work. Key columns include <code>display_name</code> (the title), <code>publication_date</code>, <code>cited_by_count</code>, <code>doi</code>, and <code>source_display_name</code> (the source or journal name).</p>
 </div>
 <div class="section level3" id="basic-descriptive-statistics" number="1.4.2">
@@ -342,7 +342,7 @@
 <pre><code>#&gt; # A tibble: 1 × 6
 #&gt;   n_works doi_coverage median_cites mean_cites max_cites zero_cites
 #&gt;     &lt;int&gt; &lt;chr&gt;               &lt;dbl&gt;      &lt;dbl&gt;     &lt;int&gt;      &lt;int&gt;
-#&gt; 1     500 86%                     8       32.8      1210         82</code></pre>
+#&gt; 1     500 89%                     9       28.5      1478         93</code></pre>
 <p>The large gap between the mean and median is a hallmark of citation distributions: most papers receive few citations while a small number accumulate many. This skewness is one of the most robust empirical regularities in scientometrics, and we will return to its theoretical basis in <a href="theoretical-underpinnings.html#theory-background">2.3</a>.</p>
 </div>
 <div class="section level3" id="top-journals" number="1.4.3">
@@ -361,15 +361,15 @@
 #&gt;    source_display_name                                                         n
 #&gt;    &lt;chr&gt;                                                                   &lt;int&gt;
 #&gt;  1 Sustainability                                                             15
-#&gt;  2 Scientometrics                                                             14
-#&gt;  3 PLoS ONE                                                                    9
-#&gt;  4 arXiv                                                                       8
-#&gt;  5 LA Referencia (Red Federada de Repositorios Institucionales de Publica…     6
-#&gt;  6 IEEE Access                                                                 5
-#&gt;  7 RePEc: Research Papers in Economics                                         5
-#&gt;  8 Journal of Informetrics                                                     4
-#&gt;  9 Medicine                                                                    4
-#&gt; 10 San José State University ScholarWorks (San Jose State University)          4</code></pre>
+#&gt;  2 Scientometrics                                                             11
+#&gt;  3 Journal of Informetrics                                                     5
+#&gt;  4 PLoS ONE                                                                    5
+#&gt;  5 Zenodo (CERN European Organization for Nuclear Research)                    5
+#&gt;  6 arXiv                                                                       5
+#&gt;  7 SSRN Electronic Journal                                                     4
+#&gt;  8 Energies                                                                    3
+#&gt;  9 IOP Conference Series: Materials Science and Engineering                    3
+#&gt; 10 Institutional Repository of the Federal Technological University of Pa…     3</code></pre>
 </div>
 <div class="section level3" id="publication-trend-over-time" number="1.4.4">
 <h3>
@@ -454,13 +454,13 @@ Figure 1.3: Citation distribution of sampled scientometrics works (log-scaled x-
 </ul>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Date range: {min(works$publication_date)} to {max(works$publication_date)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Date range: 2014-01-01 to 2023-12-31</code></pre>
+<pre><code>#&gt; Date range: 2014-01-01 to 2023-12-25</code></pre>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Works with zero citations: {sum(works$cited_by_count == 0)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Works with zero citations: 82</code></pre>
+<pre><code>#&gt; Works with zero citations: 93</code></pre>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Unique journals: {n_distinct(works$source_display_name, na.rm = TRUE)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Unique journals: 393</code></pre>
+<pre><code>#&gt; Unique journals: 406</code></pre>
 </div>
 <div class="section level2" id="what-limitations" number="1.6">
 <h2>
@@ -591,30 +591,175 @@ Figure 1.3: Citation distribution of sampled scientometrics works (log-scaled x-
 #&gt; [49] rmarkdown_2.32     compiler_4.6.1     S7_1.0.1           downlit_0.4.5</code></pre>
 </div>
 </div>
-<!-- Dark/light mode toggle -->
-<div class="sticky-item">
-<button aria-label="Toggle dark mode" class="btn-circle-mode" id="mode-switch" type="button">
-<i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
-</button>
-</div>
+<button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
 <script>
-  (function () {
-    var stored = localStorage.getItem('themeMode');
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var initial = stored || (prefersDark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', initial);
-
-    document.addEventListener('DOMContentLoaded', function () {
-      var btn = document.getElementById('mode-switch');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme');
-        var next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('themeMode', next);
-      });
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
     });
-  })();
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
 </script><!-- Links are limited to nonempty artifacts inventoried after rendering. --><script>
   document.addEventListener("DOMContentLoaded", function () {
     var extraList = document.querySelector(".book-extra ul.list-unstyled");
@@ -719,7 +864,7 @@ Figure 1.3: Citation distribution of sampled scientometrics works (log-scaled x-
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-09.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-18.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
