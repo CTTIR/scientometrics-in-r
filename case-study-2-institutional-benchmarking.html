@@ -7,16 +7,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 39 Case Study 2: Institutional Benchmarking | Scientometrics in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   39.1 Objective Compare citation summaries, fractional credits and open-access metadata in capped publication samples from five..." name="description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   39.1 Objective Compare citation summaries, fractional credits and open-access metadata in capped publication samples from five..." name="description"/>
 <meta content="bookdown 0.48 with bs4_book()" name="generator"/>
 <meta content="Chapter 39 Case Study 2: Institutional Benchmarking | Scientometrics in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/case-study-2-institutional-benchmarking.html" property="og:url"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   39.1 Objective Compare citation summaries, fractional credits and open-access metadata in capped publication samples from five..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   39.1 Objective Compare citation summaries, fractional credits and open-access metadata in capped publication samples from five..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 39 Case Study 2: Institutional Benchmarking | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   39.1 Objective Compare citation summaries, fractional credits and open-access metadata in capped publication samples from five..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   39.1 Objective Compare citation summaries, fractional credits and open-access metadata in capped publication samples from five..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -97,7 +97,7 @@
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Measure research output and citation patterns</a></li>
 <li><a class="" href="impressum.html">Impressum</a></li>
 <li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
@@ -176,7 +176,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/case-study-2-institutional-benchmarking.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/case-study-2-institutional-benchmarking.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18</em></p>
 </div>
 <!-- page-provenance:end -->
 <div class="section level2" id="objective-1" number="39.1">
@@ -1332,6 +1332,14 @@ Figure 39.2: Full and fractional credits within the retrieved samples.
 Figure 39.3: Open-access share among sampled articles with observed OA status.
 </p>
 </div>
+<div class="section level3" id="how-one-joint-paper-affects-the-comparison" number="39.7.1">
+<h3>
+<span class="header-section-number">39.7.1</span> How one joint paper affects the comparison<a aria-label="anchor" class="anchor" href="#how-one-joint-paper-affects-the-comparison"><i class="fas fa-link"></i></a>
+</h3>
+<p>Consider a work with authors from three institutions. Two are in the comparison and one lies outside it. A full count assigns one publication to each participating institution. A fractional count based on all distinct institutions assigns one third to each. If the external institution is filtered out before the fractions are computed, each institution in the display receives one half. That change comes entirely from the order of the operations.</p>
+<p>Keep the complete affiliation table until the credit rule has been applied. Decide whether a university and its affiliated hospital are grouped together. Check a small set of publications that list both. An institutional hierarchy can make two apparently different identifiers refer to parts of the same reporting unit. Save the mapping used for that edition of the comparison.</p>
+<p>To explain a difference in the ranking, make a table of the papers whose contribution changes most when switching from full to fractional counts. Read several of them and identify large collaborations. Show the difference in the underlying contributions before publishing a rank. The comparison may be describing a difference in collaboration patterns rather than a difference in the volume of research.</p>
+</div>
 </div>
 <div class="section level2" id="reading-the-results" number="39.8">
 <h2>
@@ -1589,7 +1597,7 @@ Figure 39.3: Open-access share among sampled articles with observed OA status.
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/scientometrics-in-r/impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#case-study-2-institutional-benchmarking"><span class="header-section-number">39</span> Case Study 2: Institutional Benchmarking</a></li>
@@ -1599,7 +1607,9 @@ Figure 39.3: Open-access share among sampled articles with observed OA status.
 <li><a class="nav-link" href="#publication-volume"><span class="header-section-number">39.4</span> Publication volume</a></li>
 <li><a class="nav-link" href="#citation-summaries"><span class="header-section-number">39.5</span> Citation summaries</a></li>
 <li><a class="nav-link" href="#full-vs.-fractional-counting"><span class="header-section-number">39.6</span> Full vs. fractional counting</a></li>
-<li><a class="nav-link" href="#oa-rates"><span class="header-section-number">39.7</span> OA rates</a></li>
+<li>
+<a class="nav-link" href="#oa-rates"><span class="header-section-number">39.7</span> OA rates</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#how-one-joint-paper-affects-the-comparison"><span class="header-section-number">39.7.1</span> How one joint paper affects the comparison</a></li></ul>
+</li>
 <li><a class="nav-link" href="#reading-the-results"><span class="header-section-number">39.8</span> Reading the results</a></li>
 <li><a class="nav-link" href="#lessons-learned-1"><span class="header-section-number">39.9</span> Lessons learned</a></li>
 </ul>

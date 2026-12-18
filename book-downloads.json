@@ -1,4 +1,22 @@
 {
+  "links": [
+    [
+      "Book imprint",
+      "https://cttir.github.io/scientometrics-in-r/impressum.html"
+    ],
+    [
+      "Legal notice (German)",
+      "https://cttir.github.io/website/impressum/"
+    ],
+    [
+      "Privacy policy (German)",
+      "https://cttir.github.io/website/datenschutz/"
+    ],
+    [
+      "VG WORT and privacy",
+      "https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort"
+    ]
+  ],
   "book": "scientometrics-in-r",
   "title": "Scientometrics in R",
   "site": "https://cttir.github.io/scientometrics-in-r/",
@@ -9,7 +27,7 @@
   "chapters": [
     {
       "path": "index.html",
-      "title": "Welcome!",
+      "title": "Measure research output and citation patterns",
       "epub_source": "EPUB/text/ch001.xhtml",
       "pdf": "downloads/chapters/index.pdf",
       "epub": "downloads/chapters/index.epub"

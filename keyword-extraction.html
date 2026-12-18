@@ -7,16 +7,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 23 Keyword Extraction | Scientometrics in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   23.1 Learning objectives After completing this chapter, you will be able to: Explain the RAKE and TextRank keyword extraction algorithms..." name="description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   23.1 Learning objectives After completing this chapter, you will be able to: Explain the RAKE and TextRank keyword extraction algorithms..." name="description"/>
 <meta content="bookdown 0.48 with bs4_book()" name="generator"/>
 <meta content="Chapter 23 Keyword Extraction | Scientometrics in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/keyword-extraction.html" property="og:url"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   23.1 Learning objectives After completing this chapter, you will be able to: Explain the RAKE and TextRank keyword extraction algorithms..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   23.1 Learning objectives After completing this chapter, you will be able to: Explain the RAKE and TextRank keyword extraction algorithms..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 23 Keyword Extraction | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   23.1 Learning objectives After completing this chapter, you will be able to: Explain the RAKE and TextRank keyword extraction algorithms..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   23.1 Learning objectives After completing this chapter, you will be able to: Explain the RAKE and TextRank keyword extraction algorithms..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -97,7 +97,7 @@
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Measure research output and citation patterns</a></li>
 <li><a class="" href="impressum.html">Impressum</a></li>
 <li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
@@ -176,7 +176,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/keyword-extraction.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/keyword-extraction.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18</em></p>
 </div>
 <!-- page-provenance:end -->
 <div class="section level2" id="kwextract-objectives" number="23.1">
@@ -820,6 +820,13 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 </p>
 </div>
 </div>
+<div class="section level3" id="a-rare-word-can-be-a-filing-error" number="23.4.6">
+<h3>
+<span class="header-section-number">23.4.6</span> A rare word can be a filing error<a aria-label="anchor" class="anchor" href="#a-rare-word-can-be-a-filing-error"><i class="fas fa-link"></i></a>
+</h3>
+<p>Take the most distinctive term in a document and inspect it in context. A product name could identify the technique the paper introduced. A malformed author name, a page header or a broken word at a line ending can receive a similarly high score because it is absent from almost every other document.</p>
+<p>Create a short review set with examples of meaningful terms and extraction errors. Correct the underlying parsing rule and recompute the document frequencies on the same corpus. Look at which terms enter the top positions as well as those that leave. If a term loses its rank after two spellings are combined, check the change in the number of documents that contain it. That change is part of the weighting calculation and can explain a large shift without any change in subject matter.</p>
+</div>
 </div>
 <div class="section level2" id="kwextract-diagnostics" number="23.5">
 <h2>
@@ -1219,7 +1226,7 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/scientometrics-in-r/impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#keyword-extraction"><span class="header-section-number">23</span> Keyword Extraction</a></li>
@@ -1233,6 +1240,7 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 <li><a class="nav-link" href="#tf-idf-based-keyword-extraction"><span class="header-section-number">23.4.3</span> TF-IDF based keyword extraction</a></li>
 <li><a class="nav-link" href="#corpus-level-keyword-frequency"><span class="header-section-number">23.4.4</span> Corpus-level keyword frequency</a></li>
 <li><a class="nav-link" href="#comparing-extraction-methods"><span class="header-section-number">23.4.5</span> Comparing extraction methods</a></li>
+<li><a class="nav-link" href="#a-rare-word-can-be-a-filing-error"><span class="header-section-number">23.4.6</span> A rare word can be a filing error</a></li>
 </ul>
 </li>
 <li><a class="nav-link" href="#kwextract-diagnostics"><span class="header-section-number">23.5</span> Diagnostics and interpretation</a></li>

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>Exercise Solutions — Chapter 33 — Reproducibility, RRIDs, and Badges | Scientometrics in R</title>
+<meta content="R. Heller" name="author">
+<meta content="1. DAS detection. Screen available abstracts for candidate data/code availability mentions, then manually validate candidates against full texts and linked resources." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Exercise Solutions — Chapter 33 — Reproducibility, RRIDs, and Badges | Scientometrics in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/scientometrics-in-r/read-solutions-chapter-33-reproducibility-rrids-and-badges.html" property="og:url">
+<meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image">
+<meta content="1. DAS detection. Screen available abstracts for candidate data/code availability mentions, then manually validate candidates against full texts and linked resources." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Exercise Solutions — Chapter 33 — Reproducibility, RRIDs, and Badges | Scientometrics in R" name="twitter:title">
+<meta content="1. DAS detection. Screen available abstracts for candidate data/code availability mentions, then manually validate candidates against full texts and linked resources." name="twitter:description">
+<meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="libs/vis-9.1.0/vis-network.min.css" rel="stylesheet">
+<script src="libs/vis-9.1.0/vis-network.min.js"></script><script src="libs/visNetwork-binding-2.1.4/visNetwork.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/dt-plugin-searchhighlight-1.13.6/source.css" rel="stylesheet">
+<script src="libs/dt-plugin-searchhighlight-1.13.6/jquery.highlight.js"></script><script src="libs/dt-plugin-searchhighlight-1.13.6/source.min.js"></script><!-- Fonts (Hugo Coder set) --><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- Local Font Awesome 6 (woff2 in style/webfonts/) --><link href="style/font-awesome.min.css" rel="stylesheet">
+<!-- Mermaid (for diagram chunks in chapter 0) --><script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script><script data-domain="cttir.github.io/scientometrics-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://cttir.github.io/scientometrics-in-r/read-solutions-chapter-33-reproducibility-rrids-and-badges.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="Bibliometrics, Network Science, and Research Evaluation">Scientometrics in R</a>:
+        <small class="text-muted">Bibliometrics, Network Science, and Research Evaluation</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Measure research output and citation patterns</a></li>
+<li><a class="" href="impressum.html">Impressum</a></li>
+<li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
+<li><a class="" href="notation.html">Notation</a></li>
+<li><a class="" href="about-the-author.html">About the author</a></li>
+<li><a class="" href="find-your-method.html">Find Your Method</a></li>
+<li class="book-part">Foundations</li>
+<li><a class="" href="what-is-scientometrics.html"><span class="header-section-number">1</span> What Is Scientometrics?</a></li>
+<li><a class="" href="theoretical-underpinnings.html"><span class="header-section-number">2</span> Theoretical Underpinnings</a></li>
+<li><a class="" href="ethics-and-responsible-metrics.html"><span class="header-section-number">3</span> Ethics and Responsible Metrics</a></li>
+<li><a class="" href="data-sources-compared.html"><span class="header-section-number">4</span> Data Sources Compared</a></li>
+<li class="book-part">Data Acquisition in R</li>
+<li><a class="" href="apis-and-packages.html"><span class="header-section-number">5</span> APIs and Packages</a></li>
+<li><a class="" href="parsing-native-exports.html"><span class="header-section-number">6</span> Parsing Native Exports</a></li>
+<li><a class="" href="building-reproducible-corpora.html"><span class="header-section-number">7</span> Building Reproducible Corpora</a></li>
+<li><a class="" href="working-with-full-text.html"><span class="header-section-number">8</span> Working with Full Text</a></li>
+<li class="book-part">Core Bibliometric Analysis</li>
+<li><a class="" href="descriptive-bibliometrics.html"><span class="header-section-number">9</span> Descriptive Bibliometrics</a></li>
+<li><a class="" href="productivity-and-impact-indicators.html"><span class="header-section-number">10</span> Productivity and Impact Indicators</a></li>
+<li><a class="" href="journal-metrics.html"><span class="header-section-number">11</span> Journal Metrics</a></li>
+<li><a class="" href="author-level-analysis-and-disambiguation.html"><span class="header-section-number">12</span> Author-Level Analysis and Disambiguation</a></li>
+<li><a class="" href="institutional-and-country-analysis.html"><span class="header-section-number">13</span> Institutional and Country Analysis</a></li>
+<li><a class="" href="temporal-analysis-and-citation-aging.html"><span class="header-section-number">14</span> Temporal Analysis and Citation Aging</a></li>
+<li class="book-part">Network &amp; Mapping Methods</li>
+<li><a class="" href="co-authorship-networks.html"><span class="header-section-number">15</span> Co-authorship Networks</a></li>
+<li><a class="" href="co-citation-and-bibliographic-coupling.html"><span class="header-section-number">16</span> Co-citation and Bibliographic Coupling</a></li>
+<li><a class="" href="co-word-and-keyword-co-occurrence.html"><span class="header-section-number">17</span> Co-word and Keyword Co-occurrence</a></li>
+<li><a class="" href="community-detection-and-backbone-extraction.html"><span class="header-section-number">18</span> Community Detection and Backbone Extraction</a></li>
+<li><a class="" href="science-mapping-and-overlay-maps.html"><span class="header-section-number">19</span> Science Mapping and Overlay Maps</a></li>
+<li><a class="" href="network-visualization-and-interoperability.html"><span class="header-section-number">20</span> Network Visualization and Interoperability</a></li>
+<li class="book-part">Text &amp; Topic Analysis</li>
+<li><a class="" href="text-mining-bibliographic-corpora.html"><span class="header-section-number">21</span> Text Mining Bibliographic Corpora</a></li>
+<li><a class="" href="topic-modeling.html"><span class="header-section-number">22</span> Topic Modeling</a></li>
+<li><a class="" href="keyword-extraction.html"><span class="header-section-number">23</span> Keyword Extraction</a></li>
+<li><a class="" href="embeddings-for-scientometrics.html"><span class="header-section-number">24</span> Embeddings for Scientometrics</a></li>
+<li><a class="" href="detecting-emerging-topics.html"><span class="header-section-number">25</span> Detecting Emerging Topics</a></li>
+<li class="book-part">Advanced Topics</li>
+<li><a class="" href="altmetrics.html"><span class="header-section-number">26</span> Altmetrics</a></li>
+<li><a class="" href="open-science-indicators.html"><span class="header-section-number">27</span> Open Science Indicators</a></li>
+<li><a class="" href="gender-and-equity-analysis.html"><span class="header-section-number">28</span> Gender and Equity Analysis</a></li>
+<li><a class="" href="retraction-analysis.html"><span class="header-section-number">29</span> Retraction Analysis</a></li>
+<li><a class="" href="funding-analysis-and-grant-to-publication-linkage.html"><span class="header-section-number">30</span> Funding Analysis and Grant-to-Publication Linkage</a></li>
+<li><a class="" href="patentpaper-linkages.html"><span class="header-section-number">31</span> Patent–Paper Linkages</a></li>
+<li><a class="" href="causal-inference-in-scientometrics.html"><span class="header-section-number">32</span> Causal Inference in Scientometrics</a></li>
+<li><a class="" href="reproducibility-rrids-and-badges.html"><span class="header-section-number">33</span> Reproducibility, RRIDs, and Badges</a></li>
+<li class="book-part">Production &amp; Reporting</li>
+<li><a class="" href="reproducible-pipelines.html"><span class="header-section-number">34</span> Reproducible Pipelines</a></li>
+<li><a class="" href="interactive-dashboards.html"><span class="header-section-number">35</span> Interactive Dashboards</a></li>
+<li><a class="" href="parameterized-quarto-reports.html"><span class="header-section-number">36</span> Parameterized Quarto Reports</a></li>
+<li><a class="" href="building-a-bibliometric-shiny-app.html"><span class="header-section-number">37</span> Building a Bibliometric Shiny App</a></li>
+<li class="book-part">Case Studies</li>
+<li><a class="" href="case-study-1-crispr-field-review-20102024.html"><span class="header-section-number">38</span> Case Study 1: CRISPR Field Review (2010–2024)</a></li>
+<li><a class="" href="case-study-2-institutional-benchmarking.html"><span class="header-section-number">39</span> Case Study 2: Institutional Benchmarking</a></li>
+<li><a class="" href="case-study-3-journal-portfolio-analysis.html"><span class="header-section-number">40</span> Case Study 3: Journal Portfolio Analysis</a></li>
+<li><a class="" href="case-study-4-gender-gap-in-scientific-publishing.html"><span class="header-section-number">41</span> Case Study 4: Gender Gap in Scientific Publishing</a></li>
+<li><a class="" href="case-study-5-detecting-emerging-topics.html"><span class="header-section-number">42</span> Case Study 5: Detecting Emerging Topics</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="r-setup-renv-and-docker.html"><span class="header-section-number">A</span> R Setup, renv, and Docker</a></li>
+<li><a class="" href="sql-primer-for-the-openalex-snapshot.html"><span class="header-section-number">B</span> SQL Primer for the OpenAlex Snapshot</a></li>
+<li><a class="" href="indicator-crosswalk-across-databases.html"><span class="header-section-number">C</span> Indicator Crosswalk Across Databases</a></li>
+<li><a class="" href="cheatsheets-and-quick-reference.html"><span class="header-section-number">D</span> Cheatsheets and Quick Reference</a></li>
+<li><a class="active" href="solutions.html"><span class="header-section-number">E</span> Exercise Solutions</a></li>
+<li><a class="" href="glossary.html">Glossary</a></li>
+<li><a class="" href="colophon.html">Colophon</a></li>
+<li><a class="" href="citing-this-guide-1.html">Citing this Guide</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/CTTIR/scientometrics-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/20325f06539f4f6ab22953b607e9be84" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="solutions" number="47">
+<h1>Exercise Solutions — Chapter 33 — Reproducibility, RRIDs, and Badges</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/solutions.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/solutions.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="solutions.html">E Exercise Solutions</a> · <a href="read-solutions-chapter-31-patent-paper-linkages.html">Previous article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
+</div>
+<!-- page-provenance:end -->
+<!-- verify_chunks: skip-file
+     Every chunk in this appendix is intentionally not evaluated; solutions
+     reference data built during the corresponding chapter. -->
+<div data-editorial-body="" class="article-reading"><div class="section level2 unnumbered" id="chapter-33-reproducibility-rrids-and-badges">
+<h2>Chapter 33 — Reproducibility, RRIDs, and Badges<a aria-label="anchor" class="anchor" href="#chapter-33-reproducibility-rrids-and-badges"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>1. DAS detection.</strong>
+Screen available abstracts for candidate data/code availability mentions, then
+manually validate candidates against full texts and linked resources.</p>
+<div class="sourceCode" id="cb705"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">das_keywords</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"data availability"</span>, <span class="st">"code availability"</span>,</span>
+<span>                  <span class="st">"github\\.com"</span>, <span class="st">"zenodo"</span>, <span class="st">"figshare"</span>,</span>
+<span>                  <span class="st">"data are available"</span>, <span class="st">"code is available"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">das_pattern</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">das_keywords</span>, collapse <span class="op">=</span> <span class="st">"|"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">works</span> <span class="op">|&gt;</span></span>
+<span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">abstract</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nchar.html">nzchar</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/trimws.html">trimws</a></span><span class="op">(</span><span class="va">abstract</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>candidate_mention <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html">tolower</a></span><span class="op">(</span><span class="va">abstract</span><span class="op">)</span>, <span class="va">das_pattern</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>   total <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>   candidate_mentions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">candidate_mention</span><span class="op">)</span>,</span>
+<span>   candidate_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">candidate_mention</span><span class="op">)</span></span>
+<span> <span class="op">)</span></span></code></pre></div>
+<p><em>Key insight:</em> Abstract screening can miss statements and produce false positives,
+so the match rate is neither a validated DAS rate nor a guaranteed lower bound.
+Inspect full texts and validate precision/recall on an annotated sample.</p>
+<p><strong>2. Cross-journal comparison.</strong>
+Compare metadata completeness and OA rates across journals.</p>
+<div class="sourceCode" id="cb706"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">journal_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"S148561398"</span>, <span class="st">"S205292342"</span>, <span class="st">"S4210197613"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">journal_quality</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">journal_ids</span>, \<span class="op">(</span><span class="va">jid</span><span class="op">)</span> <span class="op">{</span></span>
+<span> <span class="va">w</span> <span class="op">&lt;-</span> <span class="fu">fetch_openalex</span><span class="op">(</span>entity <span class="op">=</span> <span class="st">"works"</span>,</span>
+<span>               primary_location.source.id <span class="op">=</span> <span class="va">jid</span>,</span>
+<span>               from_publication_date <span class="op">=</span> <span class="st">"2020-01-01"</span>,</span>
+<span>               options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="fl">200</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span><span class="op">)</span></span>
+<span> <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">is.data.frame</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
+<span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>   journal <span class="op">=</span> <span class="va">jid</span>,</span>
+<span>   abstract_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">abstract</span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/nchar.html">nzchar</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/trimws.html">trimws</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">abstract</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>   oa_observed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">oa_status</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>   oa_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">oa_status</span> <span class="op">!=</span> <span class="st">"closed"</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>   doi_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">doi</span><span class="op">)</span><span class="op">)</span></span>
+<span> <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/list_c.html">list_rbind</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">journal_quality</span></span></code></pre></div>
+<p><em>Key insight:</em> Access status and metadata completeness describe different
+properties. Inspect actual output and coverage; no association is assumed.</p>
+<p><strong>3. Temporal trends.</strong>
+Track recorded access status and abstract coverage by publication cohort.</p>
+<div class="sourceCode" id="cb707"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">metadata_trends</span> <span class="op">&lt;-</span> <span class="va">works_repro</span> <span class="op">|&gt;</span></span>
+<span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>   abstract_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">has_abstract</span><span class="op">)</span>,</span>
+<span>   oa_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">oa_status</span> <span class="op">!=</span> <span class="st">"closed"</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>   .groups <span class="op">=</span> <span class="st">"drop"</span></span>
+<span> <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">year</span>, names_to <span class="op">=</span> <span class="st">"metric"</span>,</span>
+<span>              values_to <span class="op">=</span> <span class="st">"value"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">metadata_trends</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">value</span>,</span>
+<span>                                 colour <span class="op">=</span> <span class="va">metric</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/percent_format.html">percent</a></span><span class="op">)</span> <span class="op">+</span></span>
+<span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Access status and metadata coverage by cohort"</span>,</span>
+<span>      x <span class="op">=</span> <span class="st">"Year"</span>, y <span class="op">=</span> <span class="st">"Proportion"</span><span class="op">)</span></span></code></pre></div>
+<p><em>Key insight:</em> These are current recorded properties of publication cohorts,
+not adoption histories or measures of data/code sharing and reproducibility.</p>
+</div>
+<div class="section level2 unnumbered" id="chapter-34-reproducible-pipelines">
+<h2>Chapter 34 — Reproducible Pipelines<a aria-label="anchor" class="anchor" href="#chapter-34-reproducible-pipelines"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>1. Build a pipeline.</strong>
+Create a <code>_targets.R</code> file for a bibliometric workflow.</p>
+<div class="sourceCode" id="cb708"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/targets/">targets</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># _targets.R content:</span></span>
+<span><span class="fu">tar_option_set</span><span class="op">(</span>packages <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"openalexR"</span>, <span class="st">"tidyverse"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span> <span class="fu">tar_target</span><span class="op">(</span><span class="va">raw_data</span>, <span class="op">{</span></span>
+<span>   <span class="fu">fetch_openalex</span><span class="op">(</span>entity <span class="op">=</span> <span class="st">"works"</span>, search <span class="op">=</span> <span class="st">"bibliometrics"</span>,</span>
+<span>            from_publication_date <span class="op">=</span> <span class="st">"2020-01-01"</span><span class="op">)</span></span>
+<span> <span class="op">}</span><span class="op">)</span>,</span>
+<span></span>
+<span> <span class="fu">tar_target</span><span class="op">(</span><span class="va">clean_data</span>, <span class="op">{</span></span>
+<span>   <span class="va">raw_data</span> <span class="op">|&gt;</span></span>
+<span>     <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">doi</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>     <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">doi</span>, <span class="va">display_name</span>, <span class="va">publication_year</span>,</span>
+<span>            <span class="va">cited_by_count</span>, <span class="va">is_oa</span><span class="op">)</span></span>
+<span> <span class="op">}</span><span class="op">)</span>,</span>
+<span></span>
+<span> <span class="fu">tar_target</span><span class="op">(</span><span class="va">summary_stats</span>, <span class="op">{</span></span>
+<span>   <span class="va">clean_data</span> <span class="op">|&gt;</span></span>
+<span>     <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>     <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, mean_cites <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">cited_by_count</span><span class="op">)</span><span class="op">)</span></span>
+<span> <span class="op">}</span><span class="op">)</span>,</span>
+<span></span>
+<span> <span class="fu">tar_target</span><span class="op">(</span><span class="va">trend_plot</span>, <span class="op">{</span></span>
+<span>   <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">summary_stats</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">publication_year</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>     <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>     <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Publication trend"</span>, x <span class="op">=</span> <span class="st">"Year"</span>, y <span class="op">=</span> <span class="st">"Works"</span><span class="op">)</span></span>
+<span> <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Run with: tar_make()</span></span>
+<span><span class="co"># Verify: tar_visnetwork()</span></span></code></pre></div>
+<p><em>Key insight:</em> Changing the summary function only re-runs <code>summary_stats</code> and
+<code>trend_plot</code>, not <code>raw_data</code> or <code>clean_data</code> — this is the power of
+dependency-based pipelines.</p>
+<p><strong>2. renv snapshot.</strong>
+Demonstrate dependency management with renv.</p>
+<div class="sourceCode" id="cb709"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Step 1: Initialise renv</span></span>
+<span><span class="co"># renv::init()</span></span>
+<span></span>
+<span><span class="co"># Step 2: Install a package</span></span>
+<span><span class="co"># install.packages("glue")</span></span>
+<span><span class="co"># library(glue)</span></span>
+<span></span>
+<span><span class="co"># Step 3: Snapshot</span></span>
+<span><span class="co"># renv::snapshot()</span></span>
+<span><span class="co"># This creates/updates renv.lock</span></span>
+<span></span>
+<span><span class="co"># Step 4: Simulate loss --- remove the package</span></span>
+<span><span class="co"># remove.packages("glue")</span></span>
+<span><span class="co"># library(glue)  # Error: package not found</span></span>
+<span></span>
+<span><span class="co"># Step 5: Restore</span></span>
+<span><span class="co"># renv::restore()</span></span>
+<span><span class="co"># library(glue)  # Works again</span></span></code></pre></div>
+<p><em>Key insight:</em> renv creates a project-local library and a lockfile, ensuring
+exact reproducibility of package versions across machines and time.</p>
+<p><strong>3. Branching.</strong>
+Use dynamic branching to analyse multiple journals in parallel.</p>
+<div class="sourceCode" id="cb710"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/targets/">targets</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># _targets.R with dynamic branching:</span></span>
+<span><span class="fu">tar_option_set</span><span class="op">(</span>packages <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"openalexR"</span>, <span class="st">"tidyverse"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span> <span class="fu">tar_target</span><span class="op">(</span><span class="va">journal_ids</span>,</span>
+<span>            <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"S4210174107"</span>, <span class="st">"S137773608"</span>, <span class="st">"S49861241"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span></span>
+<span> <span class="fu">tar_target</span><span class="op">(</span><span class="va">journal_data</span>,</span>
+<span>   <span class="fu">fetch_openalex</span><span class="op">(</span>entity <span class="op">=</span> <span class="st">"works"</span>,</span>
+<span>            primary_location.source.id <span class="op">=</span> <span class="va">journal_ids</span>,</span>
+<span>            from_publication_date <span class="op">=</span> <span class="st">"2020-01-01"</span><span class="op">)</span>,</span>
+<span>   pattern <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">journal_ids</span><span class="op">)</span></span>
+<span> <span class="op">)</span>,</span>
+<span></span>
+<span> <span class="fu">tar_target</span><span class="op">(</span><span class="va">journal_summary</span>,</span>
+<span>   <span class="va">journal_data</span> <span class="op">|&gt;</span></span>
+<span>     <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>       journal <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/nth.html">first</a></span><span class="op">(</span><span class="va">so</span><span class="op">)</span>,</span>
+<span>       n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>       mean_cites <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">cited_by_count</span><span class="op">)</span></span>
+<span>     <span class="op">)</span>,</span>
+<span>   pattern <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">journal_data</span><span class="op">)</span></span>
+<span> <span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><em>Key insight:</em> Dynamic branching avoids duplicating target definitions; each
+journal is processed independently and can run in parallel with
+<code>tar_make_future()</code>.</p>
+</div>
+<div class="section level2 unnumbered" id="chapter-35-interactive-dashboards">
+<h2>Chapter 35 — Interactive Dashboards<a aria-label="anchor" class="anchor" href="#chapter-35-interactive-dashboards"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>1. Multi-page dashboard.</strong>
+Create a Quarto dashboard with two pages.</p>
+<div class="sourceCode" id="cb711"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Save as dashboard.qmd:</span></span>
+<span><span class="co"># ---</span></span>
+<span><span class="co"># title: "Bibliometric Dashboard"</span></span>
+<span><span class="co"># format: dashboard</span></span>
+<span><span class="co"># ---</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># # Overview</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ## Row</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ```{r}</span></span>
+<span><span class="co"># library(plotly)</span></span>
+<span><span class="co"># plot_ly(summary_data, x = ~year, y = ~n, type = "bar")</span></span>
+<span><span class="co"># ```</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ## Row</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ```{r}</span></span>
+<span><span class="co"># plot_ly(works, x = ~cited_by_count, type = "histogram")</span></span>
+<span><span class="co"># ```</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># # Details</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ## Row</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ```{r}</span></span>
+<span><span class="co"># library(DT)</span></span>
+<span><span class="co"># datatable(works |&gt; select(display_name, publication_year,</span></span>
+<span><span class="co">#                           cited_by_count, is_oa))</span></span>
+<span><span class="co"># ```</span></span></code></pre></div>
+<p><em>Key insight:</em> Quarto dashboards use page-level headings (<code>#</code>) for navigation
+tabs and row/column-level headings (<code>##</code>) for layout.</p>
+<p><strong>2. Linked brushing.</strong>
+Use plotly selection to filter a DT table.</p>
+<div class="sourceCode" id="cb712"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://plotly-r.com">plotly</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://rstudio.github.io/crosstalk/">crosstalk</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/rstudio/DT">DT</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">shared_data</span> <span class="op">&lt;-</span> <span class="va"><a href="https://rdrr.io/pkg/crosstalk/man/SharedData.html">SharedData</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">works</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/crosstalk/man/bscols.html">bscols</a></span><span class="op">(</span></span>
+<span> <span class="fu"><a href="https://rdrr.io/pkg/plotly/man/plot_ly.html">plot_ly</a></span><span class="op">(</span><span class="va">shared_data</span>, x <span class="op">=</span> <span class="op">~</span><span class="va">publication_year</span>,</span>
+<span>         y <span class="op">=</span> <span class="op">~</span><span class="va">cited_by_count</span>, type <span class="op">=</span> <span class="st">"scatter"</span>,</span>
+<span>         mode <span class="op">=</span> <span class="st">"markers"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">layout</span><span class="op">(</span>dragmode <span class="op">=</span> <span class="st">"select"</span><span class="op">)</span>,</span>
+<span></span>
+<span> <span class="fu"><a href="https://rdrr.io/pkg/DT/man/datatable.html">datatable</a></span><span class="op">(</span><span class="va">shared_data</span>,</span>
+<span>           options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>pageLength <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>,</span>
+<span>           selection <span class="op">=</span> <span class="st">"multiple"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><em>Key insight:</em> <code><a href="https://rdrr.io/pkg/crosstalk/man/SharedData.html">crosstalk::SharedData</a></code> enables linked brushing between any
+htmlwidget that supports it, without needing Shiny.</p>
+<p><strong>3. Custom tooltips.</strong>
+Add informative hover text to a plotly chart.</p>
+<div class="sourceCode" id="cb713"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://plotly-r.com">plotly</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">tooltip_data</span> <span class="op">&lt;-</span> <span class="va">works</span> <span class="op">|&gt;</span></span>
+<span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">publication_year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, mean_cites <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">cited_by_count</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/plotly/man/plot_ly.html">plot_ly</a></span><span class="op">(</span><span class="va">tooltip_data</span>,</span>
+<span>       x <span class="op">=</span> <span class="op">~</span><span class="va">publication_year</span>,</span>
+<span>       y <span class="op">=</span> <span class="op">~</span><span class="va">n</span>,</span>
+<span>       type <span class="op">=</span> <span class="st">"bar"</span>,</span>
+<span>       text <span class="op">=</span> <span class="op">~</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"Year: "</span>, <span class="va">publication_year</span>,</span>
+<span>                      <span class="st">"&lt;br&gt;Papers: "</span>, <span class="va">n</span>,</span>
+<span>                      <span class="st">"&lt;br&gt;Mean cites: "</span>, <span class="va">mean_cites</span><span class="op">)</span>,</span>
+<span>       hoverinfo <span class="op">=</span> <span class="st">"text"</span><span class="op">)</span></span></code></pre></div>
+<p><em>Key insight:</em> Custom tooltips using <code>text</code> and <code>hoverinfo = "text"</code> provide
+context-rich information on hover, improving dashboard usability.</p>
+</div>
+<div class="section level2 unnumbered" id="chapter-36-parameterized-quarto-reports">
+<h2>Chapter 36 — Parameterized Quarto Reports<a aria-label="anchor" class="anchor" href="#chapter-36-parameterized-quarto-reports"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>1. Institutional template.</strong>
+Create a parameterized report for institutional profiles.</p>
+<div class="sourceCode" id="cb714"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Save as inst_profile.qmd:</span></span>
+<span><span class="co"># ---</span></span>
+<span><span class="co"># title: "Institutional Profile"</span></span>
+<span><span class="co"># params:</span></span>
+<span><span class="co">#   inst_id: "I123456789"</span></span>
+<span><span class="co">#   inst_name: "University of Example"</span></span>
+<span><span class="co">#   start_year: 2020</span></span>
+<span><span class="co">#   end_year: 2023</span></span>
+<span><span class="co"># ---</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ```{r}</span></span>
+<span><span class="co"># library(openalexR)</span></span>
+<span><span class="co"># library(tidyverse)</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># works &lt;- fetch_openalex(</span></span>
+<span><span class="co">#   entity = "works",</span></span>
+<span><span class="co">#   authorships.institutions.lineage = params$inst_id,</span></span>
+<span><span class="co">#   from_publication_date = paste0(params$start_year, "-01-01"),</span></span>
+<span><span class="co">#   to_publication_date = paste0(params$end_year, "-12-31")</span></span>
+<span><span class="co"># )</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># cat(sprintf("Total publications: %d\n", nrow(works)))</span></span>
+<span><span class="co"># ```</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ## Publication Trend</span></span>
+<span><span class="co"># ```{r}</span></span>
+<span><span class="co"># works |&gt;</span></span>
+<span><span class="co">#   count(publication_year) |&gt;</span></span>
+<span><span class="co">#   ggplot(aes(publication_year, n)) +</span></span>
+<span><span class="co">#   geom_col() +</span></span>
+<span><span class="co">#   labs(title = params$inst_name)</span></span>
+<span><span class="co"># ```</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ## Citation Distribution</span></span>
+<span><span class="co"># ```{r}</span></span>
+<span><span class="co"># ggplot(works, aes(cited_by_count)) +</span></span>
+<span><span class="co">#   geom_histogram(bins = 30) +</span></span>
+<span><span class="co">#   scale_x_log10()</span></span>
+<span><span class="co"># ```</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ## Top Authors</span></span>
+<span><span class="co"># ```{r}</span></span>
+<span><span class="co"># works |&gt; unnest(author) |&gt;</span></span>
+<span><span class="co">#   count(au_display_name, sort = TRUE) |&gt;</span></span>
+<span><span class="co">#   head(10)</span></span>
+<span><span class="co"># ```</span></span></code></pre></div>
+<p><em>Key insight:</em> Parameters make the same template reusable for any institution;
+batch rendering generates a portfolio of reports efficiently.</p>
+<p><strong>2. Batch rendering.</strong>
+Render the template for multiple journals.</p>
+<div class="sourceCode" id="cb715"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/quarto-dev/quarto-r">quarto</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">journals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>journal_id <span class="op">=</span> <span class="st">"S4210174107"</span>, journal_name <span class="op">=</span> <span class="st">"Scientometrics"</span><span class="op">)</span>,</span>
+<span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>journal_id <span class="op">=</span> <span class="st">"S137773608"</span>, journal_name <span class="op">=</span> <span class="st">"Nature Physics"</span><span class="op">)</span>,</span>
+<span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>journal_id <span class="op">=</span> <span class="st">"S49861241"</span>, journal_name <span class="op">=</span> <span class="st">"PLOS ONE"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">journals</span>, \<span class="op">(</span><span class="va">j</span><span class="op">)</span> <span class="op">{</span></span>
+<span> <span class="fu">quarto_render</span><span class="op">(</span></span>
+<span>   <span class="st">"journal_profile.qmd"</span>,</span>
+<span>   execute_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>     journal_id <span class="op">=</span> <span class="va">j</span><span class="op">$</span><span class="va">journal_id</span>,</span>
+<span>     journal_name <span class="op">=</span> <span class="va">j</span><span class="op">$</span><span class="va">journal_name</span>,</span>
+<span>     start_year <span class="op">=</span> <span class="fl">2020</span>,</span>
+<span>     end_year <span class="op">=</span> <span class="fl">2023</span></span>
+<span>   <span class="op">)</span>,</span>
+<span>   output_file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"report_"</span>, <span class="va">j</span><span class="op">$</span><span class="va">journal_name</span>, <span class="st">".html"</span><span class="op">)</span></span>
+<span> <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
+<p><em>Key insight:</em> Batch rendering with <code>quarto_render()</code> and parameterised
+templates scales to hundreds of reports with minimal code.</p>
+<p><strong>3. Conditional content.</strong>
+Add a warning when the sample is too small.</p>
+<div class="sourceCode" id="cb716"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># In the parameterized .qmd file:</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># ```{r}</span></span>
+<span><span class="co"># #| results: asis</span></span>
+<span><span class="co"># if (nrow(works) &lt; 50) {</span></span>
+<span><span class="co">#   cat("&lt;div class="callout callout-warn"&gt;\n")</span></span>
+<span><span class="co">#   cat("This sample contains fewer than 50 papers. ")</span></span>
+<span><span class="co">#   cat("The citation distribution may not be reliable.\n")</span></span>
+<span><span class="co">#   cat(":::\n")</span></span>
+<span><span class="co"># } else {</span></span>
+<span><span class="co">#   ggplot(works, aes(cited_by_count)) +</span></span>
+<span><span class="co">#     geom_histogram(bins = 30) +</span></span>
+<span><span class="co">#     scale_x_log10() +</span></span>
+<span><span class="co">#     labs(title = "Citation distribution")</span></span>
+<span><span class="co"># }</span></span>
+<span><span class="co"># ```</span></span></code></pre></div>
+<p><em>Key insight:</em> Conditional logic with <code>results: asis</code> enables dynamic content
+switching — essential for robust automated reports that handle edge cases.</p>
+</div>
+<div class="section level2 unnumbered" id="chapter-37-building-a-bibliometric-shiny-app">
+<h2>Chapter 37 — Building a Bibliometric Shiny App<a aria-label="anchor" class="anchor" href="#chapter-37-building-a-bibliometric-shiny-app"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>1. Add network tab.</strong>
+Extend the app with a co-authorship network visualisation.</p>
+<div class="sourceCode" id="cb717"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/">shiny</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://datastorm-open.github.io/visNetwork/">visNetwork</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r.igraph.org/">igraph</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Add to UI:</span></span>
+<span><span class="co"># tabPanel("Network",</span></span>
+<span><span class="co">#   visNetworkOutput("coauth_network", height = "600px")</span></span>
+<span><span class="co"># )</span></span>
+<span></span>
+<span><span class="co"># Add to server:</span></span>
+<span><span class="co"># output$coauth_network &lt;- renderVisNetwork({</span></span>
+<span><span class="co">#   req(data())</span></span>
+<span><span class="co">#   edges &lt;- data() |&gt;</span></span>
+<span><span class="co">#     unnest(author) |&gt;</span></span>
+<span><span class="co">#     group_by(id) |&gt;</span></span>
+<span><span class="co">#     filter(n() &gt;= 2, n() &lt;= 10) |&gt;</span></span>
+<span><span class="co">#     reframe(pair = combn(au_display_name, 2, simplify = FALSE)) |&gt;</span></span>
+<span><span class="co">#     unnest_wider(pair, names_sep = "_") |&gt;</span></span>
+<span><span class="co">#     count(pair_1, pair_2, name = "weight") |&gt;</span></span>
+<span><span class="co">#     rename(from = pair_1, to = pair_2)</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co">#   g &lt;- graph_from_data_frame(edges, directed = FALSE)</span></span>
+<span><span class="co">#   comm &lt;- cluster_leiden(g, resolution = 1.0)</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co">#   nodes &lt;- tibble(</span></span>
+<span><span class="co">#     id = V(g)$name, label = V(g)$name,</span></span>
+<span><span class="co">#     group = as.character(membership(comm))</span></span>
+<span><span class="co">#   )</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co">#   visNetwork(nodes, edges) |&gt;</span></span>
+<span><span class="co">#     visOptions(highlightNearest = TRUE, selectedBy = "group")</span></span>
+<span><span class="co"># })</span></span></code></pre></div>
+<p><em>Key insight:</em> Limiting the network to papers with 2-10 authors avoids
+overwhelming the visualisation with hyper-authored papers.</p>
+<p><strong>2. Caching.</strong>
+Implement server-side caching for repeated queries.</p>
+<div class="sourceCode" id="cb718"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/">shiny</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://memoise.r-lib.org">memoise</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Create a cached version of the data fetching function</span></span>
+<span><span class="va">fetch_cached</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://memoise.r-lib.org/reference/memoise.html">memoise</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">journal_id</span>, <span class="va">start_date</span>, <span class="va">end_date</span><span class="op">)</span> <span class="op">{</span></span>
+<span> <span class="fu">fetch_openalex</span><span class="op">(</span></span>
+<span>   entity <span class="op">=</span> <span class="st">"works"</span>,</span>
+<span>   primary_location.source.id <span class="op">=</span> <span class="va">journal_id</span>,</span>
+<span>   from_publication_date <span class="op">=</span> <span class="va">start_date</span>,</span>
+<span>   to_publication_date <span class="op">=</span> <span class="va">end_date</span></span>
+<span> <span class="op">)</span></span>
+<span><span class="op">}</span>, cache <span class="op">=</span> <span class="fu">cachem</span><span class="fu">::</span><span class="fu"><a href="https://cachem.r-lib.org/reference/cache_disk.html">cache_disk</a></span><span class="op">(</span><span class="st">"shiny_cache"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># In the server:</span></span>
+<span><span class="co"># data &lt;- reactive({</span></span>
+<span><span class="co">#   fetch_cached(</span></span>
+<span><span class="co">#     input$journal_id,</span></span>
+<span><span class="co">#     paste0(input$start_year, "-01-01"),</span></span>
+<span><span class="co">#     paste0(input$end_year, "-12-31")</span></span>
+<span><span class="co">#   )</span></span>
+<span><span class="co"># })</span></span></code></pre></div>
+<p><em>Key insight:</em> Disk-backed caching persists across sessions, so the same query
+never hits the API twice. Use <code><a href="https://cachem.r-lib.org/reference/cache_disk.html">cachem::cache_disk()</a></code> for production apps.</p>
+<p><strong>3. Deployment.</strong>
+Deploy to shinyapps.io.</p>
+<div class="sourceCode" id="cb719"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Step 1: Install rsconnect</span></span>
+<span><span class="co"># install.packages("rsconnect")</span></span>
+<span></span>
+<span><span class="co"># Step 2: Configure account</span></span>
+<span><span class="co"># rsconnect::setAccountInfo(</span></span>
+<span><span class="co">#   name = "your-account",</span></span>
+<span><span class="co">#   token = "your-token",</span></span>
+<span><span class="co">#   secret = "your-secret"</span></span>
+<span><span class="co"># )</span></span>
+<span></span>
+<span><span class="co"># Step 3: Deploy</span></span>
+<span><span class="co"># rsconnect::deployApp(</span></span>
+<span><span class="co">#   appDir = ".",</span></span>
+<span><span class="co">#   appName = "bibliometric-explorer",</span></span>
+<span><span class="co">#   appTitle = "Bibliometric Explorer"</span></span>
+<span><span class="co"># )</span></span>
+<span></span>
+<span><span class="co"># Step 4: Test with different inputs</span></span>
+<span><span class="co"># - Try different journal IDs</span></span>
+<span><span class="co"># - Test with narrow and wide date ranges</span></span>
+<span><span class="co"># - Verify that caching works (second load should be instant)</span></span></code></pre></div>
+<p><em>Key insight:</em> Test with a variety of inputs before deploying; edge cases (empty
+results, very large corpora) should be handled gracefully with validation
+messages.</p>
+<p><strong>4. biblioshiny comparison.</strong>
+Run biblioshiny and compare features.</p>
+<div class="sourceCode" id="cb720"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.bibliometrix.org">bibliometrix</a></span><span class="op">)</span></span>
+<span><span class="co"># biblioshiny()</span></span>
+<span></span>
+<span><span class="co"># Feature comparison table:</span></span>
+<span><span class="co"># | Feature              | biblioshiny | Custom app |</span></span>
+<span><span class="co"># |---------------------|-------------|------------|</span></span>
+<span><span class="co"># | Data sources        | WoS, Scopus | OpenAlex   |</span></span>
+<span><span class="co"># | Network analysis    | Yes         | Basic      |</span></span>
+<span><span class="co"># | Topic analysis      | Yes         | No         |</span></span>
+<span><span class="co"># | Custom indicators   | Limited     | Full       |</span></span>
+<span><span class="co"># | Parameterization    | No          | Yes        |</span></span>
+<span><span class="co"># | Deployment          | Local only  | shinyapps  |</span></span>
+<span><span class="co"># | Reproducibility     | GUI-based   | Code-based |</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># biblioshiny is comprehensive but not easily customisable;</span></span>
+<span><span class="co"># a custom app trades breadth for tailored functionality.</span></span></code></pre></div>
+<p><em>Key insight:</em> biblioshiny is excellent for exploration but lacks
+reproducibility and customisation. A custom app is better for production
+workflows with specific analytical requirements.</p>
+</div>
+</div></div>
+<button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
+<script>
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
+</script><!-- Links are limited to nonempty artifacts inventoried after rendering. --><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var extraList = document.querySelector(".book-extra ul.list-unstyled");
+    if (!extraList) return;
+
+    fetch("downloads.json", { cache: "no-cache" })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (inventory) {
+        if (!inventory) return;
+        var book = inventory.book || {};
+        var links = [];
+        if (book.pdf) links.push(["book-pdf-full", book.pdf, "Entire book (PDF)"]);
+        if (book.epub) links.push(["book-epub-full", book.epub, "Entire book (EPUB)"]);
+        if (!links.length) return;
+
+        function insertLinks(list, suffix) {
+          var firstChild = list.firstElementChild;
+          var header = document.createElement("li");
+          header.className = "book-extra-section";
+          var heading = document.createElement("strong");
+          heading.textContent = "Download";
+          header.appendChild(heading);
+          list.insertBefore(header, firstChild);
+          links.forEach(function (link) {
+            var item = document.createElement("li");
+            var anchor = document.createElement("a");
+            anchor.id = link[0] + suffix;
+            anchor.href = link[1];
+            anchor.textContent = link[2];
+            item.appendChild(anchor);
+            list.insertBefore(item, firstChild);
+          });
+        }
+
+        insertLinks(extraList, "");
+        var mobileExtra = document.querySelector(".sidebar-book .book-extra");
+        if (mobileExtra) {
+          var mobileList = document.createElement("ul");
+          mobileList.className = "list-unstyled d-md-none";
+          mobileExtra.appendChild(mobileList);
+          insertLinks(mobileList, "-mobile");
+        }
+      })
+      .catch(function () {
+        // A missing or unreadable inventory offers no unverified downloads.
+      });
+  });
+</script><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<div class="chapter-nav">
+<div class="prev"><a href="cheatsheets-and-quick-reference.html"><span class="header-section-number">D</span> Cheatsheets and Quick Reference</a></div>
+<div class="next"><a href="glossary.html">Glossary</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/scientometrics-in-r/impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/CTTIR/scientometrics-in-r/blob/main/appendices/E-solutions.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/CTTIR/scientometrics-in-r/edit/main/appendices/E-solutions.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#chapter-33-reproducibility-rrids-and-badges" class="nav-link" data-scroll-target="#chapter-33-reproducibility-rrids-and-badges">Chapter 33 — Reproducibility, RRIDs, and Badges</a></li><li><a href="#chapter-34-reproducible-pipelines" class="nav-link" data-scroll-target="#chapter-34-reproducible-pipelines">Chapter 34 — Reproducible Pipelines</a></li><li><a href="#chapter-35-interactive-dashboards" class="nav-link" data-scroll-target="#chapter-35-interactive-dashboards">Chapter 35 — Interactive Dashboards</a></li><li><a href="#chapter-36-parameterized-quarto-reports" class="nav-link" data-scroll-target="#chapter-36-parameterized-quarto-reports">Chapter 36 — Parameterized Quarto Reports</a></li><li><a href="#chapter-37-building-a-bibliometric-shiny-app" class="nav-link" data-scroll-target="#chapter-37-building-a-bibliometric-shiny-app">Chapter 37 — Building a Bibliometric Shiny App</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

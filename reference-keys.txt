@@ -208,6 +208,7 @@ parsing-with-refmanager
 parsing-wos-plain-text-with-bibliometrix
 standardizing-field-names
 visualization-2
+where-an-import-can-lose-a-paper
 parsing-diagnostics
 parsing-limitations
 limitations-and-responsible-use-5
@@ -228,6 +229,7 @@ fuzzy-title-deduplication
 affiliation-extraction-and-ror-mapping
 saving-as-parquet
 visualization-3
+rebuild-the-corpus-after-a-correction
 corpora-diagnostics
 corpora-limitations
 limitations-and-responsible-use-6
@@ -246,6 +248,7 @@ extracting-text-from-a-pdf
 basic-text-preprocessing
 word-frequency-visualization
 ocr-with-tesseract
+what-was-available-to-read
 fulltext-diagnostics
 fulltext-limitations
 limitations-and-responsible-use-7
@@ -424,6 +427,7 @@ extracting-keywords
 building-the-co-occurrence-network
 community-detection-for-topical-clusters
 visualisation-1
+an-edge-created-by-one-review
 coword-diagnostics
 coword-limitations
 limitations-and-responsible-use-16
@@ -502,6 +506,7 @@ tokenisation-and-preprocessing
 document-feature-matrix
 tf-idf-weighting
 term-frequency-over-time
+read-the-words-that-disappeared
 textmine-diagnostics
 textmine-limitations
 limitations-and-responsible-use-20
@@ -521,6 +526,7 @@ fitting-lda
 fitting-stm-with-year-covariate
 topic-prevalence-over-time
 model-diagnostics
+can-a-topic-survive-a-second-fit
 topicmodel-diagnostics
 topicmodel-limitations
 limitations-and-responsible-use-21
@@ -540,6 +546,7 @@ rake-keyword-extraction
 tf-idf-based-keyword-extraction
 corpus-level-keyword-frequency
 comparing-extraction-methods
+a-rare-word-can-be-a-filing-error
 kwextract-diagnostics
 kwextract-limitations
 limitations-and-responsible-use-22
@@ -560,6 +567,7 @@ computing-document-embeddings-via-mean-pooling
 dimensionality-reduction-with-umap
 document-similarity-search
 embedding-clusters-vs.-citation-impact
+use-a-difficult-neighbour-as-a-test
 embed-diagnostics
 embed-limitations
 limitations-and-responsible-use-23
@@ -597,6 +605,7 @@ fetching-data-with-oa-indicators
 open-access-as-an-altmetric-dimension
 citation-count-distribution
 proxy-altmetric-reference-list-length
+reconstruct-the-first-day-of-attention
 altmetrics-diagnostics
 altmetrics-limitations
 limitations-and-responsible-use-25
@@ -615,6 +624,7 @@ oa-rates-by-year
 oa-citation-advantage
 document-type-breakdown
 summary-table-1
+specify-the-evidence-behind-an-open-data-count
 openscience-diagnostics
 openscience-limitations
 limitations-and-responsible-use-26
@@ -651,6 +661,7 @@ finding-retracted-works
 citation-counts-of-retracted-papers
 retracted-papers-by-source
 citation-persistence-over-time
+a-citation-can-change-meaning-with-its-date
 retraction-diagnostics
 retraction-limitations
 limitations-and-responsible-use-28
@@ -669,6 +680,7 @@ extracting-funder-data
 top-funders-by-publication-count
 citation-impact-by-funder
 comparison-by-observed-funder-metadata
+follow-one-award-through-a-join
 funding-diagnostics
 funding-limitations
 limitations-and-responsible-use-29
@@ -763,6 +775,7 @@ interactive-trend-chart
 interactive-citation-distribution
 searchable-data-table
 oa-status-breakdown-interactive
+a-filter-changes-the-question
 dashboard-diagnostics
 dashboard-limitations
 limitations-and-responsible-use-34
@@ -782,6 +795,7 @@ using-parameters-in-code
 automated-summary-statistics
 parameterized-figure
 batch-rendering
+compare-two-reports-that-should-agree
 paramreport-diagnostics
 paramreport-limitations
 limitations-and-responsible-use-35
@@ -801,6 +815,7 @@ ui-definition
 server-logic
 running-the-app
 biblioshiny-as-an-alternative
+keep-two-searches-from-sharing-a-result
 shiny-diagnostics
 shiny-limitations
 limitations-and-responsible-use-36
@@ -818,6 +833,7 @@ publication-growth
 citation-landscape
 co-authorship-network
 topic-evolution
+what-does-a-changing-field-look-like-in-a-sample
 key-findings
 lessons-learned
 case-study-2-institutional-benchmarking
@@ -828,6 +844,7 @@ publication-volume
 citation-summaries
 full-vs.-fractional-counting
 oa-rates
+how-one-joint-paper-affects-the-comparison
 reading-the-results
 lessons-learned-1
 case-study-3-journal-portfolio-analysis
@@ -857,6 +874,7 @@ keyword-burst-detection
 keyword-trajectories
 topic-modelling
 topic-prevalence-by-year
+can-the-signal-be-recognised-before-the-end-of-the-series
 key-findings-1
 lessons-learned-3
 r-setup-renv-and-docker
@@ -873,6 +891,7 @@ publication-counts-by-year
 top-institutions-by-output
 co-authorship-pairs
 connecting-from-r
+count-the-works-before-counting-the-rows
 performance-tips
 indicator-crosswalk-across-databases
 publication-level-indicators

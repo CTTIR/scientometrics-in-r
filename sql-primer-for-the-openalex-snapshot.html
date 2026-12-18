@@ -7,16 +7,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>B SQL Primer for the OpenAlex Snapshot | Scientometrics in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-05-11   B.1 When to use the snapshot The OpenAlex API (Chapter 5) is ideal for moderate queries. For analyses requiring millions of records —..." name="description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   B.1 When to use the snapshot The OpenAlex API (Chapter 5) is ideal for moderate queries. For analyses requiring millions of records —..." name="description"/>
 <meta content="bookdown 0.48 with bs4_book()" name="generator"/>
 <meta content="B SQL Primer for the OpenAlex Snapshot | Scientometrics in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/sql-primer-for-the-openalex-snapshot.html" property="og:url"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-05-11   B.1 When to use the snapshot The OpenAlex API (Chapter 5) is ideal for moderate queries. For analyses requiring millions of records —..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   B.1 When to use the snapshot The OpenAlex API (Chapter 5) is ideal for moderate queries. For analyses requiring millions of records —..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="B SQL Primer for the OpenAlex Snapshot | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-05-11   B.1 When to use the snapshot The OpenAlex API (Chapter 5) is ideal for moderate queries. For analyses requiring millions of records —..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   B.1 When to use the snapshot The OpenAlex API (Chapter 5) is ideal for moderate queries. For analyses requiring millions of records —..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -97,7 +97,7 @@
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Measure research output and citation patterns</a></li>
 <li><a class="" href="impressum.html">Impressum</a></li>
 <li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
@@ -176,7 +176,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sql-primer-for-the-openalex-snapshot.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sql-primer-for-the-openalex-snapshot.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-05-11</em></p>
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18</em></p>
 </div>
 <!-- page-provenance:end -->
 <!-- verify_chunks: skip-file
@@ -277,6 +277,16 @@
 <span><span class="st">"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbDisconnect.html">dbDisconnect</a></span><span class="op">(</span><span class="va">con</span><span class="op">)</span></span></code></pre></div>
+<div class="section level3" id="count-the-works-before-counting-the-rows" number="44.4.1">
+<h3>
+<span class="header-section-number">B.4.1</span> Count the works before counting the rows<a aria-label="anchor" class="anchor" href="#count-the-works-before-counting-the-rows"><i class="fas fa-link"></i></a>
+</h3>
+<p>Suppose a snapshot contains two papers. The first has three authors and two references. The second has one author and no references. Join the works table to the authorship table and then to the references table using inner joins. The first paper produces six rows and the second vanishes. A count of six describes the combinations created by the query. The original population contained two works.</p>
+<p>Decide what one row in the result should represent. For a table of works with author and reference counts, summarise each relationship separately by work identifier. Join the two small summaries to the works table using left joins. Check the number of rows and the number of distinct work identifiers after each join. Both should still be two in this example.</p>
+<p>A missing value in the reference count deserves attention. If the source explicitly states that a work contains no references, zero describes the observation. If the reference information was never supplied, the count is unknown. A blanket replacement of missing values by zero changes the average and makes incomplete coverage harder to detect. Keep a field recording the availability of the underlying data when the snapshot supports that distinction.</p>
+<p>A useful check starts with a tiny list of work identifiers whose records you have inspected. Include a collaborative paper, one with sparse metadata and one with repeated affiliations. Write the expected result beside each identifier and compare it with the query output. A small subset chosen for difficult relationships often reveals a counting error faster than timing a query on the entire collection.</p>
+<p>When the result is correct, inspect the query plan and the size of the intermediate tables. A large expansion before aggregation can consume most of the available memory. Filter the population of works first when the research question allows it. Keep the snapshot date, the exact filters and a record of the schema beside the query so a later run can distinguish a change in data from a change in the calculation.</p>
+</div>
 </div>
 <div class="section level2" id="performance-tips" number="44.5">
 <h2>
@@ -522,7 +532,7 @@
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/scientometrics-in-r/impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sql-primer-for-the-openalex-snapshot"><span class="header-section-number">B</span> SQL Primer for the OpenAlex Snapshot</a></li>
@@ -535,7 +545,9 @@
 <li><a class="nav-link" href="#co-authorship-pairs"><span class="header-section-number">B.3.3</span> Co-authorship pairs</a></li>
 </ul>
 </li>
-<li><a class="nav-link" href="#connecting-from-r"><span class="header-section-number">B.4</span> Connecting from R</a></li>
+<li>
+<a class="nav-link" href="#connecting-from-r"><span class="header-section-number">B.4</span> Connecting from R</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#count-the-works-before-counting-the-rows"><span class="header-section-number">B.4.1</span> Count the works before counting the rows</a></li></ul>
+</li>
 <li><a class="nav-link" href="#performance-tips"><span class="header-section-number">B.5</span> Performance tips</a></li>
 </ul>
 <div class="book-extra">

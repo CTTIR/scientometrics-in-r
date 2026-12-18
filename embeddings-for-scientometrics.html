@@ -7,16 +7,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 24 Embeddings for Scientometrics | Scientometrics in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   24.1 Learning objectives After completing this chapter, you will be able to: Explain how word and document embeddings differ from..." name="description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   24.1 Learning objectives After completing this chapter, you will be able to: Explain how word and document embeddings differ from..." name="description"/>
 <meta content="bookdown 0.48 with bs4_book()" name="generator"/>
 <meta content="Chapter 24 Embeddings for Scientometrics | Scientometrics in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/embeddings-for-scientometrics.html" property="og:url"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   24.1 Learning objectives After completing this chapter, you will be able to: Explain how word and document embeddings differ from..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   24.1 Learning objectives After completing this chapter, you will be able to: Explain how word and document embeddings differ from..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 24 Embeddings for Scientometrics | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   24.1 Learning objectives After completing this chapter, you will be able to: Explain how word and document embeddings differ from..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18   24.1 Learning objectives After completing this chapter, you will be able to: Explain how word and document embeddings differ from..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -97,7 +97,7 @@
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Measure research output and citation patterns</a></li>
 <li><a class="" href="impressum.html">Impressum</a></li>
 <li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
@@ -176,7 +176,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/embeddings-for-scientometrics.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/embeddings-for-scientometrics.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-12-18</em></p>
 </div>
 <!-- page-provenance:end -->
 <div class="section level2" id="embed-objectives" number="24.1">
@@ -283,17 +283,17 @@
 <span><span class="op">}</span></span></code></pre></div>
 <pre><code>#&gt; Nearest neighbours of 'citation':
 #&gt; $citation
-#&gt;       term1     term2 similarity rank
-#&gt; 1  citation sentiment      0.808    1
-#&gt; 2  citation  meanings      0.755    2
-#&gt; 3  citation  analyses      0.749    3
-#&gt; 4  citation       jif      0.744    4
-#&gt; 5  citation  category      0.743    5
-#&gt; 6  citation      mean      0.741    6
-#&gt; 7  citation       nds      0.738    7
-#&gt; 8  citation    differ      0.734    8
-#&gt; 9  citation    intent      0.733    9
-#&gt; 10 citation  addition      0.727   10</code></pre>
+#&gt;       term1      term2 similarity rank
+#&gt; 1  citation  sentiment      0.787    1
+#&gt; 2  citation understand      0.762    2
+#&gt; 3  citation   meanings      0.749    3
+#&gt; 4  citation       mean      0.737    4
+#&gt; 5  citation     intent      0.734    5
+#&gt; 6  citation   analyses      0.725    6
+#&gt; 7  citation   category      0.721    7
+#&gt; 8  citation        jif      0.717    8
+#&gt; 9  citation    periods      0.709    9
+#&gt; 10 citation    indexes      0.708   10</code></pre>
 </div>
 <div class="section level3" id="computing-document-embeddings-via-mean-pooling" number="24.4.3">
 <h3>
@@ -369,7 +369,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">top_similar</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"  [{round(sims[i], 3)}] {text_df_valid$title[i]}\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; [0.916] A research-based ranking of public policy schools[0.911] Studying the heterogeneity of European higher education institutions[0.909] Research performance and scholarly communication profile of competitive research funding: the case of Academy of Finland[0.908] Comments are welcome[0.908] Sample size in bibliometric analysis</code></pre>
+<pre><code>#&gt; [0.917] A research-based ranking of public policy schools[0.911] Between panic and motivation: did the first wave of COVID-19 affect scientific publishing in Mediterranean countries?[0.91] Studying the heterogeneity of European higher education institutions[0.909] Sample size in bibliometric analysis[0.904] Cooperation, scale-invariance and complex innovation systems: a generalization</code></pre>
 </div>
 <div class="section level3" id="embedding-clusters-vs.-citation-impact" number="24.4.6">
 <h3>
@@ -389,6 +389,13 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 </p>
 </div>
+</div>
+<div class="section level3" id="use-a-difficult-neighbour-as-a-test" number="24.4.7">
+<h3>
+<span class="header-section-number">24.4.7</span> Use a difficult neighbour as a test<a aria-label="anchor" class="anchor" href="#use-a-difficult-neighbour-as-a-test"><i class="fas fa-link"></i></a>
+</h3>
+<p>Select a paper with an ambiguous technical term in its title. Find a second paper that uses the same term in another discipline and a third that describes the same technique with different vocabulary. Before computing a similarity score, decide which relationship the search should favour.</p>
+<p>Encode titles alone, then repeat with abstracts where all three are available. Inspect the nearest neighbours in each representation. The longer text may resolve the ambiguity, but a standard description of the data collection process can also pull unrelated studies together. Keep the query, the model version and these difficult examples with the evaluation. A reviewer can then see what a gain in average retrieval performance means for the sort of search a reader actually performs.</p>
 </div>
 </div>
 <div class="section level2" id="embed-diagnostics" number="24.5">
@@ -791,7 +798,7 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/scientometrics-in-r/impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#embeddings-for-scientometrics"><span class="header-section-number">24</span> Embeddings for Scientometrics</a></li>
@@ -806,6 +813,7 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 <li><a class="nav-link" href="#dimensionality-reduction-with-umap"><span class="header-section-number">24.4.4</span> Dimensionality reduction with UMAP</a></li>
 <li><a class="nav-link" href="#document-similarity-search"><span class="header-section-number">24.4.5</span> Document similarity search</a></li>
 <li><a class="nav-link" href="#embedding-clusters-vs.-citation-impact"><span class="header-section-number">24.4.6</span> Embedding clusters vs. citation impact</a></li>
+<li><a class="nav-link" href="#use-a-difficult-neighbour-as-a-test"><span class="header-section-number">24.4.7</span> Use a difficult neighbour as a test</a></li>
 </ul>
 </li>
 <li><a class="nav-link" href="#embed-diagnostics"><span class="header-section-number">24.5</span> Diagnostics and interpretation</a></li>

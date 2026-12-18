@@ -1,46 +1,45 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>E Exercise Solutions | Scientometrics in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31  This appendix provides suggested solutions for all chapter exercises. The code sketches below are meant to guide you toward a working..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="E Exercise Solutions | Scientometrics in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/scientometrics-in-r/solutions.html" property="og:url"/>
-<meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31  This appendix provides suggested solutions for all chapter exercises. The code sketches below are meant to guide you toward a working..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="E Exercise Solutions | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31  This appendix provides suggested solutions for all chapter exercises. The code sketches below are meant to guide you toward a working..." name="twitter:description"/>
-<meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="libs/vis-9.1.0/vis-network.min.css" rel="stylesheet"/>
-<script src="libs/vis-9.1.0/vis-network.min.js"></script><script src="libs/visNetwork-binding-2.1.4/visNetwork.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet"/>
-<script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet"/>
-<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet"/>
-<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet"/>
-<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet"/>
-<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet"/>
-<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet"/>
-<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet"/>
-<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/dt-plugin-searchhighlight-1.13.6/source.css" rel="stylesheet"/>
-<script src="libs/dt-plugin-searchhighlight-1.13.6/jquery.highlight.js"></script><script src="libs/dt-plugin-searchhighlight-1.13.6/source.min.js"></script><!-- Fonts (Hugo Coder set) --><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<!-- Local Font Awesome 6 (woff2 in style/webfonts/) --><link href="style/font-awesome.min.css" rel="stylesheet"/>
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31  This appendix provides suggested solutions for all chapter exercises. The code sketches below are meant to guide you toward a working..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="E Exercise Solutions | Scientometrics in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/scientometrics-in-r/solutions.html" property="og:url">
+<meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31  This appendix provides suggested solutions for all chapter exercises. The code sketches below are meant to guide you toward a working..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="E Exercise Solutions | Scientometrics in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31  This appendix provides suggested solutions for all chapter exercises. The code sketches below are meant to guide you toward a working..." name="twitter:description">
+<meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="libs/vis-9.1.0/vis-network.min.css" rel="stylesheet">
+<script src="libs/vis-9.1.0/vis-network.min.js"></script><script src="libs/visNetwork-binding-2.1.4/visNetwork.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/dt-plugin-searchhighlight-1.13.6/source.css" rel="stylesheet">
+<script src="libs/dt-plugin-searchhighlight-1.13.6/jquery.highlight.js"></script><script src="libs/dt-plugin-searchhighlight-1.13.6/source.min.js"></script><!-- Fonts (Hugo Coder set) --><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- Local Font Awesome 6 (woff2 in style/webfonts/) --><link href="style/font-awesome.min.css" rel="stylesheet">
 <!-- Mermaid (for diagram chunks in chapter 0) --><script type="module">
       import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
       mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
-    </script><script data-domain="cttir.github.io/scientometrics-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    </script><script data-domain="cttir.github.io/scientometrics-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -66,8 +65,8 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -93,11 +92,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Measure research output and citation patterns</a></li>
 <li><a class="" href="impressum.html">Impressum</a></li>
 <li><a class="" href="acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="how-to-use-this-book.html">How to use this book</a></li>
@@ -174,7 +173,7 @@
 <h1>
 <span class="header-section-number">E</span> Exercise Solutions<a aria-label="anchor" class="anchor" href="#solutions"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/solutions.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/solutions.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (11)</summary><ol><li><a href="read-solutions-chapter-1-what-is-scientometrics.html">Exercise Solutions — Chapter 1 — What Is Scientometrics?</a></li><li><a href="read-solutions-chapter-4-data-sources-compared.html">Exercise Solutions — Chapter 4 — Data Sources Compared</a></li><li><a href="read-solutions-chapter-8-working-with-full-text.html">Exercise Solutions — Chapter 8 — Working with Full Text</a></li><li><a href="read-solutions-chapter-11-journal-metrics.html">Exercise Solutions — Chapter 11 — Journal Metrics</a></li><li><a href="read-solutions-chapter-13-institutional-and-country-analysis.html">Exercise Solutions — Chapter 13 — Institutional and Country Analysis</a></li><li><a href="read-solutions-chapter-16-co-citation-and-bibliographic-coupling.html">Exercise Solutions — Chapter 16 — Co-citation and Bibliographic Coupling</a></li><li><a href="read-solutions-chapter-20-network-visualization-and-interoperability.html">Exercise Solutions — Chapter 20 — Network Visualization and Interoperability</a></li><li><a href="read-solutions-chapter-24-embeddings-for-scientometrics.html">Exercise Solutions — Chapter 24 — Embeddings for Scientometrics</a></li><li><a href="read-solutions-chapter-28-gender-and-equity-analysis.html">Exercise Solutions — Chapter 28 — Gender and Equity Analysis</a></li><li><a href="read-solutions-chapter-31-patent-paper-linkages.html">Exercise Solutions — Chapter 31 — Patent-Paper Linkages</a></li><li><a href="read-solutions-chapter-33-reproducibility-rrids-and-badges.html">Exercise Solutions — Chapter 33 — Reproducibility, RRIDs, and Badges</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
 </div>
@@ -191,7 +190,7 @@ after completing the worked example.</p>
 <div class="section level2 unnumbered" id="chapter-1-what-is-scientometrics">
 <h2>Chapter 1 — What Is Scientometrics?<a aria-label="anchor" class="anchor" href="#chapter-1-what-is-scientometrics"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Explore a different field.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-1-what-is-scientometrics.html#chapter-1-what-is-scientometrics">Open as an article</a></nav><p><strong>1. Explore a different field.</strong>
 Swap the search term and fetch a fresh sample. Comparing the publication trend
 and top journals reveals how different fields vary in volume, growth rate, and
 journal concentration.</p>
@@ -419,7 +418,7 @@ denominator. Indicator design must anticipate behavioural responses.</p>
 <div class="section level2 unnumbered" id="chapter-4-data-sources-compared">
 <h2>Chapter 4 — Data Sources Compared<a aria-label="anchor" class="anchor" href="#chapter-4-data-sources-compared"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Coverage gap analysis.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-4-data-sources-compared.html#chapter-4-data-sources-compared">Open as an article</a></nav><p><strong>1. Coverage gap analysis.</strong>
 Query the same DOIs in OpenAlex and Crossref and compare.</p>
 <div class="sourceCode" id="cb604"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/openalexR">openalexR</a></span><span class="op">)</span></span>
@@ -715,7 +714,7 @@ alone can produce false positives for common institutional names.</p>
 <div class="section level2 unnumbered" id="chapter-8-working-with-full-text">
 <h2>Chapter 8 — Working with Full Text<a aria-label="anchor" class="anchor" href="#chapter-8-working-with-full-text"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Extract and compare.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-8-working-with-full-text.html#chapter-8-working-with-full-text">Open as an article</a></nav><p><strong>1. Extract and compare.</strong>
 Download a PDF, extract text, and compare the abstract.</p>
 <div class="sourceCode" id="cb618"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ropensci.r-universe.dev/pdftools">pdftools</a></span><span class="op">)</span></span>
@@ -923,7 +922,7 @@ not rank field-normalized impact; that requires a justified external reference.<
 <div class="section level2 unnumbered" id="chapter-11-journal-metrics">
 <h2>Chapter 11 — Journal Metrics<a aria-label="anchor" class="anchor" href="#chapter-11-journal-metrics"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Cohort sensitivity.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-11-journal-metrics.html#chapter-11-journal-metrics">Open as an article</a></nav><p><strong>1. Cohort sensitivity.</strong>
 Use the verified source table and helper from Chapter 11. This code performs a
 new provider request unless that exact query is already cached.</p>
 <div class="sourceCode" id="cb629"><pre class="downlit sourceCode r">
@@ -1092,7 +1091,7 @@ may signal strategic self-citation behaviour.</p>
 <div class="section level2 unnumbered" id="chapter-13-institutional-and-country-analysis">
 <h2>Chapter 13 — Institutional and Country Analysis<a aria-label="anchor" class="anchor" href="#chapter-13-institutional-and-country-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Country-level analysis.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-13-institutional-and-country-analysis.html#chapter-13-institutional-and-country-analysis">Open as an article</a></nav><p><strong>1. Country-level analysis.</strong>
 Aggregate by country using full and fractional counts.</p>
 <div class="sourceCode" id="cb637"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -1412,7 +1411,7 @@ higher resolution reveals tight collaborative teams.</p>
 <div class="section level2 unnumbered" id="chapter-16-co-citation-and-bibliographic-coupling">
 <h2>Chapter 16 — Co-citation and Bibliographic Coupling<a aria-label="anchor" class="anchor" href="#chapter-16-co-citation-and-bibliographic-coupling"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Cosine normalisation.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-16-co-citation-and-bibliographic-coupling.html#chapter-16-co-citation-and-bibliographic-coupling">Open as an article</a></nav><p><strong>1. Cosine normalisation.</strong>
 Normalise co-citation strengths by the geometric mean of individual citation
 counts.</p>
 <div class="sourceCode" id="cb649"><pre class="downlit sourceCode r">
@@ -1807,7 +1806,7 @@ diagonal in selected areas); large countries are more evenly distributed.</p>
 <div class="section level2 unnumbered" id="chapter-20-network-visualization-and-interoperability">
 <h2>Chapter 20 — Network Visualization and Interoperability<a aria-label="anchor" class="anchor" href="#chapter-20-network-visualization-and-interoperability"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Layout comparison.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-20-network-visualization-and-interoperability.html#chapter-20-network-visualization-and-interoperability">Open as an article</a></nav><p><strong>1. Layout comparison.</strong>
 Apply five layouts and compare quality and speed.</p>
 <div class="sourceCode" id="cb664"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r.igraph.org/">igraph</a></span><span class="op">)</span></span>
@@ -2192,7 +2191,7 @@ keyword assignments.</p>
 <div class="section level2 unnumbered" id="chapter-24-embeddings-for-scientometrics">
 <h2>Chapter 24 — Embeddings for Scientometrics<a aria-label="anchor" class="anchor" href="#chapter-24-embeddings-for-scientometrics"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Weighted averaging.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-24-embeddings-for-scientometrics.html#chapter-24-embeddings-for-scientometrics">Open as an article</a></nav><p><strong>1. Weighted averaging.</strong>
 Use TF-IDF weights for document embedding computation.</p>
 <div class="sourceCode" id="cb679"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bnosac/word2vec">word2vec</a></span><span class="op">)</span></span>
@@ -2571,7 +2570,7 @@ mandate it.</p>
 <div class="section level2 unnumbered" id="chapter-28-gender-and-equity-analysis">
 <h2>Chapter 28 — Gender and Equity Analysis<a aria-label="anchor" class="anchor" href="#chapter-28-gender-and-equity-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Denominator comparison.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-28-gender-and-equity-analysis.html#chapter-28-gender-and-equity-analysis">Open as an article</a></nav><p><strong>1. Denominator comparison.</strong>
 Use the explicitly synthetic <code>lookup_records</code> from Chapter 28.</p>
 <div class="sourceCode" id="cb693"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">all_records</span> <span class="op">&lt;-</span> <span class="va">lookup_records</span> <span class="op">|&gt;</span></span>
@@ -2745,7 +2744,7 @@ and report sparse groups and missing publication years.</p>
 <div class="section level2 unnumbered" id="chapter-31-patent-paper-linkages">
 <h2>Chapter 31 — Patent-Paper Linkages<a aria-label="anchor" class="anchor" href="#chapter-31-patent-paper-linkages"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. Scholarly-citation comparison.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-31-patent-paper-linkages.html#chapter-31-patent-paper-linkages">Open as an article</a></nav><p><strong>1. Scholarly-citation comparison.</strong>
 Use two journals represented in the Chapter 31 sample. Keep the common sample
 threshold when comparing them, and report the publication years and observed
 sample sizes. These are descriptive sample summaries, not journal rankings.</p>
@@ -2786,8 +2785,8 @@ technological impact.</p>
 The linkage table needs actual source records, with at least these fields:</p>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Field</th>
@@ -2895,7 +2894,7 @@ account of identification and inference assumptions.</p>
 <div class="section level2 unnumbered" id="chapter-33-reproducibility-rrids-and-badges">
 <h2>Chapter 33 — Reproducibility, RRIDs, and Badges<a aria-label="anchor" class="anchor" href="#chapter-33-reproducibility-rrids-and-badges"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>1. DAS detection.</strong>
+<nav aria-label="Article view"><a href="read-solutions-chapter-33-reproducibility-rrids-and-badges.html#chapter-33-reproducibility-rrids-and-badges">Open as an article</a></nav><p><strong>1. DAS detection.</strong>
 Screen available abstracts for candidate data/code availability mentions, then
 manually validate candidates against full texts and linked resources.</p>
 <div class="sourceCode" id="cb705"><pre class="downlit sourceCode r">
@@ -3588,7 +3587,7 @@ workflows with specific analytical requirements.</p>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/scientometrics-in-r/impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#solutions"><span class="header-section-number">E</span> Exercise Solutions</a></li>
