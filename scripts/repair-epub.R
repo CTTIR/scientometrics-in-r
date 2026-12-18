@@ -193,6 +193,14 @@ sci_repair_epub <- function(path, project_root = ".") {
     dirty <- member %in% c(scoped$changed, styling$changed)
     for (node in xml2::xml_find_all(document, ".//*[@href]")) {
       reference <- xml2::xml_attr(node, "href")
+      # Link the online licence reference to the offline copy bundled next to the chapters.
+      if (reference == "https://github.com/CTTIR/scientometrics-in-r/blob/main/LICENSE" &&
+          basename(dirname(member)) == "text") {
+        xml2::xml_attr(node, "href") <- "LICENSE"
+        link_repairs <- link_repairs + 1L
+        dirty <- TRUE
+        next
+      }
       if (!startsWith(reference, "#") || reference == "#") next
       fragment <- utils::URLdecode(substring(reference, 2L))
       if (fragment %in% ids[[member]]) next

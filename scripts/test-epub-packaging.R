@@ -25,6 +25,7 @@ make_fixture <- function(name, target = "target", duplicate = FALSE, tables = FA
     if (ambiguous_table_link) '<a href="#value">Which table?</a>' else "") else ""
   writeLines(paste0('<html xmlns="http://www.w3.org/1999/xhtml"><head><title>A</title></head><body><h1 id="a">A</h1>',
     '<style type="text/css">.example { color: red; }</style><img alt="fixture" width="90%" style="border:0" src="data:image/png;base64,AA=="/>', table_content,
+    '<a href="https://github.com/CTTIR/scientometrics-in-r/blob/main/LICENSE">Book licence</a>',
     '<p style>Keep exact scholarly content &amp; symbols.</p><a href="#', target,
     '">Target</a><a href="#a">Local</a><a href="https://example.com/">External</a><p title="alt style">&lt;img alt&gt;</p><a href="citation-files/citation.bib">Citation</a></body></html>'),
     file.path(directory, "EPUB", "text", "a.xhtml"))
@@ -51,7 +52,7 @@ tryCatch({
   fails(sci_epub_path("..\\secret"), "Unsafe")
   path <- make_fixture("valid")
   result <- sci_repair_epub(path, fixture)
-  check(result$repaired_links == 1L && result$added_assets == 3L)
+  check(result$repaired_links == 2L && result$added_assets == 3L)
   check(result$moved_styles == 1L && result$css_dimensions == 1L)
   checked <- sci_verify_epub(path, quiet = TRUE)
   check(checked$internal_links == "passed")
@@ -59,6 +60,7 @@ tryCatch({
   dir.create(extract)
   sci_epub_extract(path, extract)
   xml <- xml2::read_xml(file.path(extract, "EPUB/text/a.xhtml"))
+  check("LICENSE" %in% xml2::xml_attr(xml2::xml_find_all(xml, ".//*[@href]"), "href"))
   check("b.xhtml#target" %in% xml2::xml_attr(xml2::xml_find_all(xml, ".//*[@href]"), "href"))
   check(grepl("Keep exact scholarly content & symbols.", xml2::xml_text(xml), fixed = TRUE))
   check(xml2::xml_text(xml2::xml_find_first(xml, ".//*[local-name()='head']/*[local-name()='style']")) == ".example { color: red; }")
