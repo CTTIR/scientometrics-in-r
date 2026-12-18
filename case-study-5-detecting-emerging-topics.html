@@ -365,6 +365,15 @@ Figure 42.4: Topic prevalence over time.
 <p>Reopen the held-out years and apply the original rule without revising the candidate list. Record how many signals persist, how many disappear and which later topics were missed. Repeat the exercise with an earlier cutoff. This creates a series of small historical forecasts whose failures can be studied alongside their successes.</p>
 <p>A topic model provides another view of the same records. Retrieve documents with a high weight for the proposed topic and compare them with the keyword hits. Inspect disagreements in both directions. The model may group together papers that discuss a method in different language, or it may respond to a common description of the dataset. Agreement between two procedures on the same corpus still calls for a check on new records before making a forecasting claim.</p>
 </div>
+<div class="section level3" id="which-papers-created-the-apparent-jump" number="42.7.2">
+<h3>
+<span class="header-section-number">42.7.2</span> Which papers created the apparent jump?<a aria-label="anchor" class="anchor" href="#which-papers-created-the-apparent-jump"><i class="fas fa-link"></i></a>
+</h3>
+<p>Imagine a keyword appears on 12 of 600 works in one year and on 40 of 1,000 in the next. The share doubles from 2% to 4%. Now suppose a newly indexed venue contributed 25 of those 40 mentions and 250 of the 1,000 papers. Among the remaining venues the share is 15/750, again 2%. Both curves are correct and each answers a useful question.</p>
+<p>Use the work identifier as the counting unit. Save the publication year, primary source identifier and term indicator for each included work. Build one curve for all sources and another for a panel of sources represented in both years. Put records with missing source information in their own row so that the panel can be reconciled with the total. Read a sample from the newly indexed venue to determine whether it launched recently or entered the database late.</p>
+<p>Restricting the panel can remove precisely the journals in which a new field first develops. Report how many papers the restriction excludes. If the jump depends on the new venue, describe its contribution and follow it into the next release before making a claim about growth across the field.</p>
+<p><a href="https://help.openalex.org/data/works/attributes/">Work and source fields in OpenAlex</a></p>
+</div>
 </div>
 <div class="section level2" id="key-findings-1" number="42.8">
 <h2>
@@ -410,7 +419,10 @@ Figure 42.4: Topic prevalence over time.
 <li><a class="nav-link" href="#keyword-trajectories"><span class="header-section-number">42.5</span> Keyword trajectories</a></li>
 <li><a class="nav-link" href="#topic-modelling"><span class="header-section-number">42.6</span> Topic modelling</a></li>
 <li>
-<a class="nav-link" href="#topic-prevalence-by-year"><span class="header-section-number">42.7</span> Topic prevalence by year</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#can-the-signal-be-recognised-before-the-end-of-the-series"><span class="header-section-number">42.7.1</span> Can the signal be recognised before the end of the series?</a></li></ul>
+<a class="nav-link" href="#topic-prevalence-by-year"><span class="header-section-number">42.7</span> Topic prevalence by year</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#can-the-signal-be-recognised-before-the-end-of-the-series"><span class="header-section-number">42.7.1</span> Can the signal be recognised before the end of the series?</a></li>
+<li><a class="nav-link" href="#which-papers-created-the-apparent-jump"><span class="header-section-number">42.7.2</span> Which papers created the apparent jump?</a></li>
+</ul>
 </li>
 <li><a class="nav-link" href="#key-findings-1"><span class="header-section-number">42.8</span> Key findings</a></li>
 <li><a class="nav-link" href="#lessons-learned-3"><span class="header-section-number">42.9</span> Lessons learned</a></li>

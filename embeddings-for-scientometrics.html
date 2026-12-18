@@ -170,7 +170,7 @@
 </div>
 </nav>
 </div>
-</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div class="section level1" id="embeddings-for-scientometrics" number="24">
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/269c557aebe54016b9177a45e9f92056" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="embeddings-for-scientometrics" number="24">
 <h1>
 <span class="header-section-number">24</span> Embeddings for Scientometrics<a aria-label="anchor" class="anchor" href="#embeddings-for-scientometrics"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/embeddings-for-scientometrics.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/embeddings-for-scientometrics.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
@@ -284,16 +284,16 @@
 <pre><code>#&gt; Nearest neighbours of 'citation':
 #&gt; $citation
 #&gt;       term1      term2 similarity rank
-#&gt; 1  citation  sentiment      0.787    1
-#&gt; 2  citation understand      0.762    2
-#&gt; 3  citation   meanings      0.749    3
-#&gt; 4  citation       mean      0.737    4
-#&gt; 5  citation     intent      0.734    5
-#&gt; 6  citation   analyses      0.725    6
-#&gt; 7  citation   category      0.721    7
-#&gt; 8  citation        jif      0.717    8
-#&gt; 9  citation    periods      0.709    9
-#&gt; 10 citation    indexes      0.708   10</code></pre>
+#&gt; 1  citation  sentiment      0.781    1
+#&gt; 2  citation understand      0.739    2
+#&gt; 3  citation   analyses      0.739    3
+#&gt; 4  citation   category      0.738    4
+#&gt; 5  citation       mean      0.726    5
+#&gt; 6  citation   meanings      0.725    6
+#&gt; 7  citation    periods      0.716    7
+#&gt; 8  citation     intent      0.714    8
+#&gt; 9  citation        nds      0.703    9
+#&gt; 10 citation    indexes      0.700   10</code></pre>
 </div>
 <div class="section level3" id="computing-document-embeddings-via-mean-pooling" number="24.4.3">
 <h3>
@@ -369,7 +369,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">top_similar</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"  [{round(sims[i], 3)}] {text_df_valid$title[i]}\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; [0.917] A research-based ranking of public policy schools[0.911] Between panic and motivation: did the first wave of COVID-19 affect scientific publishing in Mediterranean countries?[0.91] Studying the heterogeneity of European higher education institutions[0.909] Sample size in bibliometric analysis[0.904] Cooperation, scale-invariance and complex innovation systems: a generalization</code></pre>
+<pre><code>#&gt; [0.916] A research-based ranking of public policy schools[0.912] Sample size in bibliometric analysis[0.911] Between panic and motivation: did the first wave of COVID-19 affect scientific publishing in Mediterranean countries?[0.91] Studying the heterogeneity of European higher education institutions[0.908] Research performance and scholarly communication profile of competitive research funding: the case of Academy of Finland</code></pre>
 </div>
 <div class="section level3" id="embedding-clusters-vs.-citation-impact" number="24.4.6">
 <h3>

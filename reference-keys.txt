@@ -834,6 +834,7 @@ citation-landscape
 co-authorship-network
 topic-evolution
 what-does-a-changing-field-look-like-in-a-sample
+how-much-of-the-field-does-the-search-recover
 key-findings
 lessons-learned
 case-study-2-institutional-benchmarking
@@ -875,6 +876,7 @@ keyword-trajectories
 topic-modelling
 topic-prevalence-by-year
 can-the-signal-be-recognised-before-the-end-of-the-series
+which-papers-created-the-apparent-jump
 key-findings-1
 lessons-learned-3
 r-setup-renv-and-docker
@@ -892,6 +894,7 @@ top-institutions-by-output
 co-authorship-pairs
 connecting-from-r
 count-the-works-before-counting-the-rows
+why-can-a-paper-published-in-2014-arrive-in-a-new-partition
 performance-tips
 indicator-crosswalk-across-databases
 publication-level-indicators
