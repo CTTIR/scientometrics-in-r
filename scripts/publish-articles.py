@@ -11,6 +11,7 @@ import re
 import sys
 from lxml import html
 from article_text import extract
+from reviewed_text import checked_text
 
 ENDPOINT = re.compile(rb'(?:[\w.-]+\.)?met\.vgwort\.de|vgwort[-_]pixel\s*:', re.I)
 ADDRESS = re.compile(r'https://vg[a-z0-9]{1,10}\.met\.vgwort\.de/na/[a-f0-9]{32}')
@@ -61,7 +62,10 @@ def publish(root, approved, images):
             'Invalid imprint selection')
     updated = {}
     for path, record in accepted.items():
-        text = ' '.join(s for s in lines[path] if frequency[s] < 3)
+        if 'source_blocks' in record:
+            text = checked_text(data[path], record['source_blocks'])
+        else:
+            text = ' '.join(s for s in lines[path] if frequency[s] < 3)
         require(len(text) == record['characters'] and len(text) > 1800
                 and hashlib.sha256(text.encode()).hexdigest() == record['sha256'],
                 'Review changed text in '+path)
