@@ -193,6 +193,16 @@ Reopen the held-out years and apply the original rule without revising the candi
 
 A topic model provides another view of the same records. Retrieve documents with a high weight for the proposed topic and compare them with the keyword hits. Inspect disagreements in both directions. The model may group together papers that discuss a method in different language, or it may respond to a common description of the dataset. Agreement between two procedures on the same corpus still calls for a check on new records before making a forecasting claim.
 
+### Which papers created the apparent jump?
+
+Imagine a keyword appears on 12 of 600 works in one year and on 40 of 1,000 in the next. The share doubles from 2% to 4%. Now suppose a newly indexed venue contributed 25 of those 40 mentions and 250 of the 1,000 papers. Among the remaining venues the share is 15/750, again 2%. Both curves are correct and each answers a useful question.
+
+Use the work identifier as the counting unit. Save the publication year, primary source identifier and term indicator for each included work. Build one curve for all sources and another for a panel of sources represented in both years. Put records with missing source information in their own row so that the panel can be reconciled with the total. Read a sample from the newly indexed venue to determine whether it launched recently or entered the database late.
+
+Restricting the panel can remove precisely the journals in which a new field first develops. Report how many papers the restriction excludes. If the jump depends on the new venue, describe its contribution and follow it into the next release before making a claim about growth across the field.
+
+[Work and source fields in OpenAlex](https://help.openalex.org/data/works/attributes/)
+
 ## Key findings
 
 1. **Emerging keywords** align with known developments: open science, AI/machine learning applications, equity and diversity, and preprints.

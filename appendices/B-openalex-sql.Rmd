@@ -114,6 +114,16 @@ A useful check starts with a tiny list of work identifiers whose records you hav
 
 When the result is correct, inspect the query plan and the size of the intermediate tables. A large expansion before aggregation can consume most of the available memory. Filter the population of works first when the research question allows it. Keep the snapshot date, the exact filters and a record of the schema beside the query so a later run can distinguish a change in data from a change in the calculation.
 
+### Why can a paper published in 2014 arrive in a new partition?
+
+A correction to an old affiliation can move a record into a recent update partition. The partition date describes a change to the record. The publication year describes the work. If the aim is to reconstruct the 2014 literature, filtering the input directories to dates in 2014 drops later corrections and can omit the work entirely.
+
+Start with the manifest for a single release. Store the file names, retrieval date and a local checksum with a staging table. Imagine loading one work twice, first with one institution and then with a corrected pair of institutions. Appending the later affiliations to the old relationship table can leave a stale association even when the work table itself contains just one row. Replace the relationships for that identifier in the same transaction as the corrected parent record.
+
+Test the import by replaying the same input. Compare work counts, the set of work–institution pairs and a small set of hand-checked records. A repeated import should preserve all three. Check the treatment of removed and merged identifiers against the release documentation before interpreting differences between two snapshots.
+
+[OpenAlex snapshot layout and manifests](https://developers.openalex.org/download/snapshot-format)
+
 ## Performance tips
 
 - **Index key columns**: `work_id`, `author_id`, `institution_id`, `publication_year`, and `cited_by_count` should all be indexed.
