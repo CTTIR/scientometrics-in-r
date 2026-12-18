@@ -94,8 +94,8 @@
       "image_sha256": "a704f751bf8e10803be3185f3a918df92182f1736ff88b037fc6c8dcd7b6fa1f"
     },
     "productivity-and-impact-indicators.html": {
-      "characters": 3364,
-      "sha256": "b8375d004aa0e4e4c0442871334b66a716aa89929a1a8e61ec1d668ea8ae18dd",
+      "characters": 3238,
+      "sha256": "270d29e80cdb68a58467726485f13370f79030ca2aa8ce1fce60e7bfdda7380c",
       "image_sha256": "93c131bb9824be97090f90f0885cddea7016aae031642ed58c2455f2dbce53f6"
     },
     "r-setup-renv-and-docker.html": {

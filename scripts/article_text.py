@@ -40,6 +40,11 @@ def extract(src,base):
     paragraphs=[]
     for p in root.iter('p'):
         s=norm(re.sub(r'https?://\S+|\$[^$\n]+\$|\\\(.*?\\\)',' ',p.text_content()))
+        # The live OpenAlex sample changes the two identical h-index values.
+        # Exclude this calculation from the approved editorial paragraph set.
+        if (base.endswith('/productivity-and-impact-indicators.html') and
+                re.fullmatch(r'The sample h-index means that at least (\d+) sampled papers each have at least \1 citations\. It is not an author career h-index\.', s)):
+            continue
         if len(s)<35 or len(re.findall(r'[^\W\d_]{2,}',s))<5:continue
         if sum(ch.isalpha() for ch in s)<len(s)*.47:continue
         if s not in paragraphs:paragraphs.append(s)
