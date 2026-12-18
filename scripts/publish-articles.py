@@ -3,6 +3,7 @@ from collections import Counter
 import base64
 import zlib
 from reading_pages import make_readings
+from field_notes import add_notes
 import hashlib
 import json
 import os
@@ -38,6 +39,7 @@ def publish(root, approved, images):
             and len(set(pages)) == len(pages), 'Book or article inventory changed')
     require(isinstance(images,dict) and set(images) == set(accepted)
             and len(set(images.values())) == len(accepted), 'Incomplete or duplicate article images')
+    add_notes(root, approved['readings'])
     data, lines, frequency = {}, {}, Counter()
     for path in pages:
         file = root / path

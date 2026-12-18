@@ -1,0 +1,136 @@
+{
+  "building-a-bibliometric-shiny-app.html": {
+    "heading": "The second visitor sees the first result",
+    "label": "Posit · Caching in Shiny",
+    "paragraphs": [
+      "Two readers select the same journal but request different years. A cache indexed only by journal can serve the first chart twice. Test the sequence in both orders, then repeat it after switching to a new data snapshot. Include each input that changes the result in the key and scope any user-specific result to its session."
+    ],
+    "reference": "https://shiny.posit.co/r/articles/improve/caching/"
+  },
+  "building-reproducible-corpora.html": {
+    "abstract": "A bibliometric analysis is only as good as its corpus. This chapter covers the critical data-cleaning steps between raw retrieval and analysis: deduplication by DOI and fuzzy title matching, identifier resolution across databases, author name disambiguation, and affiliation standardization via ROR.",
+    "heading": "A chain of plausible duplicates",
+    "label": "Aria and Cuccurullo · Working with bibliometrix",
+    "paragraphs": [
+      "Records A and B share a DOI. B and C have nearly identical titles but describe a conference abstract and a later paper. Merging all three by transitivity would erase a publication. Keep the matching evidence for each pair and inspect clusters where a title match connects distinct identifiers."
+    ],
+    "reference": "https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html"
+  },
+  "case-study-1-crispr-field-review-20102024.html": {
+    "heading": "Would the field still grow under the old search?",
+    "label": "PRISMA-S · Reporting a literature search",
+    "paragraphs": [
+      "Freeze the vocabulary at the terms available in 2014. Run that search and the expanded 2024 search over the same archive, keeping publication years fixed. A paper found only by the newer search can still be ten years old. Read a sample of the additional titles from the earliest and latest years before attributing a change in the curve to the field itself.",
+      "Report the yearly intersection and the records unique to each search. If both curves rise at a similar rate despite different totals, the growth finding is less sensitive to vocabulary. A widening gap calls for examples showing which new terms account for it."
+    ],
+    "reference": "https://www.prisma-statement.org/prisma-search"
+  },
+  "case-study-2-institutional-benchmarking.html": {
+    "heading": "Can the ranking survive a shared denominator?",
+    "label": "OpenAlex · Work attributes",
+    "paragraphs": [
+      "Take ten papers, four credited to both institutions. If A has seven and B has seven, their combined tally is fourteen. Giving each institution half of each shared paper returns five apiece. State the unit explicitly before comparing either tally against a benchmark that counts each paper only once."
+    ],
+    "reference": "https://help.openalex.org/data/works/attributes/"
+  },
+  "case-study-5-detecting-emerging-topics.html": {
+    "heading": "A burst that disappears after indexing",
+    "label": "OpenAlex · Work attributes",
+    "paragraphs": [
+      "Imagine 20 mentions among 2,000 records last year and 30 among 2,000 this year. The share appears to rise from 1% to 1.5%. Six months later the current cohort has grown to 4,000 records, with only two extra mentions. Its revised share is 0.8%. An alert that looked persuasive has changed direction.",
+      "Keep the first snapshot and replay the alert at a fixed delay after each publication year. Distinguish a missing abstract from an abstract that contains no match. A record without searchable text cannot give the same evidence as a negative search."
+    ],
+    "reference": "https://help.openalex.org/data/works/attributes/"
+  },
+  "co-word-and-keyword-co-occurrence.html": {
+    "heading": "A pair created by a synonym",
+    "label": "VOSviewer · Network construction and counting methods",
+    "paragraphs": [
+      "One record contains both “heart attack” and “myocardial infarction” alongside “recovery”. Merge the first two labels after counting pairs and the link to recovery gets two votes from a single paper. Standardise terms first, collapse duplicates within each work, then rebuild the edges. Save both vocabularies so a reader can trace the difference."
+    ],
+    "reference": "https://www.vosviewer.com/documentation/Manual_VOSviewer_1.6.20.pdf"
+  },
+  "embeddings-for-scientometrics.html": {
+    "heading": "What makes two papers neighbours?",
+    "label": "Cohan et al. · SPECTER document embeddings",
+    "paragraphs": [
+      "Find two papers about the same method in different fields and two about different methods in the same field. Rank these pairs in the full embedding, then after projection. A reversal confined to the map points to the projection. A reversal already present in the vectors is a reason to inspect how the representation was trained."
+    ],
+    "reference": "https://aclanthology.org/2020.acl-main.207/"
+  },
+  "funding-analysis-and-grant-to-publication-linkage.html": {
+    "abstract": "Funding acknowledgements in publications provide a link between research investment and scholarly output. This chapter extracts funder information from OpenAlex, computes funder-level publication and citation statistics, and analyses the relationship between funding and research output. We discuss coverage limitations and the challenges of attributing impact to specific funding sources.",
+    "heading": "Two awards, one research output",
+    "label": "Crossref · Funding data",
+    "paragraphs": [
+      "A paper names two grants from the same funder. Counting award links gives two and counting distinct papers for that funder gives one. Retain the award identifiers in a separate relation. When a grant number is missing, keep the funder-level evidence while leaving the award unresolved."
+    ],
+    "reference": "https://www.crossref.org/documentation/funder-registry/funding-data-overview/"
+  },
+  "interactive-dashboards.html": {
+    "heading": "The empty year between two bars",
+    "label": "Quarto · Dashboards",
+    "paragraphs": [
+      "Filter a publication trend to a small journal. A missing year might mean zero matching papers or an incomplete import. Build a calendar with one row per year and mark coverage before drawing the chart. Show a zero only for a covered year and leave a visible gap where the source is missing."
+    ],
+    "reference": "https://quarto.org/docs/dashboards/"
+  },
+  "keyword-extraction.html": {
+    "heading": "When a phrase splits across two candidates",
+    "label": "Mihalcea and Tarau · TextRank",
+    "paragraphs": [
+      "Suppose the reference phrase is “social network analysis” and the extractor returns “social network” and “network analysis”. Exact matching gives zero hits. A permissive overlap rule could give two hits for one concept. Pair predictions with references at most once and publish an example of a partial match alongside the aggregate score."
+    ],
+    "reference": "https://aclanthology.org/W04-3252/"
+  },
+  "open-science-indicators.html": {
+    "heading": "Can the missing records reverse the trend?",
+    "label": "OpenAlex · Work attributes",
+    "paragraphs": [
+      "Of 100 papers, 45 have a confirmed open copy and 20 lack a reliable status. The proportion compatible with these observations runs from 45% to 65%. A previous year at 55% sits inside that interval. Investigate the records without status before interpreting the apparent decline."
+    ],
+    "reference": "https://help.openalex.org/data/works/attributes/"
+  },
+  "parameterized-quarto-reports.html": {
+    "heading": "Test the default by overriding it",
+    "label": "Quarto · Report parameters",
+    "paragraphs": [
+      "Render a report once without arguments and once with the default parameter explicitly supplied. The included work identifiers should match. Now change just the year and check the earliest and latest dates in every table. A figure that still contains the old years may rely on an unfiltered object or a cached result."
+    ],
+    "reference": "https://quarto.org/docs/computations/parameters.html"
+  },
+  "parsing-native-exports.html": {
+    "heading": "A title is a poor row delimiter",
+    "label": "Aria and Cuccurullo · Working with bibliometrix",
+    "paragraphs": [
+      "Use a fixture with a quoted title containing a comma, a name with an accent and an abstract spanning two lines. Inspect the parsed fields and the number of distinct identifiers. A reader that splits every line at every comma can produce a plausible table while shifting the journal name into the wrong column."
+    ],
+    "reference": "https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html"
+  },
+  "retraction-analysis.html": {
+    "abstract": "Retracted papers continue to be cited long after retraction, raising questions about the self-correcting nature of science. This chapter analyses retraction patterns using OpenAlex metadata, examines citation persistence after retraction, and discusses the challenges of detecting and propagating retraction notices through the scholarly literature.",
+    "heading": "Match a notice to the right object",
+    "label": "Crossref · Retraction Watch data",
+    "paragraphs": [
+      "A notice can have its own DOI and cite the affected article. A join on the notice DOI alone can therefore flag the notice while leaving the original article untouched. Keep both identifiers and the date of the action. Inspect the action type before placing a correction, an expression of concern or a retraction in the same series."
+    ],
+    "reference": "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/"
+  },
+  "sql-primer-for-the-openalex-snapshot.html": {
+    "heading": "Where did the third work go?",
+    "label": "DuckDB · Unnesting lists",
+    "paragraphs": [
+      "Suppose three works have two, one and zero recorded authorships. Expanding the lists produces three rows in total. The row count looks unchanged even though the first work appears twice and the last has disappeared. Counting distinct work identifiers now gives two.",
+      "Start with a relation containing exactly one row per work. Aggregate the expanded authorships by identifier, then left join the counts to that relation. Compare missing lists with known empty lists before replacing any missing count with zero. This also protects citation totals from multiplying with the number of authors."
+    ],
+    "reference": "https://duckdb.org/docs/2.0/sql/query_syntax/unnest.html"
+  },
+  "working-with-full-text.html": {
+    "heading": "What would a lost minus sign cost?",
+    "label": "rOpenSci · Optical character recognition",
+    "paragraphs": [
+      "Transcribe a short passage from the page image and compare it with extracted text. A missed minus sign in a result and a misplaced comma in the prose each count as one character error, yet they affect interpretation differently. Track numeric signs, decimal points and units separately when assessing whether the extraction is usable."
+    ],
+    "reference": "https://docs.ropensci.org/tesseract/"
+  }
+}
