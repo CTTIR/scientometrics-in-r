@@ -123,6 +123,14 @@ ggplot(top_words, aes(x = count, y = word)) +
 # cat(substr(ocr_text, 1, 500))
 ```
 
+### What was available to read?
+
+Consider two journals with the same number of records. One deposits full articles in a repository and the other usually supplies abstracts. A phrase drawn from a methods section has far more opportunities to appear in the first journal. A frequency table by journal combines a difference in wording with a difference in what could be searched.
+
+Build a coverage table before extracting the phrase. For every paper record whether a copy could be lawfully processed, whether the text could be read and whether the relevant section could be located. Inspect examples where the section detector failed. A heading such as “Materials and procedures” may explain an apparent absence.
+
+Repeat the comparison on the common material, using abstracts from both journals. Then analyse the available methods sections separately and show the number of eligible papers behind each rate. If the ordering changes, trace several hits back to their sentences. Include the version of the article and the section label in the audit trail so that a reader with access can check the classification.
+
 ## Diagnostics and interpretation {#fulltext-diagnostics}
 
 Full-text extraction quality varies dramatically:

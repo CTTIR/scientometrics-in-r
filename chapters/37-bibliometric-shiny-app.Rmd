@@ -188,6 +188,14 @@ shinyApp(ui = ui, server = server)
 # biblioshiny()
 ```
 
+### Keep two searches from sharing a result
+
+Open the app in two browser sessions. Ask for different institutions and delay the first response long enough for the second to finish first. Check the institution name, the plotted records and the downloaded table in each window. A shared object holding the latest result can cause one session to display records requested by the other.
+
+Keep the submitted query together with the response inside the session. A change to a text box can be shown as an edit awaiting submission. When the request completes, compare its identifier with the current submission before replacing the display. This also handles two searches sent in quick succession by a single reader.
+
+Now disconnect the data source after a successful search. If the app keeps the previous result visible, label it with its original query and retrieval time. Disable a download that would combine the old rows with a new file name. A small fixture with two institutions and disjoint identifiers makes these tests repeatable without sending a request to an external provider.
+
 ## Diagnostics and interpretation {#shiny-diagnostics}
 
 - **Responsiveness**: API calls can take several seconds. Use `withProgress()` to show loading indicators.

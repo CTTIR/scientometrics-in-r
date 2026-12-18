@@ -102,6 +102,18 @@ top_journals <- dbGetQuery(con, "
 dbDisconnect(con)
 ```
 
+### Count the works before counting the rows
+
+Suppose a snapshot contains two papers. The first has three authors and two references. The second has one author and no references. Join the works table to the authorship table and then to the references table using inner joins. The first paper produces six rows and the second vanishes. A count of six describes the combinations created by the query. The original population contained two works.
+
+Decide what one row in the result should represent. For a table of works with author and reference counts, summarise each relationship separately by work identifier. Join the two small summaries to the works table using left joins. Check the number of rows and the number of distinct work identifiers after each join. Both should still be two in this example.
+
+A missing value in the reference count deserves attention. If the source explicitly states that a work contains no references, zero describes the observation. If the reference information was never supplied, the count is unknown. A blanket replacement of missing values by zero changes the average and makes incomplete coverage harder to detect. Keep a field recording the availability of the underlying data when the snapshot supports that distinction.
+
+A useful check starts with a tiny list of work identifiers whose records you have inspected. Include a collaborative paper, one with sparse metadata and one with repeated affiliations. Write the expected result beside each identifier and compare it with the query output. A small subset chosen for difficult relationships often reveals a counting error faster than timing a query on the entire collection.
+
+When the result is correct, inspect the query plan and the size of the intermediate tables. A large expansion before aggregation can consume most of the available memory. Filter the population of works first when the research question allows it. Keep the snapshot date, the exact filters and a record of the schema beside the query so a later run can distinguish a change in data from a change in the calculation.
+
 ## Performance tips
 
 - **Index key columns**: `work_id`, `author_id`, `institution_id`, `publication_year`, and `cited_by_count` should all be indexed.

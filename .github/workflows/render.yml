@@ -168,6 +168,12 @@ jobs:
       - name: Build and verify every book and chapter download
         run: bash scripts/build-downloads-ci.sh docs scientometrics-in-r https://cttir.github.io/scientometrics-in-r/
 
+      - name: Verify the publication links and apply approved article images
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.deploy == true)
+        env:
+          ARTICLE_IMAGES: ${{ secrets.VGWORT_ARTICLE_IMAGES }}
+        run: '"$RUNNER_TEMP/book-download-python/bin/python" scripts/publish-articles.py docs'
+
       - name: Deploy to gh-pages
         if: >-
           github.event_name != 'pull_request' &&

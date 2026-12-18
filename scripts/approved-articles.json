@@ -1,0 +1,249 @@
+{
+  "site": "https://cttir.github.io/scientometrics-in-r/",
+  "imprint": "impressum.html",
+  "links": [
+    "https://cttir.github.io/scientometrics-in-r/impressum.html",
+    "https://cttir.github.io/website/impressum/",
+    "https://cttir.github.io/website/datenschutz/",
+    "https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort"
+  ],
+  "articles": {
+    "apis-and-packages.html": {
+      "characters": 2718,
+      "sha256": "9e2a30673af0eaf9930fd31b9d78465be277b3a4c46e21872f283672b8611c95",
+      "image_sha256": "0dea5f035ee3488f893ecd340ef5918fedffa1a1d502b817e6d11afa3fcaa2fb"
+    },
+    "author-level-analysis-and-disambiguation.html": {
+      "characters": 1998,
+      "sha256": "563ce3de9773223613445d3ef4fc61e5e65f79e399920d6a11bd924952f52fd0",
+      "image_sha256": "cbc4516699d9d8e03e4788e9e7df64c140d65fd4ce3a60ecf7faf67f0d25ebfc"
+    },
+    "case-study-3-journal-portfolio-analysis.html": {
+      "characters": 1823,
+      "sha256": "010d1ef569c7f87061a2a238a0b98b224ec3dabe7106ee308eaaf71a254a89d7",
+      "image_sha256": "18d45e2cb7e211bc2118b4bb6e51c03b4b03ab0eb752bd922baa100284547e01"
+    },
+    "case-study-4-gender-gap-in-scientific-publishing.html": {
+      "characters": 2580,
+      "sha256": "2efb4f5456b1cb6b5dc39a221f6617792e32517397c9d3fb2480c52dc67d3846",
+      "image_sha256": "66fcd0950b1138e6efec4bb4978944d5a108d141d2773c8eaba1701ec1b46208"
+    },
+    "causal-inference-in-scientometrics.html": {
+      "characters": 3560,
+      "sha256": "6ae5e0516d8a7df46b70baaa945d06acea4ed0713b669402305ade57ecd3b08b",
+      "image_sha256": "522b866549788086a940c0f5b59d8e14cb63ccd07d645d076ba09fcd86ff7839"
+    },
+    "co-authorship-networks.html": {
+      "characters": 1954,
+      "sha256": "69148e4c25646aeff9f4a5be2c1036fc5ab05f4cd5cc9d131f134381669062b8",
+      "image_sha256": "ac05d4a7945e1b091486aeeb1c626ff3a68cffb88add8443fecd026af55d616c"
+    },
+    "co-citation-and-bibliographic-coupling.html": {
+      "characters": 2103,
+      "sha256": "ac68068dcd6920108c503a8a5418439ccd2f272fff626fc71299394d5f75db52",
+      "image_sha256": "eb0707f908e9ef1be791bd546142cd13f5141ce5618a4d703f5121f936309b96"
+    },
+    "community-detection-and-backbone-extraction.html": {
+      "characters": 2020,
+      "sha256": "ef1b3eab4c0ff0a7292d8e25dfb9a85ba7c9a708adcbd7b8909e579e6755b8d8",
+      "image_sha256": "e6c03216b2dd2487f2cb97ff2a8f88f7f9a230a4a2c5b2fb2289effb4e19add8"
+    },
+    "data-sources-compared.html": {
+      "characters": 7337,
+      "sha256": "260025b7c1c97a723229aaffd6dbd72682e6156928d3e279f80df52b03a2d8c3",
+      "image_sha256": "5c55b5522366aa0d2185d9642413357034322dbfb953cd3d67dde75c2ea78e89"
+    },
+    "descriptive-bibliometrics.html": {
+      "characters": 2250,
+      "sha256": "eb8a9d960f14bf338ba476717df3bcad14239123218134ebc8485c2797119ab0",
+      "image_sha256": "366cc6b3808d163da7d3ad8a4a3ac7f72e0fd737d4cef96753f1e7cff8b0e431"
+    },
+    "detecting-emerging-topics.html": {
+      "characters": 1995,
+      "sha256": "d3ea6d09311ca580d4af605e58218e6667e2704bf30cd381c9e91fa8c1c16e95",
+      "image_sha256": "2f29462b9be5d9029c4ccfe32a646a21a5f84e4114de26ed9725fb2b82ed47ee"
+    },
+    "ethics-and-responsible-metrics.html": {
+      "characters": 3232,
+      "sha256": "5674db7c97dc1bd8bbbf3e84bbe600eace44767091055aa183bb2a4db6e46360",
+      "image_sha256": "e45e40eeb8bdc3741f063dea16e204c775a55a0f689e155eb91e538671706855"
+    },
+    "gender-and-equity-analysis.html": {
+      "characters": 2165,
+      "sha256": "8a5d4f025b93c322972f63fd3072cba16bf72b89c287cf189b416219755d7015",
+      "image_sha256": "502496326f6e42b6e8529834f1acea803003ec0c7ceb58053544b619d7b9fd90"
+    },
+    "institutional-and-country-analysis.html": {
+      "characters": 3838,
+      "sha256": "2d9aa9a135808e5b538a5ce5fd84a470be300df99c9a25aa0629085a88b1a082",
+      "image_sha256": "ab2f697ea8007b3b84390be6d89deb010aeb9922cdf962d3764541884c2023fe"
+    },
+    "journal-metrics.html": {
+      "characters": 3281,
+      "sha256": "d036745dd60fd98bd761e2a21a06abda38ec0fdc0dd42e8b916efa1abb6f4128",
+      "image_sha256": "a7767cf6bbb1e7fbd9fa5d181e50b09abf25e846de42bd76dd88494ca667373a"
+    },
+    "network-visualization-and-interoperability.html": {
+      "characters": 2143,
+      "sha256": "9e3ae01e5d59a6f2005bdeb46e7463d9f48644e36422cb417466f843d9fd1b06",
+      "image_sha256": "4d706807e4e0602bbfab75690ba3e5fe878748401f248266eb5d289ae0cd1f3d"
+    },
+    "patentpaper-linkages.html": {
+      "characters": 1895,
+      "sha256": "2426c2e389e936c2154a5b79eb45eec3edc84728aa6353deaa2968ad5d06cf54",
+      "image_sha256": "a704f751bf8e10803be3185f3a918df92182f1736ff88b037fc6c8dcd7b6fa1f"
+    },
+    "productivity-and-impact-indicators.html": {
+      "characters": 3364,
+      "sha256": "b8375d004aa0e4e4c0442871334b66a716aa89929a1a8e61ec1d668ea8ae18dd",
+      "image_sha256": "93c131bb9824be97090f90f0885cddea7016aae031642ed58c2455f2dbce53f6"
+    },
+    "r-setup-renv-and-docker.html": {
+      "characters": 3693,
+      "sha256": "22defc59861bf47e49485bbf72e87a72d22fb934fc116a9fa909e25a493c9410",
+      "image_sha256": "e6b1cea3bdccffd774a2a6c92c56403665bd593c8eb42348727a7745dc918891"
+    },
+    "read-solutions-chapter-1-what-is-scientometrics.html": {
+      "characters": 2888,
+      "sha256": "48068961fa48b6a016a7a76545a8b14a07be83aba60cbb8b4bd49fa3f359ba82",
+      "image_sha256": "1a9e96bf858bc17ac806c69394c156dbbedcff9d2297849a5f813856cb2264b7"
+    },
+    "read-solutions-chapter-11-journal-metrics.html": {
+      "characters": 3191,
+      "sha256": "bffe2b712001df1c3c4026e286401f05bf60749fa2dd695c64d39b8bd083de0a",
+      "image_sha256": "456764a0c5234e1a928e3b990c417dd714d6e049038019c21025b09c2a7b261a"
+    },
+    "read-solutions-chapter-13-institutional-and-country-analysis.html": {
+      "characters": 3346,
+      "sha256": "ff80c5aec47e683ade1b2ce5c0742ba708a038bf59fa5b8b4365470d59d41f2d",
+      "image_sha256": "f6a3288faef1e1d85b21951b8360372ebd082e70c502a74d0d98c9124a2f538e"
+    },
+    "read-solutions-chapter-16-co-citation-and-bibliographic-coupling.html": {
+      "characters": 3480,
+      "sha256": "82bd7e560d9990747a32b4747ee99c6431c469d0c2c36a61b321a6d1c9d65571",
+      "image_sha256": "993e59e2f3aa41f14f4756150475fdc7d047855634e6d7785517eb83d591c794"
+    },
+    "read-solutions-chapter-20-network-visualization-and-interoperability.html": {
+      "characters": 3210,
+      "sha256": "6809e06966ac0c3eb0c7e03cdb6ae0d359fe705d43a1837e5b9977770ddea37b",
+      "image_sha256": "0c1b891a8d550d71669bcb50eb295c41669bd35516fbaa955f7eafb49018c5f7"
+    },
+    "read-solutions-chapter-24-embeddings-for-scientometrics.html": {
+      "characters": 3236,
+      "sha256": "be28dcfb14d0edf98e44198e98662a971b4c05803b487014e92261452b2fbe3a",
+      "image_sha256": "f19c8ab578caa5abdc018e92b008a8d6556f6759d5730d065017adce38da9e34"
+    },
+    "read-solutions-chapter-28-gender-and-equity-analysis.html": {
+      "characters": 3123,
+      "sha256": "9da1e8a92c3dda93e96249a0f460c466dbe39c48b48e9b0a88de581d3efe7fa7",
+      "image_sha256": "b1c8f6dd19b972b5f162dc96a9c10cf2267e062dc2e7e9129abb5d21c38f3780"
+    },
+    "read-solutions-chapter-31-patent-paper-linkages.html": {
+      "characters": 3995,
+      "sha256": "db40e213aba761119bcdb9bea3ffab9a7bcd3bb05fedc2c572d3b15f0388ba4a",
+      "image_sha256": "dabf21bc81f3c608f99de5dc307a1175f6ef4fcc8d8dceb1b764ba4e06fbef59"
+    },
+    "read-solutions-chapter-33-reproducibility-rrids-and-badges.html": {
+      "characters": 3479,
+      "sha256": "d57d1da011edd8a54831bc8fd1d07db0f2655083c654a16f04507458d631704c",
+      "image_sha256": "2f885c57694b3927cfcb0b58c8728b5d71f859ae0a4074a06a4846ed7ee96d14"
+    },
+    "read-solutions-chapter-4-data-sources-compared.html": {
+      "characters": 3044,
+      "sha256": "57e6ac2c07539f0f28259fad7c551eeb31b71609db3939e0dde834147f6a1e51",
+      "image_sha256": "7d5fcc01dacec19bca5e64b597181b3168eeb2864bca467473762f4a6e4f6ca1"
+    },
+    "read-solutions-chapter-8-working-with-full-text.html": {
+      "characters": 2684,
+      "sha256": "bbea039bece8c599d951745db5e2225f161c410b6e1ef20389d756121ca423ee",
+      "image_sha256": "935b8aab388c65c9402303242214e32d22877f6988d4eca78807a7abb6b8dd37"
+    },
+    "reproducibility-rrids-and-badges.html": {
+      "characters": 2103,
+      "sha256": "dea0f02fe11317a32ea48c3862a7f021f8e44cdd4250b879816c3c70ff1e89f0",
+      "image_sha256": "1df59243fe1d3b27c217620595559c6436bba2b15c1fd8db951aa0932e7f1fc7"
+    },
+    "reproducible-pipelines.html": {
+      "characters": 1815,
+      "sha256": "1a49d0ba51662463974b442ab004e52e69e04a0fe6293a0d17f25d0215ecb8d1",
+      "image_sha256": "27f39e078933cb96f830ad0bf149e6855b676bb1e27ddaf06a3c83d764d64873"
+    },
+    "science-mapping-and-overlay-maps.html": {
+      "characters": 2146,
+      "sha256": "bf87d830a42249be94e44705c2fa3a9c9a3192fc3ca43814358ac7598d4e0de0",
+      "image_sha256": "0bedfb81300646f12b7349ee59ee75076c592ab94c258e29ea5b5e924a884063"
+    },
+    "temporal-analysis-and-citation-aging.html": {
+      "characters": 2347,
+      "sha256": "de9a28373dd9aeb30ce1239de4738c10ff1e877a39c6eda3682d79ce01095546",
+      "image_sha256": "3b60ec10a4a211d17cca252dbd7781b57e563e82e3cdd5ed656e86ff6025f96e"
+    },
+    "theoretical-underpinnings.html": {
+      "characters": 2112,
+      "sha256": "df60d215f1fa1ebb1784988de74e478483bd37a0be2da1190907f83523149e07",
+      "image_sha256": "6feabf51035fccb3d06937cfa70c59d9628be83fa1a2bef5082bb9a9b73985b0"
+    },
+    "what-is-scientometrics.html": {
+      "characters": 5169,
+      "sha256": "4967b5d2fcc814893554c4ad48565286657a53f30ecc3736888ef52281ae4761",
+      "image_sha256": "66735a7bf7130f76340d525cb34aeb4f264df660ae6cf83ea862d3fe445a2a3d"
+    }
+  },
+  "readings": [
+    "altmetrics.html",
+    "apis-and-packages.html",
+    "author-level-analysis-and-disambiguation.html",
+    "building-a-bibliometric-shiny-app.html",
+    "building-reproducible-corpora.html",
+    "case-study-1-crispr-field-review-20102024.html",
+    "case-study-2-institutional-benchmarking.html",
+    "case-study-3-journal-portfolio-analysis.html",
+    "case-study-4-gender-gap-in-scientific-publishing.html",
+    "case-study-5-detecting-emerging-topics.html",
+    "causal-inference-in-scientometrics.html",
+    "co-authorship-networks.html",
+    "co-citation-and-bibliographic-coupling.html",
+    "co-word-and-keyword-co-occurrence.html",
+    "community-detection-and-backbone-extraction.html",
+    "data-sources-compared.html",
+    "descriptive-bibliometrics.html",
+    "detecting-emerging-topics.html",
+    "embeddings-for-scientometrics.html",
+    "ethics-and-responsible-metrics.html",
+    "funding-analysis-and-grant-to-publication-linkage.html",
+    "gender-and-equity-analysis.html",
+    "institutional-and-country-analysis.html",
+    "interactive-dashboards.html",
+    "journal-metrics.html",
+    "keyword-extraction.html",
+    "network-visualization-and-interoperability.html",
+    "open-science-indicators.html",
+    "parameterized-quarto-reports.html",
+    "parsing-native-exports.html",
+    "patentpaper-linkages.html",
+    "productivity-and-impact-indicators.html",
+    "r-setup-renv-and-docker.html",
+    "read-solutions-chapter-1-what-is-scientometrics.html",
+    "read-solutions-chapter-11-journal-metrics.html",
+    "read-solutions-chapter-13-institutional-and-country-analysis.html",
+    "read-solutions-chapter-16-co-citation-and-bibliographic-coupling.html",
+    "read-solutions-chapter-20-network-visualization-and-interoperability.html",
+    "read-solutions-chapter-24-embeddings-for-scientometrics.html",
+    "read-solutions-chapter-28-gender-and-equity-analysis.html",
+    "read-solutions-chapter-31-patent-paper-linkages.html",
+    "read-solutions-chapter-33-reproducibility-rrids-and-badges.html",
+    "read-solutions-chapter-4-data-sources-compared.html",
+    "read-solutions-chapter-8-working-with-full-text.html",
+    "reproducibility-rrids-and-badges.html",
+    "reproducible-pipelines.html",
+    "retraction-analysis.html",
+    "science-mapping-and-overlay-maps.html",
+    "sql-primer-for-the-openalex-snapshot.html",
+    "temporal-analysis-and-citation-aging.html",
+    "text-mining-bibliographic-corpora.html",
+    "theoretical-underpinnings.html",
+    "topic-modeling.html",
+    "what-is-scientometrics.html",
+    "working-with-full-text.html"
+  ]
+}

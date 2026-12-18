@@ -191,6 +191,12 @@ ggraph(layout) +
   theme(legend.position = "bottom")
 ```
 
+### An edge created by one review
+
+Suppose one review names twenty distinct concepts and a research article names three. A projection that gives every unordered pair a unit of weight creates 190 pairs for the review and three for the article. The size of a bright cluster can therefore reflect the indexing of a single broad paper.
+
+Try giving each paper one unit of total weight and dividing it equally among its pairs. A paper with one concept contributes no pair. Keep it in the document count if that count defines your study population. Compare the strongest edges under both rules and trace the largest changes back to the contributing records. An edge supported by several independent papers tells a different story from a pair found only in the long keyword list of one review.
+
 ## Diagnostics and interpretation {#coword-diagnostics}
 
 - **Keyword cleaning**: Inconsistent terminology inflates the vocabulary and creates spurious nodes. Standardise spelling, merge synonyms (e.g., "h-index" and "hirsch index"), and remove generic terms ("research", "analysis") that co-occur with everything but convey no topical information.

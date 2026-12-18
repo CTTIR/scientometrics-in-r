@@ -130,6 +130,16 @@ ggplot(completeness, aes(x = present, y = field)) +
   theme_sci()
 ```
 
+### Where an import can lose a paper
+
+A colleague exports a short list of records twice, once from the results page and once from a saved collection. The second file contains fewer rows after import. A tempting repair is to combine the two tables and remove repeated titles. That makes the tables look consistent while destroying the evidence needed to explain the discrepancy.
+
+Give each input record a key made from the file name and its position in that file. A position refers to a record, which may span several physical lines. Preserve the raw title and identifier beside their cleaned versions. A missing identifier, a repeated identifier and an identifier that failed to parse are three different events. A reconciliation table should let a reader find an example of each event in the original file.
+
+Start with a test file containing an accented surname, a title with a comma, an abstract with a line break and a missing DOI. Predict the number of records and authors before importing it. Look for an unexpected column appearing halfway through a row. Check the last author of each record, since a parser can preserve the first name and silently discard the rest. Open the saved file once more and compare the cleaned identifiers with the ones you recorded on the first pass.
+
+For the two exports, join the audit tables on a stable identifier wherever one is available. Inspect unmatched entries individually. When one source contains a correction and the other contains the original article, retaining both records with their relationship documented is often more informative than choosing a survivor. Report the number of unresolved pairs beside the final count.
+
 ## Diagnostics and interpretation {#parsing-diagnostics}
 
 After parsing, always check:

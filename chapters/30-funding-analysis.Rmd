@@ -160,6 +160,14 @@ funding_works |>
 }
 ```
 
+### Follow one award through a join
+
+A paper acknowledges two grants. One grant also appears on a second paper. Joining a works table to an awards table produces three work–grant pairs for two works. Summing citations down the joined table counts the citations of the first paper twice.
+
+Decide whether the output describes the reach of each grant or the output of the funding programme as a whole. For grant-level reporting, full credit to both awards can be appropriate if the overlap is clear. For a programme total, count each distinct work once. If a fractional allocation is useful, split each work across the awards in scope and state how the denominator treats grants from other programmes.
+
+Audit a few unmatched award strings before interpreting coverage. Hyphens and leading zeros may be meaningful within a funder's numbering system. Preserve the string as reported alongside any standardised key. A match obtained by removing punctuation deserves a check against the funder and the project dates.
+
 ## Diagnostics and interpretation {#funding-diagnostics}
 
 - **Coverage rate**: The fraction of papers with funder data depends on the journal, publisher, and field. Report this rate before interpreting funder statistics.

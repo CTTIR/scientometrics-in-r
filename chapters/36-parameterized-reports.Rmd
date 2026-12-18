@@ -152,6 +152,14 @@ walk2(journals$journal_id, journals$journal_name, function(jid, jname) {
 })
 ```
 
+### Compare two reports that should agree
+
+Render a report for one institution and save the underlying identifiers. Then render a larger selection containing that institution and extract its subset. Compare the two sets of identifiers before comparing formatted tables. A shared cache key can cause the second report to reuse the first selection, while a hidden global variable can make the answer depend on the order of the renders.
+
+Repeat the exercise in a fresh session with the order reversed. Include the date range, data version, affiliation rule and counting method in the cache key when they affect the calculation. A change to the colour palette usually affects only the presentation. Separating these inputs lets the expensive data retrieval be reused without making the analytical result ambiguous.
+
+Place a compact description of the effective parameters on the first page. Distinguish a missing value that invokes a default from a deliberate request for all institutions. A report that travels as an attachment needs to carry enough information for its reader to identify the population without the rendering command.
+
 ## Diagnostics and interpretation {#paramreport-diagnostics}
 
 - **Parameter validation**: Check that parameters produce valid API queries. Invalid journal IDs return empty results silently.

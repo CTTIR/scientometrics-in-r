@@ -135,6 +135,12 @@ cor_val <- cor(works_slim$referenced_works_count, works_slim$cited_by_count,
 cat(glue("Pearson correlation (references vs. citations): {round(cor_val, 3)}\n"))
 ```
 
+### Reconstruct the first day of attention
+
+A publisher posts a release in the morning. Several accounts share the same link that afternoon. By evening a news story cites the article and the release. A tally of mentions treats these events alike. A timeline can show how many depended on the same initial message.
+
+For a small sample, record the earliest visible event, the linked object and whether the text adds commentary. Keep uncertain classifications visible. Compare the number of events with the number of distinct sources and the number of independently written discussions. State when the data were collected, since deletions and changes in platform coverage can alter a reconstruction. A burst of activity can be valuable evidence about dissemination while leaving the scientific claims of the paper entirely open.
+
 ## Diagnostics and interpretation {#altmetrics-diagnostics}
 
 - **OA advantage**: Open-access articles often receive more citations, but this may reflect self-selection (higher-quality papers are more likely to be made OA) rather than the causal effect of open access.

@@ -141,6 +141,12 @@ works_oa |>
   cols_label(oa_status = "OA Status", n = "Count", pct = "Percentage")
 ```
 
+### Specify the evidence behind an open-data count
+
+Two articles contain a data availability statement. One links to a repository record with a versioned file. The other invites readers to contact the corresponding author. A search for the section heading finds both. A study of immediate access to the data needs another observation.
+
+Record whether the statement exists, whether its link resolves, what the landing page describes and whether access requires an application. Keep a separate category for a repository record whose file has an embargo. A controlled-access dataset can be appropriate for sensitive material. Describe that route explicitly so that readers can distinguish a documented restriction from a broken link. Repeat the check on a sample at a later date and keep the original access date with each finding.
+
 ## Diagnostics and interpretation {#openscience-diagnostics}
 
 - **Classification accuracy**: OpenAlex OA classification relies on Unpaywall, which may lag behind publisher changes. Spot-check a sample of "closed" articles to verify they are truly behind a paywall.

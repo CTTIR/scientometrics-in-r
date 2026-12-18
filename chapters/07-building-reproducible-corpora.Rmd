@@ -140,6 +140,16 @@ top_institutions |>
   theme_sci()
 ```
 
+### Rebuild the corpus after a correction
+
+Imagine that an index corrects the publication year of a paper just across the boundary of your study. Running the same query a month later now returns a different set of works. Preserving the query lets a colleague repeat the search. Preserving the identifiers and the date of retrieval also lets that colleague explain why the totals changed.
+
+Create a small ledger with one row per candidate work. Keep the date as received, the date used for inclusion, the rule that selected it and the resulting decision. If a date is missing, give it an explicit status. Otherwise a filtering operation can quietly discard the record and leave no evidence that the paper was ever considered.
+
+Compare consecutive versions using three groups. Inspect the records that entered, those that left and those retained with changed metadata. For a stable identifier that moved across the date boundary, show both dates in the same row. For an identifier that disappeared, check whether the provider merged records before calling the change a deletion.
+
+A useful reproducibility exercise is to give a colleague the previous ledger and the changes alone. Ask them to reconstruct the new set of included identifiers. Compare sorted identifiers as well as counts. An addition can cancel a removal in the total while changing every downstream analysis that uses the paper.
+
 ## Diagnostics and interpretation {#corpora-diagnostics}
 
 After cleaning:

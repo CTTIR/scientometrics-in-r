@@ -182,6 +182,18 @@ top_by_year |>
   theme_sci(base_size = 8)
 ```
 
+### What does a changing field look like in a sample?
+
+Imagine that a paper published early in the study period describes a bacterial defence mechanism. A later paper uses that mechanism as a laboratory tool. Both can match the search term, yet a reviewer interested in gene editing may classify them differently. Read records from the beginning, middle and end of the period before interpreting a growth curve. Write a short inclusion rule for background biology, tool development and applications. Keep ambiguous records available for a second reading.
+
+The sample in this exercise is drawn from the period as a whole. A year with a handful of sampled records will have a particularly unstable keyword ranking. If two titles mention a term and one record is lost during cleaning, the count halves. Print the number of usable titles for each year next to the leading terms. Where the counts are small, combine adjacent years using a rule chosen before inspecting the terms.
+
+For a separate check on publication growth, obtain annual totals for the fixed query from the same data release. Compare the sample's share of works in each period with the corresponding share of the complete query result. A sample can illustrate how to construct a graph without providing precise totals for every year. Keep the two sources of numbers distinct in the caption.
+
+Look next at a collaboration that bridges two clusters. Retrieve the records that create the bridge and inspect the author identifiers and affiliations. One multidisciplinary collaboration can connect otherwise separate groups. A merged author profile can produce the same shape. Remove the questionable link temporarily and inspect the components again. Record how much of the interpretation depends on that one identity decision.
+
+Finally, choose an early and a late publication and give both the same citation window. If that calls for data beyond the retrieval date, mark the later window as incomplete. An older paper has had more time to be cited, and a current total alone cannot separate time at risk from influence. The strongest conclusion from a small sample may concern a change in vocabulary or a newly observed collaboration. State which evidence would be needed to estimate its prevalence across the entire field.
+
 ## Key findings
 
 1. **Explosive growth**: CRISPR publications grew exponentially from 2012, reflecting the rapid adoption of Cas9-based editing.

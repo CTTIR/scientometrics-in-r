@@ -194,6 +194,12 @@ ggplot(text_df_valid, aes(x = umap_x, y = umap_y,
   theme(axis.text = element_blank(), axis.ticks = element_blank())
 ```
 
+### Use a difficult neighbour as a test
+
+Select a paper with an ambiguous technical term in its title. Find a second paper that uses the same term in another discipline and a third that describes the same technique with different vocabulary. Before computing a similarity score, decide which relationship the search should favour.
+
+Encode titles alone, then repeat with abstracts where all three are available. Inspect the nearest neighbours in each representation. The longer text may resolve the ambiguity, but a standard description of the data collection process can also pull unrelated studies together. Keep the query, the model version and these difficult examples with the evaluation. A reviewer can then see what a gain in average retrieval performance means for the sort of search a reader actually performs.
+
 ## Diagnostics and interpretation {#embed-diagnostics}
 
 - **Vocabulary coverage**: Check what fraction of abstract words appear in the embedding vocabulary. Low coverage (< 80%) indicates the training corpus is too small or preprocessing is too aggressive.

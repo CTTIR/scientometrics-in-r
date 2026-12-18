@@ -139,6 +139,12 @@ retracted |>
   theme_sci()
 ```
 
+### A citation can change meaning with its date
+
+Draw a timeline for one paper with three dates labelled publication, public notice and collection of citation data. Place each citing paper on the line using its earliest available publication date. A paper issued just after the notice may have been accepted months earlier. Keep that uncertainty visible when interpreting the first part of the curve.
+
+Read a sample of the citing sentences. A methods paper can repeat an affected estimate, question it or describe the correction itself. These are different uses of the same reference. Record the coding rule and let a second reader classify a small overlapping sample. Present the unresolved cases alongside the counts. A citation recorded after a notice alone establishes neither endorsement nor awareness of the notice.
+
 ## Diagnostics and interpretation {#retraction-diagnostics}
 
 - **Coverage**: OpenAlex retraction coverage depends on publisher metadata. Not all retractions are flagged. Cross-check with Retraction Watch for comprehensive coverage.

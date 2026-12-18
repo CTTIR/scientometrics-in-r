@@ -56,6 +56,21 @@ def validate_epub(path):
         for item in items.values():assert local(opf,item.get('href')) in z.namelist(),(path,item.get('href'))
         for ref in package.findall('{'+O+'}spine/{'+O+'}itemref'):assert ref.get('idref') in items
 
+PUBLICATION_LINKS = [('Book imprint', 'https://cttir.github.io/scientometrics-in-r/impressum.html'), ('Legal notice (German)', 'https://cttir.github.io/website/impressum/'), ('Privacy policy (German)', 'https://cttir.github.io/website/datenschutz/'), ('VG WORT and privacy', 'https://cttir.github.io/scientometrics-in-r/impressum.html#vg-wort')]
+
+
+def publication_links(tree):
+    body = tree.find('{' + X + '}body')
+    if body is None:
+        raise ValueError('Missing EPUB reading body')
+    for old in body.findall('{' + X + '}div[@class="publication-links"]'):
+        body.remove(old)
+    section = ET.SubElement(body, '{' + X + '}div', {'class':'publication-links'})
+    for label, url in PUBLICATION_LINKS:
+        paragraph = ET.SubElement(section, '{' + X + '}p')
+        ET.SubElement(paragraph, '{' + X + '}a', href=url).text = label
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--book',required=True);p.add_argument('--site',required=True);p.add_argument('--skip-pdf-render',action='store_true');a=p.parse_args();root=a.root.resolve();site=a.site.rstrip('/')+'/'
     epub=root/(a.book+'.epub')
@@ -186,6 +201,8 @@ def main():
                 if (root/resource).is_file():
                     node.set('href',site+resource+('#'+u.fragment if u.fragment else ''))
 
+        if name in mapping:
+            publication_links(tree)
         archive[name]=serialize(tree)
         if name in texts:texts[name]=tree
     epub_write(epub,archive)
@@ -282,7 +299,7 @@ def main():
                     (root/destination).write_bytes(archive[image])
                     page['print_images'].append({'alt':node.get('alt',''),'src':destination})
     fullpdf=root/(a.book+'.pdf')
-    plan={'book':a.book,'title':title,'site':site,'root':str(root),'whole':{'pdf':fullpdf.name,'epub':epub.name},'chapters':pages}
+    plan={'links':PUBLICATION_LINKS,'book':a.book,'title':title,'site':site,'root':str(root),'whole':{'pdf':fullpdf.name,'epub':epub.name},'chapters':pages}
     (root/'book-downloads.json').write_text(json.dumps(plan,indent=2)+'\n')
     if not a.skip_pdf_render:subprocess.run(['node',str(Path(__file__).with_name('render-chapter-downloads.cjs')),str(root/'book-downloads.json')],check=True)
     if not fullpdf.exists():
@@ -311,6 +328,19 @@ def main():
             markup+='</div>'
         markup+='</nav>';panel=BeautifulSoup(markup,'html.parser').nav
         anchor=main.find(id='title-block-header') or main.find('h1');anchor.insert_after(panel)
+        # Normalize the bookdown and Quarto footers inside the reading column.
+        for old in soup.select('.publication-links'):
+            old.decompose()
+        footer=soup.new_tag('nav',attrs={'class':'publication-links','aria-label':'Publication information'})
+        line=soup.new_tag('p')
+        for label, href in PUBLICATION_LINKS:
+            if line.contents:
+                line.append(' · ')
+            link=soup.new_tag('a',href=href)
+            link.string=label
+            line.append(link)
+        footer.append(line)
+        main.append(footer)
         file.write_text(str(soup))
     # Do not publish local filesystem paths in the public manifest.
     del plan['root'];(root/'book-downloads.json').write_text(json.dumps(plan,indent=2)+'\n')

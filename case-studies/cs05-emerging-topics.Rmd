@@ -181,6 +181,18 @@ ggplot(topic_by_year, aes(x = year, y = mean_gamma, colour = factor(topic))) +
   theme_sci()
 ```
 
+### Can the signal be recognised before the end of the series?
+
+Choose an earlier year as a pretend observation date. Set aside all later documents and build the vocabulary using only the titles available by that date. A word selected because it eventually became popular already carries information about the future. Write down the candidate terms, their baseline counts and the rule used to select them before revealing the remaining years.
+
+For each candidate, reconstruct a small table of annual document counts. Count a document once even if the term appears twice in its title. Divide by the number of documents with usable titles in the same year. A rise from one mention to three looks striking as a growth rate. Read those three titles before describing a trend. A special issue can introduce several papers on one day and leave no continuing line of research.
+
+Check the vocabulary manually. A new abbreviation may replace a longer expression that has been common for years. Plot both spellings and the number of distinct documents containing either. When both forms occur in one title, count that title only once in the combined series. If the combined share stays flat, the change in terminology is itself a finding, but the evidence for a new subject is weak.
+
+Reopen the held-out years and apply the original rule without revising the candidate list. Record how many signals persist, how many disappear and which later topics were missed. Repeat the exercise with an earlier cutoff. This creates a series of small historical forecasts whose failures can be studied alongside their successes.
+
+A topic model provides another view of the same records. Retrieve documents with a high weight for the proposed topic and compare them with the keyword hits. Inspect disagreements in both directions. The model may group together papers that discuss a method in different language, or it may respond to a common description of the dataset. Agreement between two procedures on the same corpus still calls for a check on new records before making a forecasting claim.
+
 ## Key findings
 
 1. **Emerging keywords** align with known developments: open science, AI/machine learning applications, equity and diversity, and preprints.

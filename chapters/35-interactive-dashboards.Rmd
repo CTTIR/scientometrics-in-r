@@ -149,6 +149,14 @@ p3 <- ggplot(oa_trend, aes(x = factor(year), y = n, fill = oa_status)) +
 ggplotly(p3)
 ```
 
+### A filter changes the question
+
+Start with a dashboard showing the proportion of publications with an openly available copy. Select a department and then a year with few records. Read the number of works behind the percentage. Does the denominator refer to the selected department in that year, all departments in that year or the department across all years?
+
+Write the intended denominator into the label beneath the chart. Display missing access information separately. If a filter removes every eligible observation, replace the percentage with a short explanation of the empty selection. Zero is a meaningful estimate when eligible papers exist and none has the property of interest.
+
+Test the view with two departments that share a publication. Select each separately and then both together. A distinct-work count for the union can be smaller than the sum of the two displayed totals. Preserve the active selections in a downloaded table so a colleague can reproduce exactly which works were included.
+
 ## Diagnostics and interpretation {#dashboard-diagnostics}
 
 - **Performance**: Large datasets (> 10,000 rows) can make plotly and DT slow. Aggregate or sample data before rendering interactive widgets.

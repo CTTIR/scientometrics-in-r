@@ -169,6 +169,12 @@ tibble(jaccard = overlap) |>
   theme_sci()
 ```
 
+### A rare word can be a filing error
+
+Take the most distinctive term in a document and inspect it in context. A product name could identify the technique the paper introduced. A malformed author name, a page header or a broken word at a line ending can receive a similarly high score because it is absent from almost every other document.
+
+Create a short review set with examples of meaningful terms and extraction errors. Correct the underlying parsing rule and recompute the document frequencies on the same corpus. Look at which terms enter the top positions as well as those that leave. If a term loses its rank after two spellings are combined, check the change in the number of documents that contain it. That change is part of the weighting calculation and can explain a large shift without any change in subject matter.
+
 ## Diagnostics and interpretation {#kwextract-diagnostics}
 
 - **Extraction quality**: Compare extracted keywords against author keywords for a random sample of 20–30 papers. Specify exact or normalized matching, report precision and recall, and inspect disagreements rather than applying an unsupported universal threshold.

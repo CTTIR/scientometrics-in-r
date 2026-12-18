@@ -204,6 +204,12 @@ diag_df <- tibble(
 diag_df |> gt()
 ```
 
+### Can a topic survive a second fit?
+
+Fit the same model from two different random starts and print the leading terms without the topic numbers. Match the lists by their content. A topic that moves from the second column to the fifth can describe almost the same documents. A direct comparison by column number would call that a large change.
+
+For a proposed match, read documents assigned high weight by both fits and documents where the assignments disagree. A broad topic may divide into two narrower ones in the second fit. Give that split a place in the interpretation. Report which substantive distinctions survived the refit and which depended on a particular starting point.
+
 ## Diagnostics and interpretation {#topicmodel-diagnostics}
 
 - **Coherence**: High coherence means the top words in a topic tend to co-occur in the same documents. Low coherence indicates a "junk" topic mixing unrelated terms.

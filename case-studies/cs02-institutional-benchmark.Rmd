@@ -162,6 +162,14 @@ inst_data |>
   theme_sci()
 ```
 
+### How one joint paper affects the comparison
+
+Consider a work with authors from three institutions. Two are in the comparison and one lies outside it. A full count assigns one publication to each participating institution. A fractional count based on all distinct institutions assigns one third to each. If the external institution is filtered out before the fractions are computed, each institution in the display receives one half. That change comes entirely from the order of the operations.
+
+Keep the complete affiliation table until the credit rule has been applied. Decide whether a university and its affiliated hospital are grouped together. Check a small set of publications that list both. An institutional hierarchy can make two apparently different identifiers refer to parts of the same reporting unit. Save the mapping used for that edition of the comparison.
+
+To explain a difference in the ranking, make a table of the papers whose contribution changes most when switching from full to fractional counts. Read several of them and identify large collaborations. Show the difference in the underlying contributions before publishing a rank. The comparison may be describing a difference in collaboration patterns rather than a difference in the volume of research.
+
 ## Reading the results
 
 1. **Sample size**: Counts are capped by the request and cannot rank institutional productivity.

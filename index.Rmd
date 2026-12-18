@@ -21,7 +21,7 @@ favicon: "favicon.ico"
 source("_common.R")
 ```
 
-# Welcome! {-}
+# Measure research output and citation patterns {#welcome .unnumbered}
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
@@ -45,7 +45,7 @@ All examples run against free, open data; no Web of Science or Scopus subscripti
 
 ---
 
-This book has been built using [**{rmarkdown}**](https://rmarkdown.rstudio.com/docs/) and [**{bookdown}**](https://bookdown.org/). Formulas are rendered using [MathJax](http://docs.mathjax.org/en/latest/index.html). All source files are available on **GitHub** at <https://github.com/CTTIR/scientometrics-in-r>. You are free to fork, share, and reuse contents under the project's [CC BY 4.0 license](LICENSE).
+This book has been built using [**{rmarkdown}**](https://rmarkdown.rstudio.com/docs/) and [**{bookdown}**](https://bookdown.org/). Formulas are rendered using [MathJax](http://docs.mathjax.org/en/latest/index.html). All source files are available on **GitHub** at <https://github.com/CTTIR/scientometrics-in-r>. You are free to fork, share, and reuse contents under the project's [CC BY 4.0 license](https://github.com/CTTIR/scientometrics-in-r/blob/main/LICENSE).
 
 <br></br>
 

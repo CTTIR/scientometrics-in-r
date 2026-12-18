@@ -1,0 +1,110 @@
+{
+  "solutions.html": {
+    "subdivide": [],
+    "readings": [
+      {
+        "file": "read-solutions-chapter-1-what-is-scientometrics.html",
+        "sections": [
+          "chapter-1-what-is-scientometrics",
+          "chapter-2-theoretical-underpinnings",
+          "chapter-3-ethics-and-responsible-metrics"
+        ],
+        "title": "Exercise Solutions — Chapter 1 — What Is Scientometrics?"
+      },
+      {
+        "file": "read-solutions-chapter-4-data-sources-compared.html",
+        "sections": [
+          "chapter-4-data-sources-compared",
+          "chapter-5-apis-and-packages",
+          "chapter-6-parsing-native-exports",
+          "chapter-7-building-reproducible-corpora"
+        ],
+        "title": "Exercise Solutions — Chapter 4 — Data Sources Compared"
+      },
+      {
+        "file": "read-solutions-chapter-8-working-with-full-text.html",
+        "sections": [
+          "chapter-8-working-with-full-text",
+          "chapter-9-descriptive-bibliometrics",
+          "chapter-10-productivity-and-impact-indicators"
+        ],
+        "title": "Exercise Solutions — Chapter 8 — Working with Full Text"
+      },
+      {
+        "file": "read-solutions-chapter-11-journal-metrics.html",
+        "sections": [
+          "chapter-11-journal-metrics",
+          "chapter-12-author-level-analysis"
+        ],
+        "title": "Exercise Solutions — Chapter 11 — Journal Metrics"
+      },
+      {
+        "file": "read-solutions-chapter-13-institutional-and-country-analysis.html",
+        "sections": [
+          "chapter-13-institutional-and-country-analysis",
+          "chapter-14-temporal-analysis-and-citation-aging",
+          "chapter-15-co-authorship-networks"
+        ],
+        "title": "Exercise Solutions — Chapter 13 — Institutional and Country Analysis"
+      },
+      {
+        "file": "read-solutions-chapter-16-co-citation-and-bibliographic-coupling.html",
+        "sections": [
+          "chapter-16-co-citation-and-bibliographic-coupling",
+          "chapter-17-co-word-and-keyword-co-occurrence",
+          "chapter-18-community-detection-and-backbone-extraction",
+          "chapter-19-science-mapping-and-overlay-maps"
+        ],
+        "title": "Exercise Solutions — Chapter 16 — Co-citation and Bibliographic Coupling"
+      },
+      {
+        "file": "read-solutions-chapter-20-network-visualization-and-interoperability.html",
+        "sections": [
+          "chapter-20-network-visualization-and-interoperability",
+          "chapter-21-text-mining-bibliographic-corpora",
+          "chapter-22-topic-modeling",
+          "chapter-23-keyword-extraction"
+        ],
+        "title": "Exercise Solutions — Chapter 20 — Network Visualization and Interoperability"
+      },
+      {
+        "file": "read-solutions-chapter-24-embeddings-for-scientometrics.html",
+        "sections": [
+          "chapter-24-embeddings-for-scientometrics",
+          "chapter-25-detecting-emerging-topics",
+          "chapter-26-altmetrics",
+          "chapter-27-open-science-indicators"
+        ],
+        "title": "Exercise Solutions — Chapter 24 — Embeddings for Scientometrics"
+      },
+      {
+        "file": "read-solutions-chapter-28-gender-and-equity-analysis.html",
+        "sections": [
+          "chapter-28-gender-and-equity-analysis",
+          "chapter-29-retraction-analysis",
+          "chapter-30-funding-analysis"
+        ],
+        "title": "Exercise Solutions — Chapter 28 — Gender and Equity Analysis"
+      },
+      {
+        "file": "read-solutions-chapter-31-patent-paper-linkages.html",
+        "sections": [
+          "chapter-31-patent-paper-linkages",
+          "chapter-32-causal-inference-in-scientometrics"
+        ],
+        "title": "Exercise Solutions — Chapter 31 — Patent-Paper Linkages"
+      },
+      {
+        "file": "read-solutions-chapter-33-reproducibility-rrids-and-badges.html",
+        "sections": [
+          "chapter-33-reproducibility-rrids-and-badges",
+          "chapter-34-reproducible-pipelines",
+          "chapter-35-interactive-dashboards",
+          "chapter-36-parameterized-quarto-reports",
+          "chapter-37-building-a-bibliometric-shiny-app"
+        ],
+        "title": "Exercise Solutions — Chapter 33 — Reproducibility, RRIDs, and Badges"
+      }
+    ]
+  }
+}

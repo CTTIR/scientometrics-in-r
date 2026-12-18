@@ -180,6 +180,12 @@ ggplot(freq_by_year, aes(x = year, y = rel_freq, colour = term)) +
   theme_sci()
 ```
 
+### Read the words that disappeared
+
+Choose a handful of abstracts and underline each occurrence of a phrase before tokenising. Include a hyphenated use, a plural, and one sentence that explicitly denies the claim you are looking for. Step through the cleaning operations and keep the original sentence beside the tokens that remain.
+
+One common surprise is that removing a short word erases a negation. A search for the underlying concept may still work, while a count of papers supporting a claim becomes misleading. Record which question the dictionary answers. To check a change to the cleaning rules, examine both the newly matched sentences and the sentences that have disappeared. Overall accuracy on an easy set of examples can hide systematic losses in one journal or language.
+
 ## Diagnostics and interpretation {#textmine-diagnostics}
 
 - **Vocabulary size vs. documents**: A typical DFM has far more features than documents. Trim aggressively (minimum document frequency of 3–5) to reduce noise and computation.
