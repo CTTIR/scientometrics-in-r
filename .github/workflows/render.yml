@@ -104,6 +104,19 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: Rscript -e 'bookdown::render_book("index.Rmd", output_format = "all")'
+      - name: Use the bundled icon font on all book pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for page in Path('docs').rglob('*.html'):
+              source = page.read_text(encoding='utf-8')
+              if 'style/font-awesome.min.css' not in source:
+                  continue
+              cleaned = re.sub(r"""<script\b[^>]*\bsrc=["']https://kit\.fontawesome\.com/[^"']+["'][^>]*>\s*</script>""", '', source, flags=re.I)
+              if cleaned != source:
+                  page.write_text(cleaned, encoding='utf-8')
+          PY
 
       - name: Package and verify EPUB
         run: Rscript --vanilla scripts/repair-epub.R docs/scientometrics-in-r.epub
