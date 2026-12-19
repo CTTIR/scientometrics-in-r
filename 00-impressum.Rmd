@@ -33,7 +33,7 @@ For corrections, suggestions, or issues: <https://github.com/CTTIR/scientometric
 
 ## VG WORT and your privacy {#vg-wort .unnumbered}
 
-When you open a measured article in this online book, your browser requests a one-pixel image from Verwertungsgesellschaft WORT (VG WORT). VG WORT uses the METIS count to determine remuneration for online texts. The image identifies the article. Its request sends your IP address, the time of access and browser information to VG WORT. The referring address can include the page path and query parameters, so please keep personal information out of links to this book.
+When you open a measured article in this online book, your browser requests a one-pixel image from Verwertungsgesellschaft WORT (VG WORT). VG WORT uses the METIS count to determine remuneration for online texts. The image identifies the article. Its request sends your IP address, the time of access and browser information to VG WORT. When you visit the article at its published address with JavaScript enabled, your browser can include the article path in the referring address. If the address contains search parameters, the path differs from the published address or JavaScript is disabled, the image request includes at most the site origin as its referrer. Search parameters and section anchors are omitted.
 
 VG WORT describes the use of a session cookie to detect repeated requests and prevent misuse. You can restrict cookies or block the image in your browser and still read the text. Reading a downloaded PDF or EPUB does not load the counting image.
 

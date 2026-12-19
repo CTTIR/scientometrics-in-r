@@ -75,8 +75,19 @@ def publish(root, approved, images):
         require(ADDRESS.fullmatch(image) and hashlib.sha256(image.encode()).hexdigest() == record['image_sha256'],
                 'Unverified article image for '+path)
         pos = MAIN.search(data[path]).end()
-        tag = ('<img src="'+image+'" width="1" height="1" alt="" loading="eager" '
-               'referrerpolicy="no-referrer-when-downgrade">').encode()
+        require(re.fullmatch(r'[A-Za-z0-9._/-]+', path), 'Unsafe reading path')
+        url = site + path.removesuffix("index.html") if path == "index.html" or path.endswith("/index.html") else site + path
+        tag = (
+            '<noscript data-reading="' + url + '">'
+            '<img src="' + image + '" width="1" height="1" alt="" loading="eager" '
+            'referrerpolicy="strict-origin-when-cross-origin"></noscript>'
+            '<script data-reading-load>(function(){'
+            'var n=document.currentScript.previousElementSibling,t=document.createElement("template");'
+            't.innerHTML=n.textContent;var img=t.content.querySelector("img");'
+            'if(location.href.split("#")[0]===n.dataset.reading){'
+            'img.referrerPolicy="no-referrer-when-downgrade";}'
+            'n.after(img);})();</script>'
+        ).encode()
         raw = data[path][:pos] + tag + data[path][pos:]
         require(len(ENDPOINT.findall(raw)) == 1, 'Unexpected duplicate in '+path)
         updated[path] = raw
