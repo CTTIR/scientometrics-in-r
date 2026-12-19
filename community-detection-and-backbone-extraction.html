@@ -170,7 +170,7 @@
 </div>
 </nav>
 </div>
-</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/0df76cf8323042689a9e43f29d9c64c0" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="community-detection-and-backbone-extraction" number="18">
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><noscript data-reading="https://cttir.github.io/scientometrics-in-r/community-detection-and-backbone-extraction.html"><img src="https://vg09.met.vgwort.de/na/0df76cf8323042689a9e43f29d9c64c0" width="1" height="1" alt="" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></noscript><script data-reading-load>(function(){var n=document.currentScript.previousElementSibling,t=document.createElement("template");t.innerHTML=n.textContent;var img=t.content.querySelector("img");if(location.href.split("#")[0]===n.dataset.reading){img.referrerPolicy="no-referrer-when-downgrade";}n.after(img);})();</script><div class="section level1" id="community-detection-and-backbone-extraction" number="18">
 <h1>
 <span class="header-section-number">18</span> Community Detection and Backbone Extraction<a aria-label="anchor" class="anchor" href="#community-detection-and-backbone-extraction"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/community-detection-and-backbone-extraction.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/community-detection-and-backbone-extraction.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
@@ -257,10 +257,10 @@
 <span>  <span class="fu"><a href="https://r.igraph.org/reference/simplify.html">simplify</a></span><span class="op">(</span>edge.attr.comb <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Full network: {vcount(g_full)} nodes, {ecount(g_full)} edges\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Full network: 296 nodes, 3484 edges</code></pre>
+<pre><code>#&gt; Full network: 287 nodes, 3569 edges</code></pre>
 <div class="sourceCode" id="cb274"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Density: {round(graph.density(g_full), 4)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Density: 0.0798</code></pre>
+<pre><code>#&gt; Density: 0.087</code></pre>
 </div>
 <div class="section level3" id="backbone-extraction-disparity-filter" number="18.4.2">
 <h3>
@@ -290,7 +290,7 @@
 <span></span>
 <span><span class="va">g_backbone</span> <span class="op">&lt;-</span> <span class="fu">disparity_filter</span><span class="op">(</span><span class="va">g_full</span>, alpha <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Backbone: {vcount(g_backbone)} nodes, {ecount(g_backbone)} edges\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Backbone: 117 nodes, 118 edges</code></pre>
+<pre><code>#&gt; Backbone: 104 nodes, 104 edges</code></pre>
 <div class="sourceCode" id="cb278"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Edge retention: {scales::percent(ecount(g_backbone) / ecount(g_full))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Edge retention: 3%</code></pre>
@@ -308,7 +308,7 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Threshold (75th pctile = {threshold}): {vcount(g_threshold)} nodes, {ecount(g_threshold)} edges\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Threshold (75th pctile = 2): 243 nodes, 975 edges</code></pre>
+<pre><code>#&gt; Threshold (75th pctile = 2): 240 nodes, 1049 edges</code></pre>
 </div>
 <div class="section level3" id="community-detection-at-multiple-resolutions" number="18.4.4">
 <h3>
@@ -330,23 +330,23 @@
 <span><span class="op">}</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">sweep_results</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://gt.rstudio.com/reference/gt.html">gt</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div id="niockqswov" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#niockqswov table {
+<div id="wlekttcbim" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wlekttcbim table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#niockqswov thead, #niockqswov tbody, #niockqswov tfoot, #niockqswov tr, #niockqswov td, #niockqswov th {
+#wlekttcbim thead, #wlekttcbim tbody, #wlekttcbim tfoot, #wlekttcbim tr, #wlekttcbim td, #wlekttcbim th {
   border-style: none;
 }
 
-#niockqswov p {
+#wlekttcbim p {
   margin: 0;
   padding: 0;
 }
 
-#niockqswov .gt_table {
+#wlekttcbim .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -372,12 +372,12 @@
   border-left-color: #D3D3D3;
 }
 
-#niockqswov .gt_caption {
+#wlekttcbim .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#niockqswov .gt_title {
+#wlekttcbim .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -389,7 +389,7 @@
   border-bottom-width: 0;
 }
 
-#niockqswov .gt_subtitle {
+#wlekttcbim .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -401,7 +401,7 @@
   border-top-width: 0;
 }
 
-#niockqswov .gt_heading {
+#wlekttcbim .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -413,13 +413,13 @@
   border-right-color: #D3D3D3;
 }
 
-#niockqswov .gt_bottom_border {
+#wlekttcbim .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#niockqswov .gt_col_headings {
+#wlekttcbim .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -434,7 +434,7 @@
   border-right-color: #D3D3D3;
 }
 
-#niockqswov .gt_col_heading {
+#wlekttcbim .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -454,7 +454,7 @@
   overflow-x: hidden;
 }
 
-#niockqswov .gt_column_spanner_outer {
+#wlekttcbim .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -466,15 +466,15 @@
   padding-right: 4px;
 }
 
-#niockqswov .gt_column_spanner_outer:first-child {
+#wlekttcbim .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#niockqswov .gt_column_spanner_outer:last-child {
+#wlekttcbim .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#niockqswov .gt_column_spanner {
+#wlekttcbim .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -486,11 +486,11 @@
   width: 100%;
 }
 
-#niockqswov .gt_spanner_row {
+#wlekttcbim .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#niockqswov .gt_group_heading {
+#wlekttcbim .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -516,7 +516,7 @@
   text-align: left;
 }
 
-#niockqswov .gt_empty_group_heading {
+#wlekttcbim .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -531,15 +531,15 @@
   vertical-align: middle;
 }
 
-#niockqswov .gt_from_md > :first-child {
+#wlekttcbim .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#niockqswov .gt_from_md > :last-child {
+#wlekttcbim .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#niockqswov .gt_row {
+#wlekttcbim .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -558,7 +558,7 @@
   overflow-x: hidden;
 }
 
-#niockqswov .gt_stub {
+#wlekttcbim .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -571,7 +571,7 @@
   padding-right: 5px;
 }
 
-#niockqswov .gt_stub_row_group {
+#wlekttcbim .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -585,15 +585,15 @@
   vertical-align: top;
 }
 
-#niockqswov .gt_row_group_first td {
+#wlekttcbim .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#niockqswov .gt_row_group_first th {
+#wlekttcbim .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#niockqswov .gt_summary_row {
+#wlekttcbim .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -603,16 +603,16 @@
   padding-right: 5px;
 }
 
-#niockqswov .gt_first_summary_row {
+#wlekttcbim .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#niockqswov .gt_first_summary_row.thick {
+#wlekttcbim .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#niockqswov .gt_last_summary_row {
+#wlekttcbim .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -622,7 +622,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#niockqswov .gt_grand_summary_row {
+#wlekttcbim .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -632,7 +632,7 @@
   padding-right: 5px;
 }
 
-#niockqswov .gt_first_grand_summary_row {
+#wlekttcbim .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -642,7 +642,7 @@
   border-top-color: #D3D3D3;
 }
 
-#niockqswov .gt_last_grand_summary_row_top {
+#wlekttcbim .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -652,11 +652,11 @@
   border-bottom-color: #D3D3D3;
 }
 
-#niockqswov .gt_striped {
+#wlekttcbim .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#niockqswov .gt_table_body {
+#wlekttcbim .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -665,7 +665,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#niockqswov .gt_footnotes {
+#wlekttcbim .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -679,7 +679,7 @@
   border-right-color: #D3D3D3;
 }
 
-#niockqswov .gt_footnote {
+#wlekttcbim .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -688,7 +688,7 @@
   padding-right: 5px;
 }
 
-#niockqswov .gt_sourcenotes {
+#wlekttcbim .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -702,7 +702,7 @@
   border-right-color: #D3D3D3;
 }
 
-#niockqswov .gt_sourcenote {
+#wlekttcbim .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -710,72 +710,72 @@
   padding-right: 5px;
 }
 
-#niockqswov .gt_left {
+#wlekttcbim .gt_left {
   text-align: left;
 }
 
-#niockqswov .gt_center {
+#wlekttcbim .gt_center {
   text-align: center;
 }
 
-#niockqswov .gt_right {
+#wlekttcbim .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#niockqswov .gt_font_normal {
+#wlekttcbim .gt_font_normal {
   font-weight: normal;
 }
 
-#niockqswov .gt_font_bold {
+#wlekttcbim .gt_font_bold {
   font-weight: bold;
 }
 
-#niockqswov .gt_font_italic {
+#wlekttcbim .gt_font_italic {
   font-style: italic;
 }
 
-#niockqswov .gt_super {
+#wlekttcbim .gt_super {
   font-size: 65%;
 }
 
-#niockqswov .gt_footnote_marks {
+#wlekttcbim .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#niockqswov .gt_asterisk {
+#wlekttcbim .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#niockqswov .gt_indent_1 {
+#wlekttcbim .gt_indent_1 {
   text-indent: 5px;
 }
 
-#niockqswov .gt_indent_2 {
+#wlekttcbim .gt_indent_2 {
   text-indent: 10px;
 }
 
-#niockqswov .gt_indent_3 {
+#wlekttcbim .gt_indent_3 {
   text-indent: 15px;
 }
 
-#niockqswov .gt_indent_4 {
+#wlekttcbim .gt_indent_4 {
   text-indent: 20px;
 }
 
-#niockqswov .gt_indent_5 {
+#wlekttcbim .gt_indent_5 {
   text-indent: 25px;
 }
 
-#niockqswov .katex-display {
+#wlekttcbim .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#niockqswov div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wlekttcbim div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -790,37 +790,37 @@
 <tbody class="gt_table_body">
 <tr>
 <td class="gt_row gt_right" headers="resolution">0.5</td>
-<td class="gt_row gt_right" headers="n_communities">22</td>
-<td class="gt_row gt_right" headers="modularity">0.876</td>
-<td class="gt_row gt_right" headers="max_size">15</td>
+<td class="gt_row gt_right" headers="n_communities">21</td>
+<td class="gt_row gt_right" headers="modularity">0.836</td>
+<td class="gt_row gt_right" headers="max_size">18</td>
 <td class="gt_row gt_right" headers="min_size">2</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="resolution">0.8</td>
 <td class="gt_row gt_right" headers="n_communities">22</td>
-<td class="gt_row gt_right" headers="modularity">0.876</td>
+<td class="gt_row gt_right" headers="modularity">0.845</td>
 <td class="gt_row gt_right" headers="max_size">15</td>
 <td class="gt_row gt_right" headers="min_size">2</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="resolution">1.0</td>
-<td class="gt_row gt_right" headers="n_communities">24</td>
-<td class="gt_row gt_right" headers="modularity">0.878</td>
-<td class="gt_row gt_right" headers="max_size">14</td>
+<td class="gt_row gt_right" headers="n_communities">23</td>
+<td class="gt_row gt_right" headers="modularity">0.846</td>
+<td class="gt_row gt_right" headers="max_size">15</td>
 <td class="gt_row gt_right" headers="min_size">2</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="resolution">1.5</td>
-<td class="gt_row gt_right" headers="n_communities">26</td>
-<td class="gt_row gt_right" headers="modularity">0.873</td>
-<td class="gt_row gt_right" headers="max_size">10</td>
+<td class="gt_row gt_right" headers="n_communities">25</td>
+<td class="gt_row gt_right" headers="modularity">0.841</td>
+<td class="gt_row gt_right" headers="max_size">13</td>
 <td class="gt_row gt_right" headers="min_size">2</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="resolution">2.0</td>
 <td class="gt_row gt_right" headers="n_communities">26</td>
-<td class="gt_row gt_right" headers="modularity">0.872</td>
-<td class="gt_row gt_right" headers="max_size">10</td>
+<td class="gt_row gt_right" headers="modularity">0.835</td>
+<td class="gt_row gt_right" headers="max_size">13</td>
 <td class="gt_row gt_right" headers="min_size">2</td>
 </tr>
 </tbody>
@@ -862,13 +862,13 @@ Figure 18.1: Number of communities and modularity as a function of resolution pa
 <span></span>
 <span><span class="va">nmi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/compare.html">compare</a></span><span class="op">(</span><span class="va">mem_full</span>, <span class="va">mem_back</span>, method <span class="op">=</span> <span class="st">"nmi"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"NMI (full vs backbone, shared nodes): {round(nmi, 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; NMI (full vs backbone, shared nodes): 0.696</code></pre>
+<pre><code>#&gt; NMI (full vs backbone, shared nodes): 0.706</code></pre>
 <div class="sourceCode" id="cb286"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Communities in full network: {length(unique(membership(comm_full)))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Communities in full network: 11</code></pre>
+<pre><code>#&gt; Communities in full network: 8</code></pre>
 <div class="sourceCode" id="cb288"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Communities in backbone: {length(unique(membership(comm_backbone)))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Communities in backbone: 24</code></pre>
+<pre><code>#&gt; Communities in backbone: 23</code></pre>
 </div>
 <div class="section level3" id="visualisation-2" number="18.4.6">
 <h3>

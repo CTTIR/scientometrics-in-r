@@ -169,7 +169,7 @@
 </div>
 </nav>
 </div>
-</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/269c557aebe54016b9177a45e9f92056" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="embeddings-for-scientometrics" number="24">
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><noscript data-reading="https://cttir.github.io/scientometrics-in-r/embeddings-for-scientometrics.html"><img src="https://vg09.met.vgwort.de/na/269c557aebe54016b9177a45e9f92056" width="1" height="1" alt="" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></noscript><script data-reading-load>(function(){var n=document.currentScript.previousElementSibling,t=document.createElement("template");t.innerHTML=n.textContent;var img=t.content.querySelector("img");if(location.href.split("#")[0]===n.dataset.reading){img.referrerPolicy="no-referrer-when-downgrade";}n.after(img);})();</script><div class="section level1" id="embeddings-for-scientometrics" number="24">
 <h1>
 <span class="header-section-number">24</span> Embeddings for Scientometrics<a aria-label="anchor" class="anchor" href="#embeddings-for-scientometrics"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/embeddings-for-scientometrics.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/embeddings-for-scientometrics.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
@@ -257,7 +257,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents for embedding: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents for embedding: 95</code></pre>
+<pre><code>#&gt; Documents for embedding: 99</code></pre>
 </div>
 <div class="section level3" id="training-word2vec-embeddings" number="24.4.2">
 <h3>
@@ -273,7 +273,7 @@
 <span>                  type <span class="op">=</span> <span class="st">"skip-gram"</span>, threads <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Vocabulary size: {nrow(as.matrix(model))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Vocabulary size: 1217</code></pre>
+<pre><code>#&gt; Vocabulary size: 1283</code></pre>
 <div class="sourceCode" id="cb374"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="st">"citation"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">nn</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model</span>, newdata <span class="op">=</span> <span class="st">"citation"</span>, type <span class="op">=</span> <span class="st">"nearest"</span>, top_n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
@@ -282,17 +282,17 @@
 <span><span class="op">}</span></span></code></pre></div>
 <pre><code>#&gt; Nearest neighbours of 'citation':
 #&gt; $citation
-#&gt;       term1      term2 similarity rank
-#&gt; 1  citation  sentiment      0.783    1
-#&gt; 2  citation understand      0.762    2
-#&gt; 3  citation     intent      0.744    3
-#&gt; 4  citation   meanings      0.735    4
-#&gt; 5  citation        jif      0.732    5
-#&gt; 6  citation   category      0.732    6
-#&gt; 7  citation   analyses      0.732    7
-#&gt; 8  citation   addition      0.726    8
-#&gt; 9  citation     differ      0.717    9
-#&gt; 10 citation       mean      0.713   10</code></pre>
+#&gt;       term1         term2 similarity rank
+#&gt; 1  citation          here      0.789    1
+#&gt; 2  citation    percentile      0.761    2
+#&gt; 3  citation      criteria      0.711    3
+#&gt; 4  citation       discuss      0.708    4
+#&gt; 5  citation           hcp      0.708    5
+#&gt; 6  citation           cpr      0.706    6
+#&gt; 7  citation           mcr      0.693    7
+#&gt; 8  citation    equivalent      0.691    8
+#&gt; 9  citation heterogeneous      0.690    9
+#&gt; 10 citation   linguistics      0.687   10</code></pre>
 </div>
 <div class="section level3" id="computing-document-embeddings-via-mean-pooling" number="24.4.3">
 <h3>
@@ -320,7 +320,7 @@ acronyms when matching them to the learned word vectors.</p>
 <span><span class="va">text_df_valid</span> <span class="op">&lt;-</span> <span class="va">text_df</span><span class="op">[</span><span class="va">valid</span>, <span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Valid document embeddings: {nrow(embed_mat)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Valid document embeddings: 95</code></pre>
+<pre><code>#&gt; Valid document embeddings: 99</code></pre>
 </div>
 <div class="section level3" id="dimensionality-reduction-with-umap" number="24.4.4">
 <h3>
@@ -360,7 +360,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <span><span class="va">top_similar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">sims</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Query: {text_df_valid$title[query_idx]}\n\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Query: Sources of convergence and divergence in university research quality: evidence from the performance-based research funding system in New Zealand</code></pre>
+<pre><code>#&gt; Query: Entity linking systems for literature reviews</code></pre>
 <div class="sourceCode" id="cb382"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Most similar documents:\n"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Most similar documents:</code></pre>
@@ -368,7 +368,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">top_similar</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"  [{round(sims[i], 3)}] {text_df_valid$title[i]}\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; [0.92] A research-based ranking of public policy schools[0.915] Studying the heterogeneity of European higher education institutions[0.913] Between panic and motivation: did the first wave of COVID-19 affect scientific publishing in Mediterranean countries?[0.908] Research performance and scholarly communication profile of competitive research funding: the case of Academy of Finland[0.907] Sample size in bibliometric analysis</code></pre>
+<pre><code>#&gt; [0.932] A scoping review of simulation models of peer review[0.929] Combining Web of Science and Scopus datasets in citation-based literature study[0.919] Mapping the technology evolution path: a novel model for dynamic topic detection and tracking[0.918] ABCal: a Python package for author bias computation and scientometric plotting for reviews and meta-analyses[0.916] Measuring academic entities’ impact by content-based citation analysis in a heterogeneous academic network</code></pre>
 </div>
 <div class="section level3" id="embedding-clusters-vs.-citation-impact" number="24.4.6">
 <h3>
