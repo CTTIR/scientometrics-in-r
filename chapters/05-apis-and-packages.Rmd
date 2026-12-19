@@ -8,10 +8,10 @@
 
 ## Learning objectives {#apis-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Query the OpenAlex API using `openalexR` to retrieve works, authors, institutions, and concepts
-- Apply filters, pagination, and sampling to control the size and scope of API results
+- Use filters, pagination, and sampling to determine the size and scope of API results
 - Deduplicate records by DOI and clean author and affiliation metadata
 - Cache API responses locally so repeated book builds do not re-query the API
 - Use `rcrossref` and `pubmedR` as complementary data sources
@@ -183,7 +183,7 @@ cat(glue("Date range: {min(works$publication_date)} to {max(works$publication_da
 
 - **Coverage bias**: OpenAlex is strongest in English-language, peer-reviewed journal articles. Conference proceedings, books, and non-English literature may be underrepresented. Always report the data source and its known coverage limitations.
 - **Metadata quality**: Author names and affiliations are parsed algorithmically and may contain errors, especially for names with diacritics or non-Latin scripts.
-- **Temporal lag**: OpenAlex updates continuously but may lag behind primary databases by days or weeks. Very recent publications may be missing.
+- **Temporal lag**: Despite continuous updates, OpenAlex may lag behind the primary databases by days or weeks. Very recent publications may therefore be missing.
 - **API rate limits**: OpenAlex allows 10 requests per second for unauthenticated users (100/s with a polite pool email). Respect these limits to avoid being throttled.
 - **Reproducibility**: API results can change as OpenAlex updates its data. Always cache results and document the date of data collection for reproducibility [@hicks2015].
 </div>

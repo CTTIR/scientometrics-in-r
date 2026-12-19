@@ -8,10 +8,10 @@
 
 ## Learning objectives {#coauth-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Construct a co-authorship network from bibliographic data using `igraph`
-- Compute and interpret node-level metrics: degree, betweenness centrality, and clustering coefficient
+- Calculate and interpret the degree, betweenness centrality, and clustering coefficient of individual nodes
 - Apply Louvain and Leiden community detection algorithms and compare results
 - Produce deterministic network layouts that render identically in HTML and PDF
 - Identify central authors and structural holes in a collaboration network
@@ -260,7 +260,7 @@ cat(glue("Transitivity (global): {round(transitivity(giant, type = 'global'), 3)
 - **Including the full network.** Very large networks are unreadable. Filter to the giant component, top-N nodes, or a specific community before plotting.
 - **Ignoring multi-edges and self-loops.** `igraph::simplify()` is essential after constructing the graph from edge lists that may contain duplicate pairs.
 - **Comparing modularity across networks of different sizes.** Modularity is sensitive to network size and density. Use the Normalized Mutual Information (NMI) to compare community structures.
-- **Overinterpreting small components.** A component with 2–3 authors who co-authored one paper is not a "community" — it is an artifact of the sample.
+- **Overinterpreting small components.** A component of 2–3 authors who co-authored a single paper is an artifact of the sample and does not constitute a "community".
 </div>
 
 ## Exercises {#coauth-exercises}

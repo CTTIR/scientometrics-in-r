@@ -8,9 +8,9 @@
 
 ## Learning objectives {#causal-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Distinguish causal from correlational claims in bibliometric research
+- Distinguish claims of causation from claims of correlation in bibliometric research
 - Explain the intervention and outcome data required for difference-in-differences
 - Compute descriptive OA-by-publication-cohort comparisons without assigning a causal interpretation
 - Distinguish a within-year comparison from validated matching or a regression-discontinuity design
@@ -187,7 +187,7 @@ ggplot(trends, aes(x = year, y = mean_cites, colour = group)) +
 - **This example is descriptive.** It has no documented intervention or identified causal design. Observational causal designs can support causal interpretation under explicit, defensible assumptions; fitting the shown regression does not supply them.
 - **Unmeasured confounders.** Paper quality, author reputation, and marketing effort are rarely observable in bibliometric data but strongly affect citations.
 - **Treatment definition.** "OA" is not a single treatment — it encompasses gold, green, hybrid, and bronze, each with different mechanisms.
-- **Generalisability.** This sampled single-journal comparison does not establish an OA effect in this journal or elsewhere.
+- **Generalisability.** This comparison of a sample from a single journal does not establish an OA effect either in that journal or elsewhere.
 - **Policy implications require judgement.** Even a well-estimated causal effect is one input into policy decisions, not a sufficient basis for mandates [@hicks2015; @dora2012].
 </div>
 

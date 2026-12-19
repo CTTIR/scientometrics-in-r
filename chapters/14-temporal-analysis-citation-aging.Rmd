@@ -8,9 +8,9 @@
 
 ## Learning objectives {#temporal-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Define and apply citation windows of different lengths
+- Define citation windows of varying lengths and apply them in the analysis
 - Compute and interpret the citation half-life for a journal or corpus
 - Plot citation aging curves showing how citations accumulate over time
 - Calculate the Price index (proportion of references less than five years old)
@@ -226,7 +226,7 @@ ggplot(cum_aging, aes(x = age, y = cum_pct, colour = journal)) +
 
 3. **Sleeping beauty detection.** Identify papers that received fewer than 2 citations in their first 3 years but more than 20 total. What are these papers about?
 
-4. **Median vs. mean aging.** Replot the aging curves using median instead of mean citations. How does the shape change, and why?
+4. **Median vs. mean aging.** Replot the aging curves using the median citation count in place of the mean. How do the shapes change, and why?
 
 5. **Publication-cohort sensitivity.** Using the fetched Scientometrics sample, compare current cumulative citation summaries for the 2-, 3- and 5-year publication cohorts ending in 2018. Report observed denominators and explain why changing the publication cohort does not establish a citation-receipt window or compute JIF.
 

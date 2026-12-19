@@ -8,7 +8,7 @@
 
 ## Learning objectives {#corpora-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Deduplicate bibliographic records by DOI and by approximate title matching
 - Resolve identifiers across databases (OpenAlex ID, DOI, PMID)

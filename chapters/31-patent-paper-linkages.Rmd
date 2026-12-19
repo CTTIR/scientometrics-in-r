@@ -8,9 +8,9 @@
 
 ## Learning objectives {#patent-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Explain the significance of patent–paper citations for understanding research impact
+- Explain the relevance of patent–paper citations to the assessment of research impact
 - Specify the paper and patent identifiers needed to establish an observed linkage
 - Explore scholarly citation metadata without treating it as patent-citation evidence
 - Discuss the limitations of patent citations as indicators of technological impact
@@ -151,7 +151,7 @@ works_citations |>
 <div class="callout callout-stop">
 ## Common pitfalls
 
-- **Equating patent citations with commercialisation.** A patent citation means the paper is prior art, not that the research led to a product.
+- **Equating patent citations with commercialisation.** A patent citation identifies a paper as prior art. It does not establish that the research led to a product.
 - **Ignoring time lags.** Comparing patent citation rates for papers published in 2023 vs. 2010 is meaningless — the 2023 papers have not had time to be cited in patents.
 - **Double-counting across patent families.** The same invention may be patented in multiple countries. Count at the patent family level, not the individual patent level.
 - **Substituting scholarly citations for patent linkages.** High scholarly citation counts do not establish that a paper was cited by a patent. Require an observed patent–paper reference before classifying a paper as patent-cited.

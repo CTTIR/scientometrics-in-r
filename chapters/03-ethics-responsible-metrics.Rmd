@@ -8,9 +8,9 @@
 
 ## Learning objectives {#ethics-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Summarize the ten principles of the Leiden Manifesto and explain their implications for research evaluation
+- Summarize the ten principles of the Leiden Manifesto and explain their implications for the evaluation of research
 - Describe the key commitments of the San Francisco Declaration on Research Assessment (DORA)
 - Identify common forms of metric gaming, including self-citation cartels, citation stacking, and salami slicing
 - Evaluate when quantitative indicators are appropriate — and when they are not
@@ -85,7 +85,7 @@ The systemic root of metric gaming is the **"publish or perish"** culture that d
 - **Reduced risk-taking**: researchers avoid novel or interdisciplinary questions that might not produce quick, high-citation publications.
 - **Replication crisis**: pressure to publish positive results contributes to publication bias and irreproducible findings.
 - **Mental health harms**: the relentless pressure to produce has been linked to elevated rates of anxiety, burnout, and attrition in academia.
-- **Erosion of research quality**: when volume is rewarded over substance, the incentive structure favours quantity at the expense of depth and rigour.
+- **Erosion of research quality**: incentives based on volume rather than substance favour quantity at the expense of depth and rigour.
 
 These dynamics make the responsible use of metrics not merely a technical concern but an ethical imperative.
 

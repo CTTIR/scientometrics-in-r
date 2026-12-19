@@ -8,9 +8,9 @@
 
 ## Learning objectives {#author-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Explain the author disambiguation problem and its impact on bibliometric analysis
+- Explain the problem of author disambiguation and its consequences for bibliometric analysis
 - Retrieve and interpret OpenAlex author entities, including name variants
 - Integrate ORCID identifiers to validate author identity
 - Compute author-level productivity, citation, and topical statistics from works data
@@ -198,7 +198,7 @@ When building author profiles, verify the following:
 - **Trusting a single database.** OpenAlex may lack works indexed only in domain-specific databases (e.g., SSRN, arXiv preprints not yet linked). Cross-check with ORCID profiles.
 - **Ignoring co-author contributions.** Raw publication counts treat single-author and 50-author papers equally. Consider fractional counting for productivity analysis.
 - **Comparing across career stages.** An early-career researcher with h = 8 after 5 years may be more productive than a senior researcher with h = 25 after 30 years. Use the m-quotient or age-normalised indicators.
-- **Conflating author-level and paper-level metrics.** An author's h-index says nothing about which of their papers are excellent and which are not.
+- **Conflating author-level and paper-level metrics.** An author's h-index provides no information on which individual papers are excellent and which are not.
 </div>
 
 ## Exercises {#author-exercises}

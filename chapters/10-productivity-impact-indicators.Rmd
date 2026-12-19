@@ -8,9 +8,9 @@
 
 ## Learning objectives {#indicators-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Compute sample h- and g-indices and distinguish a corpus publication span from an author career
+- Calculate sample h- and g-indices and distinguish the publication period covered by a corpus from the duration of an author's career
 - Explain the difference between size-dependent and size-independent indicators
 - Explain the external reference sets needed for MNCS and PP(top 10%), and diagnose misleading within-sample normalization
 - Articulate the limitations of each indicator and the risks of misuse, citing the Leiden Manifesto
@@ -251,7 +251,7 @@ The h-index in particular can be gamed through self-citation, salami slicing, or
 
 - **Comparing h-indices across fields.** A physicist with h = 40 and a mathematician with h = 15 may have equivalent standing in their respective fields. Use field-normalized indicators for cross-field comparisons.
 - **Ignoring the citation window.** Computing MNCS without accounting for publication year conflates old, well-cited papers with recent ones that haven't had time to accumulate citations.
-- **Using the wrong denominator for PP(top 10%).** The "top 10%" must be defined relative to the same field and year, not relative to your own corpus.
+- **Using the wrong denominator for PP(top 10%).** The reference for the "top 10%" must be the same field and year rather than the investigator's own corpus.
 - **Reporting precision that isn't there.** An MNCS of 1.237 vs. 1.241 is not a meaningful difference. Report with appropriate precision and always provide confidence intervals or bootstrapped uncertainty where possible.
 </div>
 

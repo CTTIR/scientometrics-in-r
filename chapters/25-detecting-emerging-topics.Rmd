@@ -8,9 +8,9 @@
 
 ## Learning objectives {#emerging-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Define what constitutes an "emerging topic" in scientometric terms
+- Define an "emerging topic" from a scientometric perspective
 - Apply burst detection to keyword time series
 - Track topic prevalence over time using rolling-window analysis
 - Compute novelty and transience indicators for documents
@@ -246,7 +246,7 @@ window_top_terms |>
 - **Confusing absolute growth with relative emergence.** A field that publishes 10,000 papers/year growing by 5% adds 500 papers. A niche area growing from 10 to 30 papers shows 200% growth. The niche area is "emerging" but the large field is adding more absolute volume.
 - **Not controlling for corpus growth.** If the overall number of publications in the corpus grows, all keywords will grow. Use relative frequency (keyword count / total documents) rather than absolute counts.
 - **Overreacting to single-year spikes.** One conference proceedings volume or special issue can create a one-year spike. Require multi-year sustained growth before declaring emergence.
-- **Ignoring synonyms.** "Deep learning" and "neural networks" may both refer to the same emerging trend. Merge synonyms before analysis.
+- **Ignoring synonyms.** Both "deep learning" and "neural networks" may refer to the same emerging trend. Merge synonyms before the analysis.
 </div>
 
 ## Exercises {#emerging-exercises}

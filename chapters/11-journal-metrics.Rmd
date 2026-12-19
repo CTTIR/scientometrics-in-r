@@ -8,9 +8,9 @@
 
 ## Learning objectives {#jmetrics-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Explain the citation windows and data requirements of JIF, CiteScore and SNIP
+- Explain the citation windows and the data required to calculate JIF, CiteScore and SNIP
 - Explain why network-based journal metrics differ from simple citation ratios
 - Summarise current cumulative citations and recorded references in journal cohorts
 - Distinguish those descriptive summaries from official journal metrics
@@ -243,7 +243,7 @@ ggplot(combined, aes(x = value, y = short_name)) +
 - **Relabeling cumulative citations as annual citations.** JIF needs citations received in one specified year to the preceding two publication years.
 - **Using the wrong side of a citation link.** The cited journal's own reference counts do not describe the reference lists of its citing works.
 - **Treating absence as zero.** Failed requests, empty responses and missing values require explicit handling before computing a denominator.
-- **Ranking journals by a single number.** Indicator definitions, distributions, coverage and disciplinary context matter alongside any numerical comparison.
+- **Ranking journals by a single number.** Interpret numerical comparisons in the context of indicator definitions, distributions, coverage and the respective discipline.
 </div>
 
 ## Exercises {#jmetrics-exercises}

@@ -8,9 +8,9 @@
 
 ## Learning objectives {#gender-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Distinguish a name-lookup category from a person's gender identity
+- Differentiate between the category returned by a name lookup and a person's gender identity
 - Measure lookup coverage and explain how excluding unmatched records changes a denominator
 - Summarise explicitly synthetic authorship records by recorded position
 - Identify the data, validation and consent questions required for an actual equity study
@@ -162,7 +162,7 @@ This synthetic example establishes no gender distribution, citation gap or equit
 - Calling high classification coverage evidence of accuracy.
 - Removing unmatched names and presenting the remainder as representative.
 - Counting authorship records as unique researchers without identity linkage.
-- Inferring contribution or seniority from author order without supporting information.
+- Inferring contribution or seniority from the order of authors without supporting information.
 </div>
 
 ## Exercises {#gender-exercises}

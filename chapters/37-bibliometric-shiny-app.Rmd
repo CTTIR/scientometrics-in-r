@@ -8,7 +8,7 @@
 
 ## Learning objectives {#shiny-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Design a Shiny app architecture for bibliometric analysis
 - Implement reactive data fetching from OpenAlex

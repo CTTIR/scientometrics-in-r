@@ -8,9 +8,9 @@
 
 ## Learning objectives {#scimap-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Explain the principles of science mapping and its applications
+- Explain the principles underlying science mapping and describe its applications
 - Construct a journal-level co-citation network from OpenAlex data
 - Create an overlay map that positions a research profile on a base map
 - Interpret overlay maps to identify research strengths and gaps
@@ -237,7 +237,7 @@ ggraph(layout_overlay) +
 
 1. **Multi-institution overlay.** Overlay the profiles of two institutions on the same base map using different colours. Where do their research profiles overlap, and where do they diverge?
 
-2. **Temporal overlay.** Build overlays for the same institution in two different years. Has the research profile shifted toward new areas or remained stable?
+2. **Temporal overlay.** Construct overlays for the same institution in two different years. Has its research profile shifted towards new areas or remained stable?
 
 3. **Country-level overlay.** Instead of an institution, overlay a country's publication profile. How does a small specialised country (e.g., Singapore) compare to a large diversified one (e.g., the United States)?
 

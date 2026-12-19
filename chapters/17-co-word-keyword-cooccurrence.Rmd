@@ -8,7 +8,7 @@
 
 ## Learning objectives {#coword-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Explain the principles of co-word analysis and its role in science mapping
 - Extract and clean keywords from OpenAlex data (author keywords and concepts)

@@ -185,6 +185,6 @@ top_topics |>
 
 ## Lessons learned
 
-- Journal comparison requires multiple dimensions; no single metric tells the full story.
+- A comparison of journals requires several dimensions. No single metric provides a complete assessment.
 - Sample-based analysis is illustrative. Dependable journal evaluation requires a defined corpus, justified sampling or complete coverage, appropriate observation windows, and field-normalised indicators where relevant [@waltman2016].
 - Collection decisions also depend on local readership, access, cost, and subject needs; citation and topic summaries alone do not measure a journal's value to a library.

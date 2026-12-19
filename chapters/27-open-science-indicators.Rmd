@@ -8,7 +8,7 @@
 
 ## Learning objectives {#openscience-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Classify open access types (gold, green, hybrid, bronze) using OpenAlex metadata
 - Compute OA rates by year, journal, and discipline

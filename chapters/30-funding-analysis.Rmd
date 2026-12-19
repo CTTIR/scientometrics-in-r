@@ -8,7 +8,7 @@
 
 ## Learning objectives {#funding-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Extract funder information from OpenAlex work records
 - Compute funder-level publication counts and citation impact

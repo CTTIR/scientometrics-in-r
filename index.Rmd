@@ -55,7 +55,7 @@ This book has been built using [**{rmarkdown}**](https://rmarkdown.rstudio.com/d
 
 - **Linear or lookup.** Read front to back, or use the [Find Your Method navigator](#find-your-method) to jump to the chapter that answers your question.
 - **Code.** Reusable helper functions live in `R/` in the source repository, and chapters load them with `source()`; every chapter shows the full chunk it depends on.
-- **Downloads.** The side panel lists whole-book and chapter files that are available in the current build.
+- **Downloads.** The side panel lists the files available in the current build for the complete book and individual chapters.
 - **Corrections.** Please file an issue at <https://github.com/CTTIR/scientometrics-in-r/issues>.
 
 <br></br>

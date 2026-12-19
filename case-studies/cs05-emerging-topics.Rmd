@@ -205,7 +205,7 @@ Restricting the panel can remove precisely the journals in which a new field fir
 
 ## Key findings
 
-1. **Emerging keywords** align with known developments: open science, AI/machine learning applications, equity and diversity, and preprints.
+1. **Emerging keywords** reflect established developments in open science, AI/machine learning applications, equity and diversity, and preprints.
 2. **Topic evolution** shows gradual shifts in emphasis rather than abrupt changes, consistent with a mature field incorporating new tools.
 3. **Growth rates** should be interpreted cautiously: terms with low baseline frequencies can show high percentage growth from small increases.
 4. **Validation**: the topics identified by LDA correspond to recognisable subfields, lending credibility to the unsupervised approach.
@@ -213,5 +213,5 @@ Restricting the panel can remove precisely the journals in which a new field fir
 ## Lessons learned
 
 - Combining keyword growth rates with topic models provides complementary perspectives: growth rates capture individual terms, while topics capture thematic clusters.
-- Database coverage growth can create artefactual "emergence." Always normalise by total corpus size.
+- Expanding database coverage can give rise to artefactual "emergence." Always normalise by the size of the entire corpus.
 - Emerging topics in scientometrics mirror broader trends in science policy (open access mandates, equity initiatives, AI adoption) [@kleinberg2003].

@@ -8,13 +8,13 @@
 
 ## Learning objectives {#datasources-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Describe the coverage, access model, and key strengths of twelve major bibliographic data sources
+- Describe the coverage, access model, and principal strengths of each of twelve major bibliographic data sources
 - Select an appropriate data source (or combination of sources) for a given research question
 - Compare metadata completeness across sources for the same set of publications
 - Evaluate the trade-offs between proprietary and open data sources for reproducible research
-- Retrieve and compare metadata from OpenAlex and Crossref using R
+- Use R to retrieve and compare metadata from OpenAlex and Crossref
 
 ## Setup {#datasources-setup}
 

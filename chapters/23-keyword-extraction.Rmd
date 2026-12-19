@@ -8,7 +8,7 @@
 
 ## Learning objectives {#kwextract-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Explain the RAKE and TextRank keyword extraction algorithms
 - Apply keyword extraction to bibliometric abstracts using R packages

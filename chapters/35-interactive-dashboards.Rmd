@@ -8,7 +8,7 @@
 
 ## Learning objectives {#dashboard-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Create a Quarto dashboard layout with multiple panels and pages
 - Convert ggplot2 figures to interactive plotly charts

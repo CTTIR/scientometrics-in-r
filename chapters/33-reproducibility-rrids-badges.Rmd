@@ -8,9 +8,9 @@
 
 ## Learning objectives {#repro-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Define reproducibility indicators and explain their role in research evaluation
+- Define indicators of reproducibility and explain their role in research evaluation
 - Search for data availability statements and open badges in bibliometric metadata
 - Analyse the prevalence of reproducibility practices across journals and fields
 - Discuss the relationship between transparency practices and citation impact
@@ -176,7 +176,7 @@ works_repro |>
 <div class="callout callout-stop">
 ## Common pitfalls
 
-- **Equating open data with reproducibility.** Data can be open but undocumented, incorrectly formatted, or insufficient to reproduce the analysis.
+- **Equating open data with reproducibility.** Open data may lack documentation, be incorrectly formatted, or be insufficient to reproduce the analysis.
 - **Counting badges without checking quality.** A badge means the journal certified availability at publication time. The link may be broken or the data may have been removed.
 - **Ignoring negative results.** Reproducibility also requires publishing null results and failed replications. These are poorly captured by current transparency indicators.
 - **Using transparency metrics as performance indicators.** Transparency practices should be valued, but mechanically rewarding them creates perverse incentives (superficial compliance).

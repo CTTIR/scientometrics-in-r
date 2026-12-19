@@ -128,5 +128,5 @@ Test the import by replaying the same input. Compare work counts, the set of wor
 
 - **Index key columns**: `work_id`, `author_id`, `institution_id`, `publication_year`, and `cited_by_count` should all be indexed.
 - **Partition by year**: For time-series queries, partitioning the works table by `publication_year` speeds up range scans substantially.
-- **Materialised views**: Pre-compute expensive joins (e.g., institution–work counts) as materialised views and refresh them after each snapshot update.
+- **Materialised views**: Compute costly joins (e.g., institution–work counts) in advance as materialised views and refresh them after each snapshot update.
 - **Use COPY for bulk loads**: The `COPY` command is orders of magnitude faster than row-by-row `INSERT`.

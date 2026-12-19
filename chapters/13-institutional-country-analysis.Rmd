@@ -8,9 +8,9 @@
 
 ## Learning objectives {#instcountry-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Aggregate bibliometric data at institutional and country levels using OpenAlex
+- Use OpenAlex to aggregate bibliometric data at the level of institutions and countries
 - Explain the difference between full counting and fractional counting and when each is appropriate
 - Use ROR (Research Organization Registry) identifiers for reliable institutional matching
 - Compute descriptive citation summaries and a shared sample/year citation ratio, while explaining why it is not MNCS
@@ -226,7 +226,7 @@ ggplot(inst_impact, aes(x = pooled_year_ratio, y = short_name)) +
 - **Using full counting when fractional is more appropriate.** Full counting double-credits collaborative work, inflating output for institutions with many international partnerships.
 - **Ignoring field normalisation.** The pooled sample/year ratio adjusts for year only. It must not be relabeled as MNCS or used as a field-adjusted ranking.
 - **String-matching institution names.** Never match institutions by name strings alone. Use ROR or OpenAlex institution IDs.
-- **Treating samples as populations.** If you sampled 400 works per institution, the resulting metrics have uncertainty. Report this.
+- **Treating samples as populations.** For a sample of 400 works per institution, report the uncertainty associated with the resulting metrics.
 - **Forgetting subsidiary institutions.** Large universities may have hospitals, research institutes, or campuses with separate ROR IDs. Decide on the unit of analysis upfront.
 </div>
 

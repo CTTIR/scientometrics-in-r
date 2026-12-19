@@ -8,9 +8,9 @@
 
 ## Learning objectives {#cocit-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Distinguish co-citation analysis from bibliographic coupling and explain when each is appropriate
+- Differentiate between co-citation analysis and bibliographic coupling and specify when each is appropriate
 - Construct co-citation and bibliographic coupling networks from OpenAlex reference data
 - Compute normalised similarity measures (cosine, Jaccard) for citation-based linkages
 - Identify core documents and intellectual clusters in a research field
@@ -233,7 +233,7 @@ comparison |> gt()
 
 - **Confusing the two methods.** Co-citation links *cited* documents; bibliographic coupling links *citing* documents. They answer different questions about the same citation data.
 - **Skipping normalisation.** Raw counts produce networks dominated by a few highly cited papers. Always normalise for balanced analysis.
-- **Ignoring the threshold.** Reporting results without specifying the minimum count or similarity cutoff makes the analysis irreproducible.
+- **Ignoring the threshold.** The analysis cannot be reproduced if the reported results omit the minimum count or similarity cutoff.
 - **Treating coupling as dynamic.** Bibliographic coupling strength is fixed at publication. Do not interpret changes in coupling networks over time as evolving relationships --- they reflect changes in the corpus, not the links.
 </div>
 

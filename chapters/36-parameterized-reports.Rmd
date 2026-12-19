@@ -8,7 +8,7 @@
 
 ## Learning objectives {#paramreport-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Define parameters in a Quarto document's YAML header
 - Access parameters in R code chunks to drive data retrieval and analysis

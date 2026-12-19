@@ -8,9 +8,9 @@
 
 ## Learning objectives {#theory-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- State Lotka's, Bradford's, and Zipf's laws and explain the empirical patterns they describe
+- State the laws of Lotka, Bradford, and Zipf and explain the corresponding empirical patterns
 - Test whether a corpus of publications approximately follows Lotka's inverse-square law
 - Construct a Bradford plot to identify core and peripheral journals in a field
 - Explain Price's law of exponential growth and the Matthew Effect in science
@@ -217,7 +217,7 @@ The value of these laws is not predictive precision but the insight that **skewe
 - **Eyeballing log-log plots.** A straight line on a log-log plot does not prove a power law. Use formal statistical tests.
 - **Confusing description with prescription.** "Most authors publish few papers" does not mean they *should* publish more.
 - **Ignoring field differences.** The exponent of Lotka's law and the scattering pattern of Bradford's law vary substantially across disciplines.
-- **Assuming stationarity.** These patterns can shift over time as publication norms change (e.g., the rise of mega-journals).
+- **Assuming stationarity.** Changes in publication norms (e.g., the rise of mega-journals) can alter these patterns over time.
 </div>
 
 ## Exercises {#theory-exercises}

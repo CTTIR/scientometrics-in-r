@@ -8,9 +8,9 @@
 
 ## Learning objectives {#what-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Define scientometrics, bibliometrics, and informetrics and explain how the three fields relate
+- Define scientometrics, bibliometrics, and informetrics and describe the relationships between these three fields
 - Trace the historical development of scientometrics from Garfield's citation indexes through Price's quantitative studies to the present day
 - Identify the types of research questions that scientometric methods can address
 - Retrieve a small sample of scholarly works from OpenAlex and produce basic descriptive statistics in R
@@ -61,7 +61,7 @@ This book teaches you to do scientometrics in R. It covers:
 - **Network analysis** — building and analysing co-authorship, co-citation, and keyword co-occurrence networks.
 - **Text and topic analysis** — extracting themes and trends from titles, abstracts, and full texts.
 - **Advanced topics** — altmetrics, open science, gender equity, retraction analysis, and more.
-- **Production** — building reproducible pipelines, dashboards, and reports.
+- **Production** — development of reproducible pipelines, dashboards, and reports.
 
 Each chapter follows the same pattern: conceptual background, a fully reproducible worked example, diagnostics, limitations, and exercises.
 

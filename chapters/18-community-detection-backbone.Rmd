@@ -8,9 +8,9 @@
 
 ## Learning objectives {#backbone-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Explain why dense networks require backbone extraction before community detection
+- Explain the need for backbone extraction before community detection in dense networks
 - Apply the disparity filter to extract statistically significant edges
 - Tune the resolution parameter for Louvain and Leiden community detection
 - Compare community assignments across methods using Normalised Mutual Information
@@ -253,7 +253,7 @@ ggraph(layout) +
 
 3. **Hierarchical structure.** Run Leiden at resolutions 0.5, 1.0, and 2.0. For each pair of resolutions, check whether the finer communities are nested within the coarser ones (a Sankey or alluvial diagram can help visualise this).
 
-4. **Weighted vs. unweighted community detection.** Remove edge weights from the backbone and run Leiden again. How much does the community structure change?
+4. **Weighted vs. unweighted community detection.** Repeat the Leiden analysis after removing edge weights from the backbone. To what extent does the community structure change?
 
 <div class="callout callout-ok">
 ## Solutions {#18-solutions}

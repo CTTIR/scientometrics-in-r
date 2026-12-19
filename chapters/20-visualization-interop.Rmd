@@ -8,12 +8,12 @@
 
 ## Learning objectives {#viz-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Choose appropriate layout algorithms for different network types
+- Select the appropriate layout algorithm for each type of network
 - Export igraph networks to Gephi (GraphML), VOSviewer, and Pajek formats
 - Create interactive network visualisations with `visNetwork`
-- Apply colour and size encoding that communicates structure clearly
+- Encode structure clearly through the use of colour and size
 - Produce publication-quality static network figures with `ggraph`
 
 ## Setup {#viz-setup}

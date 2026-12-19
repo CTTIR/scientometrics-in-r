@@ -8,9 +8,9 @@
 
 ## Learning objectives {#pipeline-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
-- Explain why ad hoc scripts are insufficient for reproducible bibliometric analysis
+- Explain the limitations that make ad hoc scripts insufficient for reproducible bibliometric analysis
 - Define a targets pipeline with dependency tracking and selective re-execution
 - Use renv to snapshot and restore R package environments
 - Understand how Docker containers ensure cross-platform reproducibility
@@ -191,7 +191,7 @@ renv::restore()
 
 1. **Build a pipeline.** Create a `_targets.R` file for a simple bibliometric analysis: fetch → clean → summarise → plot. Run it and verify that changing the summary function only re-runs downstream targets.
 
-2. **renv snapshot.** Initialise renv in a project, install a new package, and snapshot. Delete the package and restore from the lockfile.
+2. **renv snapshot.** Initialise renv in a project, install a new package, and create a snapshot. Delete the package and restore it from the lockfile.
 
 3. **Branching.** Use `tar_target()` with dynamic branching to run the same analysis across multiple journals in parallel.
 

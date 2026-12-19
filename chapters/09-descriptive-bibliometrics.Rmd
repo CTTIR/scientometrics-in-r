@@ -8,11 +8,11 @@
 
 ## Learning objectives {#desc-objectives}
 
-After completing this chapter, you will be able to:
+After completing this chapter, readers will be able to:
 
 - Import bibliographic data into bibliometrix using `convert2df`
 - Produce a corpus-level summary with `biblioAnalysis` and `summary`
-- Identify the most productive authors, sources, and countries in a dataset
+- Identify the authors, sources, and countries with the highest publication output in a dataset
 - Construct and interpret a three-field plot (Sankey diagram)
 - Explain when to use the interactive biblioshiny app versus a scripted workflow
 - Recognise the descriptive statistics that should precede any advanced analysis
@@ -203,7 +203,7 @@ When reviewing descriptive output, check the following:
 
 3. **Three-field exploration.** Modify the three-field plot to use author countries instead of author names as the left field (use `"AU_CO"` if available). What new patterns emerge?
 
-4. **Annual growth rate.** Compute the compound annual growth rate (CAGR) of publications in the sample. Is the field accelerating?
+4. **Annual growth rate.** Calculate the compound annual growth rate (CAGR) of publications in the sample. Is growth in the field accelerating?
 
 <div class="callout callout-ok">
 ## Solutions {#09-solutions}

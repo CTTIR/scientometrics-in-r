@@ -206,7 +206,7 @@ Repeat the comparison by period. If abstracts are missing more often in early re
 
 ## Key findings
 
-1. **Explosive growth**: CRISPR publications grew exponentially from 2012, reflecting the rapid adoption of Cas9-based editing.
+1. **Explosive growth**: The exponential increase in CRISPR publications from 2012 onwards reflects the rapid adoption of Cas9-based editing.
 2. **Citation concentration**: A small number of foundational papers dominate the citation landscape.
 3. **Collaborative structure**: The co-authorship network shows distinct communities, likely corresponding to different application domains (therapeutics, agriculture, basic biology).
 4. **Topic evolution**: Early terms focus on methodology; later years shift toward applications and clinical translation.
@@ -215,4 +215,4 @@ Repeat the comparison by period. If abstracts are missing more often in early re
 
 - OpenAlex sampling provides a representative snapshot but may miss some highly specialised or non-English publications.
 - The citation distribution is extreme: median citations are far below the mean, making median-based statistics essential.
-- Co-authorship networks in fast-growing fields are fragmented; many research groups work independently.
+- Co-authorship networks in rapidly growing fields are fragmented, with many research groups working independently.
