@@ -7,16 +7,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 9 Descriptive Bibliometrics | Scientometrics in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   9.1 Learning objectives After completing this chapter, you will be able to: Import bibliographic data into bibliometrix using convert2df..." name="description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   9.1 Learning objectives After completing this chapter, readers will be able to: Import bibliographic data into bibliometrix using..." name="description"/>
 <meta content="bookdown 0.48 with bs4_book()" name="generator"/>
 <meta content="Chapter 9 Descriptive Bibliometrics | Scientometrics in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/descriptive-bibliometrics.html" property="og:url"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   9.1 Learning objectives After completing this chapter, you will be able to: Import bibliographic data into bibliometrix using convert2df..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   9.1 Learning objectives After completing this chapter, readers will be able to: Import bibliographic data into bibliometrix using..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 9 Descriptive Bibliometrics | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   9.1 Learning objectives After completing this chapter, you will be able to: Import bibliographic data into bibliometrix using convert2df..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   9.1 Learning objectives After completing this chapter, readers will be able to: Import bibliographic data into bibliometrix using..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -176,20 +176,20 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/descriptive-bibliometrics.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/descriptive-bibliometrics.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <div class="section level2" id="desc-objectives" number="9.1">
 <h2>
 <span class="header-section-number">9.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#desc-objectives"><i class="fas fa-link"></i></a>
 </h2>
-<p>After completing this chapter, you will be able to:</p>
+<p>After completing this chapter, readers will be able to:</p>
 <ul>
 <li>Import bibliographic data into bibliometrix using <code>convert2df</code>
 </li>
 <li>Produce a corpus-level summary with <code>biblioAnalysis</code> and <code>summary</code>
 </li>
-<li>Identify the most productive authors, sources, and countries in a dataset</li>
+<li>Identify the authors, sources, and countries with the highest publication output in a dataset</li>
 <li>Construct and interpret a three-field plot (Sankey diagram)</li>
 <li>Explain when to use the interactive biblioshiny app versus a scripted workflow</li>
 <li>Recognise the descriptive statistics that should precede any advanced analysis</li>
@@ -425,7 +425,7 @@ Figure 9.2: Top 15 most productive authors in the sample.
 <li><p><strong>Lotka’s law.</strong> Using the author productivity data from this chapter, fit Lotka’s inverse-square law with <code><a href="https://rdrr.io/pkg/bibliometrix/man/lotka.html">bibliometrix::lotka()</a></code>. Does the observed distribution follow the theoretical prediction? <em>(Hint: plot observed vs. expected proportions.)</em></p></li>
 <li><p><strong>Bradford’s law.</strong> Fetch works from a broad topic (e.g., “machine learning”) across multiple journals. Apply <code><a href="https://rdrr.io/pkg/bibliometrix/man/bradford.html">bibliometrix::bradford()</a></code> to identify the core, mid-range, and peripheral journal zones. How many journals form the core zone?</p></li>
 <li><p><strong>Three-field exploration.</strong> Modify the three-field plot to use author countries instead of author names as the left field (use <code>"AU_CO"</code> if available). What new patterns emerge?</p></li>
-<li><p><strong>Annual growth rate.</strong> Compute the compound annual growth rate (CAGR) of publications in the sample. Is the field accelerating?</p></li>
+<li><p><strong>Annual growth rate.</strong> Calculate the compound annual growth rate (CAGR) of publications in the sample. Is growth in the field accelerating?</p></li>
 </ol>
 </div>
 <div class="section level2 callout callout-ok" id="id_09-solutions" number="9.11">
@@ -793,7 +793,7 @@ Figure 9.2: Top 15 most productive authors in the sample.
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

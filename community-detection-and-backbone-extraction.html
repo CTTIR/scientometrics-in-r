@@ -7,16 +7,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 18 Community Detection and Backbone Extraction | Scientometrics in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   18.1 Learning objectives After completing this chapter, you will be able to: Explain why dense networks require backbone extraction before..." name="description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   18.1 Learning objectives After completing this chapter, readers will be able to: Explain the need for backbone extraction before community..." name="description"/>
 <meta content="bookdown 0.48 with bs4_book()" name="generator"/>
 <meta content="Chapter 18 Community Detection and Backbone Extraction | Scientometrics in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/community-detection-and-backbone-extraction.html" property="og:url"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   18.1 Learning objectives After completing this chapter, you will be able to: Explain why dense networks require backbone extraction before..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   18.1 Learning objectives After completing this chapter, readers will be able to: Explain the need for backbone extraction before community..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 18 Community Detection and Backbone Extraction | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   18.1 Learning objectives After completing this chapter, you will be able to: Explain why dense networks require backbone extraction before..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   18.1 Learning objectives After completing this chapter, readers will be able to: Explain the need for backbone extraction before community..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -176,16 +176,16 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/community-detection-and-backbone-extraction.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/community-detection-and-backbone-extraction.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <div class="section level2" id="backbone-objectives" number="18.1">
 <h2>
 <span class="header-section-number">18.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#backbone-objectives"><i class="fas fa-link"></i></a>
 </h2>
-<p>After completing this chapter, you will be able to:</p>
+<p>After completing this chapter, readers will be able to:</p>
 <ul>
-<li>Explain why dense networks require backbone extraction before community detection</li>
+<li>Explain the need for backbone extraction before community detection in dense networks</li>
 <li>Apply the disparity filter to extract statistically significant edges</li>
 <li>Tune the resolution parameter for Louvain and Leiden community detection</li>
 <li>Compare community assignments across methods using Normalised Mutual Information</li>
@@ -962,7 +962,7 @@ Figure 18.2: Backbone network with Leiden communities (resolution = 1.0).
 <li><p><strong>Alpha sensitivity.</strong> Run the disparity filter with alpha values of 0.01, 0.05, 0.10, and 0.20. Plot the number of retained edges and communities against alpha. At what alpha does the network become disconnected?</p></li>
 <li><p><strong>Threshold vs. disparity.</strong> Compare threshold-filtered and disparity-filtered communities for the same network. Use NMI to quantify agreement. Which method produces more interpretable communities?</p></li>
 <li><p><strong>Hierarchical structure.</strong> Run Leiden at resolutions 0.5, 1.0, and 2.0. For each pair of resolutions, check whether the finer communities are nested within the coarser ones (a Sankey or alluvial diagram can help visualise this).</p></li>
-<li><p><strong>Weighted vs. unweighted community detection.</strong> Remove edge weights from the backbone and run Leiden again. How much does the community structure change?</p></li>
+<li><p><strong>Weighted vs. unweighted community detection.</strong> Repeat the Leiden analysis after removing edge weights from the backbone. To what extent does the community structure change?</p></li>
 </ol>
 </div>
 <div class="section level2 callout callout-ok" id="id_18-solutions" number="18.11">
@@ -1328,7 +1328,7 @@ Figure 18.2: Backbone network with Leiden communities (resolution = 1.0).
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

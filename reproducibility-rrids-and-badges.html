@@ -7,16 +7,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 33 Reproducibility, RRIDs, and Badges | Scientometrics in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   33.1 Learning objectives After completing this chapter, you will be able to: Define reproducibility indicators and explain their role in..." name="description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   33.1 Learning objectives After completing this chapter, readers will be able to: Define indicators of reproducibility and explain their..." name="description"/>
 <meta content="bookdown 0.48 with bs4_book()" name="generator"/>
 <meta content="Chapter 33 Reproducibility, RRIDs, and Badges | Scientometrics in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/reproducibility-rrids-and-badges.html" property="og:url"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   33.1 Learning objectives After completing this chapter, you will be able to: Define reproducibility indicators and explain their role in..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   33.1 Learning objectives After completing this chapter, readers will be able to: Define indicators of reproducibility and explain their..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 33 Reproducibility, RRIDs, and Badges | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   33.1 Learning objectives After completing this chapter, you will be able to: Define reproducibility indicators and explain their role in..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   33.1 Learning objectives After completing this chapter, readers will be able to: Define indicators of reproducibility and explain their..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -176,16 +176,16 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/reproducibility-rrids-and-badges.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/reproducibility-rrids-and-badges.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <div class="section level2" id="repro-objectives" number="33.1">
 <h2>
 <span class="header-section-number">33.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#repro-objectives"><i class="fas fa-link"></i></a>
 </h2>
-<p>After completing this chapter, you will be able to:</p>
+<p>After completing this chapter, readers will be able to:</p>
 <ul>
-<li>Define reproducibility indicators and explain their role in research evaluation</li>
+<li>Define indicators of reproducibility and explain their role in research evaluation</li>
 <li>Search for data availability statements and open badges in bibliometric metadata</li>
 <li>Analyse the prevalence of reproducibility practices across journals and fields</li>
 <li>Discuss the relationship between transparency practices and citation impact</li>
@@ -851,7 +851,7 @@ Figure 33.3: Current cumulative citation counts by recorded article access statu
 </h2>
 <ul>
 <li>
-<strong>Equating open data with reproducibility.</strong> Data can be open but undocumented, incorrectly formatted, or insufficient to reproduce the analysis.</li>
+<strong>Equating open data with reproducibility.</strong> Open data may lack documentation, be incorrectly formatted, or be insufficient to reproduce the analysis.</li>
 <li>
 <strong>Counting badges without checking quality.</strong> A badge means the journal certified availability at publication time. The link may be broken or the data may have been removed.</li>
 <li>
@@ -1245,7 +1245,7 @@ Figure 33.3: Current cumulative citation counts by recorded article access statu
 <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

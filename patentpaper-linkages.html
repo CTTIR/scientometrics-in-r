@@ -7,16 +7,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <title>Chapter 31 Patent–Paper Linkages | Scientometrics in R</title>
 <meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   31.1 Learning objectives After completing this chapter, you will be able to: Explain the significance of patent–paper citations for..." name="description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   31.1 Learning objectives After completing this chapter, readers will be able to: Explain the relevance of patent–paper citations to the..." name="description"/>
 <meta content="bookdown 0.48 with bs4_book()" name="generator"/>
 <meta content="Chapter 31 Patent–Paper Linkages | Scientometrics in R" property="og:title"/>
 <meta content="book" property="og:type"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/patentpaper-linkages.html" property="og:url"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   31.1 Learning objectives After completing this chapter, you will be able to: Explain the significance of patent–paper citations for..." property="og:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   31.1 Learning objectives After completing this chapter, readers will be able to: Explain the relevance of patent–paper citations to the..." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Chapter 31 Patent–Paper Linkages | Scientometrics in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31   31.1 Learning objectives After completing this chapter, you will be able to: Explain the significance of patent–paper citations for..." name="twitter:description"/>
+<meta content="R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19   31.1 Learning objectives After completing this chapter, readers will be able to: Explain the relevance of patent–paper citations to the..." name="twitter:description"/>
 <meta content="https://cttir.github.io/scientometrics-in-r/images/cover-corrected.png" name="twitter:image"/>
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
@@ -176,16 +176,16 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/patentpaper-linkages.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/patentpaper-linkages.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-10-31</em></p>
+<p><em>R. Heller · Date: 2026-05-09 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <div class="section level2" id="patent-objectives" number="31.1">
 <h2>
 <span class="header-section-number">31.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#patent-objectives"><i class="fas fa-link"></i></a>
 </h2>
-<p>After completing this chapter, you will be able to:</p>
+<p>After completing this chapter, readers will be able to:</p>
 <ul>
-<li>Explain the significance of patent–paper citations for understanding research impact</li>
+<li>Explain the relevance of patent–paper citations to the assessment of research impact</li>
 <li>Specify the paper and patent identifiers needed to establish an observed linkage</li>
 <li>Explore scholarly citation metadata without treating it as patent-citation evidence</li>
 <li>Discuss the limitations of patent citations as indicators of technological impact</li>
@@ -828,7 +828,7 @@ Figure 31.2: Up to 15 journals with the most sampled papers at or above the samp
 </h2>
 <ul>
 <li>
-<strong>Equating patent citations with commercialisation.</strong> A patent citation means the paper is prior art, not that the research led to a product.</li>
+<strong>Equating patent citations with commercialisation.</strong> A patent citation identifies a paper as prior art. It does not establish that the research led to a product.</li>
 <li>
 <strong>Ignoring time lags.</strong> Comparing patent citation rates for papers published in 2023 vs. 2010 is meaningless — the 2023 papers have not had time to be cited in patents.</li>
 <li>
@@ -1219,7 +1219,7 @@ Figure 31.2: Up to 15 journals with the most sampled papers at or above the samp
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
