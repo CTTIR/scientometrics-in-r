@@ -282,17 +282,17 @@
 <span><span class="op">}</span></span></code></pre></div>
 <pre><code>#&gt; Nearest neighbours of 'citation':
 #&gt; $citation
-#&gt;       term1         term2 similarity rank
-#&gt; 1  citation          here      0.789    1
-#&gt; 2  citation    percentile      0.761    2
-#&gt; 3  citation      criteria      0.711    3
-#&gt; 4  citation       discuss      0.708    4
-#&gt; 5  citation           hcp      0.708    5
-#&gt; 6  citation           cpr      0.706    6
-#&gt; 7  citation           mcr      0.693    7
-#&gt; 8  citation    equivalent      0.691    8
-#&gt; 9  citation heterogeneous      0.690    9
-#&gt; 10 citation   linguistics      0.687   10</code></pre>
+#&gt;       term1        term2 similarity rank
+#&gt; 1  citation   percentile      0.753    1
+#&gt; 2  citation         here      0.736    2
+#&gt; 3  citation          mcr      0.726    3
+#&gt; 4  citation          hcp      0.715    4
+#&gt; 5  citation  linguistics      0.707    5
+#&gt; 6  citation      discuss      0.706    6
+#&gt; 7  citation measurements      0.700    7
+#&gt; 8  citation     criteria      0.686    8
+#&gt; 9  citation         mean      0.685    9
+#&gt; 10 citation       citing      0.684   10</code></pre>
 </div>
 <div class="section level3" id="computing-document-embeddings-via-mean-pooling" number="24.4.3">
 <h3>
@@ -368,7 +368,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">top_similar</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"  [{round(sims[i], 3)}] {text_df_valid$title[i]}\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; [0.932] A scoping review of simulation models of peer review[0.929] Combining Web of Science and Scopus datasets in citation-based literature study[0.919] Mapping the technology evolution path: a novel model for dynamic topic detection and tracking[0.918] ABCal: a Python package for author bias computation and scientometric plotting for reviews and meta-analyses[0.916] Measuring academic entities’ impact by content-based citation analysis in a heterogeneous academic network</code></pre>
+<pre><code>#&gt; [0.93] Combining Web of Science and Scopus datasets in citation-based literature study[0.929] A scoping review of simulation models of peer review[0.919] Measuring academic entities’ impact by content-based citation analysis in a heterogeneous academic network[0.918] The rivalry between Bernini and Borromini from a scientometric perspective[0.915] The explanatory power of citations: a new approach to unpacking impact in science</code></pre>
 </div>
 <div class="section level3" id="embedding-clusters-vs.-citation-impact" number="24.4.6">
 <h3>
