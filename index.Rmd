@@ -31,7 +31,7 @@ source("_common.R")
 
 ---
 
-<a href="https://github.com/CTTIR/scientometrics-in-r" target="_blank"><img src="images/cover-corrected.png" width="250" align="right" alt="" class="cover" /></a> Welcome to **"Scientometrics in R: Bibliometrics, Network Science, and Research Evaluation"**.
+<a href="https://github.com/CTTIR/scientometrics-in-r" target="_blank"><img src="images/cover-corrected.png" width="250" align="right" alt="Scientometrics in R cover" class="cover" /></a> Welcome to **"Scientometrics in R: Bibliometrics, Network Science, and Research Evaluation"**.
 
 This is a working guide to scientometrics in R for researchers, librarians, research administrators, and data scientists who want to study scholarly communication quantitatively. It walks the full pipeline --- from pulling records out of OpenAlex, Crossref, and PubMed, through computing the standard indicators (h-index, MNCS, journal metrics), to building co-authorship and co-citation networks, applying text and topic models to scientific corpora, and packaging the results into reproducible reports and dashboards.
 

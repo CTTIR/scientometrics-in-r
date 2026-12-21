@@ -1,21 +1,14 @@
-<p align="center"><a href="https://cttir.github.io/scientometrics-in-r/"><img src="images/cover-corrected.png" alt="Scientometrics in R cover" width="280"></a></p>
-
 # Scientometrics in R
+
+<p align="center">
+  <a href="https://cttir.github.io/scientometrics-in-r/"><img src="images/cover-corrected.png" alt="Scientometrics in R cover" width="184"></a>
+</p>
 
 *Bibliometrics, Network Science, and Research Evaluation*
 
-A free, open-source book by **Raban Heller**.
+[Read online](https://cttir.github.io/scientometrics-in-r/) · [PDF](https://cttir.github.io/scientometrics-in-r/scientometrics-in-r.pdf) · [EPUB](https://cttir.github.io/scientometrics-in-r/scientometrics-in-r.epub) · [All CTTIR books](https://cttir.github.io/website/books/)
 
-## Read it online
-
-📖 **<https://cttir.github.io/scientometrics-in-r/>**
-
-## Download
-
-- 📄 [Whole book (PDF)](https://cttir.github.io/scientometrics-in-r/scientometrics-in-r.pdf)
-- 📚 [EPUB](https://cttir.github.io/scientometrics-in-r/scientometrics-in-r.epub)
-The reading site lists only downloads present in its build. Local candidate files
-do not update the published site until an authorized deployment.
+By **Raban Heller**
 
 ## What this book covers
 
