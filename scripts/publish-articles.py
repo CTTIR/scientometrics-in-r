@@ -17,6 +17,7 @@ from reviewed_text import checked_text
 ENDPOINT = re.compile(rb'(?:[\w.-]+\.)?met\.vgwort\.de|vgwort[-_]pixel\s*:', re.I)
 ADDRESS = re.compile(r'https://vg[a-z0-9]{1,10}\.met\.vgwort\.de/na/[a-f0-9]{32}')
 MAIN = re.compile(rb'<main(?=[\s>])[^>]*>',re.I)
+BODY = re.compile(rb'<body(?=[\s>])[^>]*>', re.I)
 
 
 def require(ok, message):
@@ -74,12 +75,15 @@ def publish(root, approved, images):
         image = images[path]
         require(ADDRESS.fullmatch(image) and hashlib.sha256(image.encode()).hexdigest() == record['image_sha256'],
                 'Unverified article image for '+path)
-        pos = MAIN.search(data[path]).end()
+        body = BODY.search(data[path])
+        require(body and body.end() <= MAIN.search(data[path]).start(), 'Missing opening body in '+path)
+        pos = body.end()
         require(re.fullmatch(r'[A-Za-z0-9._/-]+', path), 'Unsafe reading path')
         url = site + path.removesuffix("index.html") if path == "index.html" or path.endswith("/index.html") else site + path
         tag = (
             '<noscript data-reading="' + url + '">'
             '<img src="' + image + '" width="1" height="1" alt="" loading="eager" '
+            'fetchpriority="high" style="position:absolute!important;left:-9999px;top:0;width:1px;height:1px" '
             'referrerpolicy="strict-origin-when-cross-origin"></noscript>'
             '<script data-reading-load>(function(){'
             'var n=document.currentScript.previousElementSibling,t=document.createElement("template");'
@@ -90,6 +94,11 @@ def publish(root, approved, images):
         ).encode()
         raw = data[path][:pos] + tag + data[path][pos:]
         require(len(ENDPOINT.findall(raw)) == 1, 'Unexpected duplicate in '+path)
+        doc = html.fromstring(raw, parser=html.HTMLParser(encoding='UTF-8', no_network=True, huge_tree=True))
+        require(doc.xpath('//body/*[1][self::noscript and @data-reading]/img/@src') == [image]
+                and doc.xpath('//body/noscript/@data-reading') == [url]
+                and len(doc.xpath('//body/*[2][self::script and @data-reading-load]')) == 1,
+                'Unexpected image placement in '+path)
         updated[path] = raw
     for path, raw in updated.items():
         (root / path).write_bytes(raw)
