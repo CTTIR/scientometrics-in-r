@@ -604,7 +604,7 @@ diagonal in selected areas); large countries are more evenly distributed.</p>
   content: "";border: 4px solid transparent;border-top-color: currentColor;
   margin-top: 5px;
 }
-.cttir-mode-panel,.cttir-mode-float {
+.cttir-mode-panel {
   font-size: 16px;
   border:1px solid #8797a8;
   color:#212121;
@@ -617,8 +617,7 @@ diagonal in selected areas); large countries are more evenly distributed.</p>
 }
 .cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
 .cttir-mode-panel[hidden] {display:none!important;}
-.cttir-mode-float {right:14px;bottom:18px;}
-.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+.cttir-mode-panel[data-scheme=dark] {
   background:#212121;color:#fafafa;
 }
 .cttir-mode-panel button {
@@ -630,6 +629,60 @@ diagonal in selected areas); large countries are more evenly distributed.</p>
 .cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
 .cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
 @media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+/* Keep the series link and display controls in the reading layout. */
+.cttir-book-tools {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  margin:0 0 .85rem;
+  padding:0 0 .4rem;
+  border-bottom:1px solid #8797a861;
+  font:600 15px/1.3 system-ui,sans-serif;
+}
+.cttir-book-tools a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  gap:.45rem;
+  text-decoration:none;
+  border:0;
+}
+.cttir-book-tools a:hover {text-decoration:underline;}
+.cttir-book-tools .cttir-mode-button {
+  position:static;
+  border:1px solid #8797a880;
+  background:transparent;
+}
+.cttir-book-tools a svg {height:20px;width:20px;flex:none;}
+main img.cover,main img.quarto-cover-image {
+  width:clamp(150px,33%,210px);
+  height:auto;
+  margin:0 0 1.15rem 1.45rem;
+  box-shadow:0 5px 16px #0e23322b;
+  border-radius:3px;
+}
+main h1,main h2 {text-wrap:balance;}
+main .book-downloads--unified {font-variant-numeric:tabular-nums;}
+main .book-downloads--unified .book-download-group {flex-wrap:nowrap;}
+main .book-downloads--unified a {min-height:40px;box-sizing:border-box;}
+@media (max-width:767px) {
+  .cttir-book-tools {margin:0 0 .6rem;}
+  header.sidebar-book {padding-bottom:.65rem;}
+  header.sidebar-book h1 {line-height:1.26;}
+  main img.cover,main img.quarto-cover-image {
+    float:none!important;display:block;margin:.5rem auto 1.3rem!important;width:min(56%,178px);
+  }
+  main h1 {font-size:clamp(1.65rem,6.4vw,2rem);line-height:1.19;}
+  main .book-downloads--unified {padding:.6rem!important;gap:.45rem!important;}
+  main .book-downloads--unified .book-download-group {display:flex;gap:.4rem;width:100%;}
+  main .book-downloads--unified .book-download-label {min-width:0;flex:1;margin:0;}
+}
+@media (max-width:374px) {
+  main .book-downloads--unified a {padding:5px 7px;}
+  main .book-downloads--unified a svg {display:none;}
+}
+@media print {.cttir-book-tools {display:none!important;}}
 </style>
 <script>
 (() => {
@@ -657,11 +710,18 @@ diagonal in selected areas); large countries are more evenly distributed.</p>
     panel.hidden = true;
     panel.setAttribute('role','group');
     panel.setAttribute('aria-label','Colour mode');
-    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
-    if (fixed) {
-      toggle.classList.add('cttir-mode-float');
-      document.body.append(toggle);
-    } else original.before(toggle);
+    const rail = document.querySelector('header.sidebar-book') || document.querySelector('main');
+    const tools = document.createElement('div');
+    tools.className = 'cttir-book-tools';
+    const library = document.createElement('a');
+    library.href = 'https://cttir.github.io/website/books/';
+    library.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3h4v18H3zM9 3h4v18H9zM15 5l4-1 3 16-4 1z"/></svg>CTTIR Books';
+    tools.append(library, toggle);
+    if (rail) {
+      const skip = rail.querySelector('.sr-only-focusable');
+      if (skip) skip.after(tools);
+      else rail.prepend(tools);
+    } else original.before(tools);
     original.hidden = true;
     document.body.append(panel);
     document.documentElement.classList.add('cttir-mode-ready');
@@ -737,7 +797,7 @@ diagonal in selected areas); large countries are more evenly distributed.</p>
       if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
     });
     window.addEventListener('resize',place);
-    document.addEventListener('scroll',place,true);
+    document.addEventListener('scroll', () => { if (!panel.hidden) close(false); }, true);
     os.addEventListener('change',()=> { if(mode==='auto') apply(); });
     apply();
   }
