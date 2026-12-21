@@ -38,3 +38,7 @@ When you open a measured article in this online book, your browser requests a on
 VG WORT describes the use of a session cookie to detect repeated requests and prevent misuse. You can restrict cookies or block the image in your browser and still read the text. Reading a downloaded PDF or EPUB does not load the counting image.
 
 The [privacy notice for this site](https://cttir.github.io/website/datenschutz/#z%C3%A4hlpixel-der-vg-wort) explains the legitimate interest in collecting copyright remuneration, the legal basis, your rights and how to contact the operator. See also [VG WORT’s privacy information](https://www.vgwort.de/datenschutz).
+
+**Anonymous reading statistics.** A separate counter at analytics.hellebo.de helps us assess readership and check whether the existing VG WORT image loads. It records a page key, whether the image loaded, failed, remains pending or is absent, and a broad request category. It distinguishes declared AI agents, other detected automation and unclassified browsers. A separate flag indicates referrals from AI services. These signals cannot establish who read the page or whether VG WORT credited a visit. The counter makes no extra image request.
+
+The counter keeps anonymous daily totals for 400 days, using Berlin time. It processes your IP address and browser identification string during the request without storing either. It uses no cookies or visitor identifiers and receives no query strings, full referrers or VG WORT codes. It honours Do Not Track, Global Privacy Control and the Plausible opt-out setting.
