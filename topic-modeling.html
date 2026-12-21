@@ -40,7 +40,7 @@
 <!-- Mermaid (for diagram chunks in chapter 0) --><script type="module">
       import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
       mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
-    </script><script data-domain="cttir.github.io/scientometrics-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    </script><script data-domain="cttir.github.io/scientometrics-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script defer="" referrerpolicy="no-referrer" src="https://analytics.hellebo.de/reading/v1.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -80,7 +80,7 @@
 @media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
 @media print{.book-downloads--unified{display:none!important;}}
 </style></head>
-<body data-spy="scroll" data-target="#toc">
+<body data-spy="scroll" data-target="#toc"><noscript data-reading="https://cttir.github.io/scientometrics-in-r/topic-modeling.html"><img src="https://vg09.met.vgwort.de/na/26e458abe18744e7a7cf950f1e86d225" width="1" height="1" alt="" loading="eager" fetchpriority="high" style="position:absolute!important;left:-9999px;top:0;width:1px;height:1px" referrerpolicy="strict-origin-when-cross-origin"></noscript><script data-reading-load>(function(){var n=document.currentScript.previousElementSibling,t=document.createElement("template");t.innerHTML=n.textContent;var img=t.content.querySelector("img");if(location.href.split("#")[0]===n.dataset.reading){img.referrerPolicy="no-referrer-when-downgrade";}n.after(img);})();</script>
 <div class="container-fluid">
 <div class="row">
 <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
@@ -170,7 +170,7 @@
 </div>
 </nav>
 </div>
-</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><noscript data-reading="https://cttir.github.io/scientometrics-in-r/topic-modeling.html"><img src="https://vg09.met.vgwort.de/na/26e458abe18744e7a7cf950f1e86d225" width="1" height="1" alt="" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></noscript><script data-reading-load>(function(){var n=document.currentScript.previousElementSibling,t=document.createElement("template");t.innerHTML=n.textContent;var img=t.content.querySelector("img");if(location.href.split("#")[0]===n.dataset.reading){img.referrerPolicy="no-referrer-when-downgrade";}n.after(img);})();</script><div class="section level1" id="topic-modeling" number="22">
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div class="section level1" id="topic-modeling" number="22">
 <h1>
 <span class="header-section-number">22</span> Topic Modeling<a aria-label="anchor" class="anchor" href="#topic-modeling"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="scientometrics-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="scientometrics-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/topic-modeling.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/topic-modeling.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
@@ -248,7 +248,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents for topic modelling: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents for topic modelling: 98</code></pre>
+<pre><code>#&gt; Documents for topic modelling: 96</code></pre>
 <div class="sourceCode" id="cb346"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">corp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://quanteda.io/reference/corpus.html">corpus</a></span><span class="op">(</span><span class="va">text_df</span>, docid_field <span class="op">=</span> <span class="st">"doc_id"</span>, text_field <span class="op">=</span> <span class="st">"text"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://quanteda.io/reference/docvars.html">docvars</a></span><span class="op">(</span><span class="va">corp</span>, <span class="st">"year"</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">text_df</span><span class="op">$</span><span class="va">year</span></span>
@@ -263,7 +263,7 @@
 <span>  <span class="fu"><a href="https://quanteda.io/reference/dfm_trim.html">dfm_trim</a></span><span class="op">(</span>min_termfreq <span class="op">=</span> <span class="fl">5</span>, min_docfreq <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"DFM: {nrow(dfmat)} docs x {ncol(dfmat)} features\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; DFM: 98 docs x 549 features</code></pre>
+<pre><code>#&gt; DFM: 96 docs x 536 features</code></pre>
 </div>
 <div class="section level3" id="fitting-lda" number="22.4.2">
 <h3>
@@ -376,23 +376,23 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">diag_df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://gt.rstudio.com/reference/gt.html">gt</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div id="lllpnrklpw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lllpnrklpw table {
+<div id="jcyajrkzdx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jcyajrkzdx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lllpnrklpw thead, #lllpnrklpw tbody, #lllpnrklpw tfoot, #lllpnrklpw tr, #lllpnrklpw td, #lllpnrklpw th {
+#jcyajrkzdx thead, #jcyajrkzdx tbody, #jcyajrkzdx tfoot, #jcyajrkzdx tr, #jcyajrkzdx td, #jcyajrkzdx th {
   border-style: none;
 }
 
-#lllpnrklpw p {
+#jcyajrkzdx p {
   margin: 0;
   padding: 0;
 }
 
-#lllpnrklpw .gt_table {
+#jcyajrkzdx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -418,12 +418,12 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-left-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_caption {
+#jcyajrkzdx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lllpnrklpw .gt_title {
+#jcyajrkzdx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -435,7 +435,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-bottom-width: 0;
 }
 
-#lllpnrklpw .gt_subtitle {
+#jcyajrkzdx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -447,7 +447,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-top-width: 0;
 }
 
-#lllpnrklpw .gt_heading {
+#jcyajrkzdx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -459,13 +459,13 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-right-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_bottom_border {
+#jcyajrkzdx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_col_headings {
+#jcyajrkzdx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -480,7 +480,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-right-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_col_heading {
+#jcyajrkzdx .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -500,7 +500,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   overflow-x: hidden;
 }
 
-#lllpnrklpw .gt_column_spanner_outer {
+#jcyajrkzdx .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -512,15 +512,15 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   padding-right: 4px;
 }
 
-#lllpnrklpw .gt_column_spanner_outer:first-child {
+#jcyajrkzdx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lllpnrklpw .gt_column_spanner_outer:last-child {
+#jcyajrkzdx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lllpnrklpw .gt_column_spanner {
+#jcyajrkzdx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -532,11 +532,11 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   width: 100%;
 }
 
-#lllpnrklpw .gt_spanner_row {
+#jcyajrkzdx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lllpnrklpw .gt_group_heading {
+#jcyajrkzdx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -562,7 +562,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   text-align: left;
 }
 
-#lllpnrklpw .gt_empty_group_heading {
+#jcyajrkzdx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -577,15 +577,15 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   vertical-align: middle;
 }
 
-#lllpnrklpw .gt_from_md > :first-child {
+#jcyajrkzdx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lllpnrklpw .gt_from_md > :last-child {
+#jcyajrkzdx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lllpnrklpw .gt_row {
+#jcyajrkzdx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -604,7 +604,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   overflow-x: hidden;
 }
 
-#lllpnrklpw .gt_stub {
+#jcyajrkzdx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -617,7 +617,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   padding-right: 5px;
 }
 
-#lllpnrklpw .gt_stub_row_group {
+#jcyajrkzdx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -631,15 +631,15 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   vertical-align: top;
 }
 
-#lllpnrklpw .gt_row_group_first td {
+#jcyajrkzdx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lllpnrklpw .gt_row_group_first th {
+#jcyajrkzdx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lllpnrklpw .gt_summary_row {
+#jcyajrkzdx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -649,16 +649,16 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   padding-right: 5px;
 }
 
-#lllpnrklpw .gt_first_summary_row {
+#jcyajrkzdx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_first_summary_row.thick {
+#jcyajrkzdx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lllpnrklpw .gt_last_summary_row {
+#jcyajrkzdx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -668,7 +668,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-bottom-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_grand_summary_row {
+#jcyajrkzdx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -678,7 +678,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   padding-right: 5px;
 }
 
-#lllpnrklpw .gt_first_grand_summary_row {
+#jcyajrkzdx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -688,7 +688,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-top-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_last_grand_summary_row_top {
+#jcyajrkzdx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -698,11 +698,11 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-bottom-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_striped {
+#jcyajrkzdx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lllpnrklpw .gt_table_body {
+#jcyajrkzdx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -711,7 +711,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-bottom-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_footnotes {
+#jcyajrkzdx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -725,7 +725,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-right-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_footnote {
+#jcyajrkzdx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -734,7 +734,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   padding-right: 5px;
 }
 
-#lllpnrklpw .gt_sourcenotes {
+#jcyajrkzdx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -748,7 +748,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   border-right-color: #D3D3D3;
 }
 
-#lllpnrklpw .gt_sourcenote {
+#jcyajrkzdx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -756,72 +756,72 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
   padding-right: 5px;
 }
 
-#lllpnrklpw .gt_left {
+#jcyajrkzdx .gt_left {
   text-align: left;
 }
 
-#lllpnrklpw .gt_center {
+#jcyajrkzdx .gt_center {
   text-align: center;
 }
 
-#lllpnrklpw .gt_right {
+#jcyajrkzdx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lllpnrklpw .gt_font_normal {
+#jcyajrkzdx .gt_font_normal {
   font-weight: normal;
 }
 
-#lllpnrklpw .gt_font_bold {
+#jcyajrkzdx .gt_font_bold {
   font-weight: bold;
 }
 
-#lllpnrklpw .gt_font_italic {
+#jcyajrkzdx .gt_font_italic {
   font-style: italic;
 }
 
-#lllpnrklpw .gt_super {
+#jcyajrkzdx .gt_super {
   font-size: 65%;
 }
 
-#lllpnrklpw .gt_footnote_marks {
+#jcyajrkzdx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lllpnrklpw .gt_asterisk {
+#jcyajrkzdx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lllpnrklpw .gt_indent_1 {
+#jcyajrkzdx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lllpnrklpw .gt_indent_2 {
+#jcyajrkzdx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lllpnrklpw .gt_indent_3 {
+#jcyajrkzdx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lllpnrklpw .gt_indent_4 {
+#jcyajrkzdx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lllpnrklpw .gt_indent_5 {
+#jcyajrkzdx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lllpnrklpw .katex-display {
+#jcyajrkzdx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lllpnrklpw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jcyajrkzdx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -834,43 +834,43 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
 <tbody class="gt_table_body">
 <tr>
 <td class="gt_row gt_right" headers="topic">1</td>
-<td class="gt_row gt_right" headers="coherence">-83.0</td>
-<td class="gt_row gt_right" headers="exclusivity">9.11</td>
+<td class="gt_row gt_right" headers="coherence">-69.0</td>
+<td class="gt_row gt_right" headers="exclusivity">9.17</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="topic">2</td>
-<td class="gt_row gt_right" headers="coherence">-94.3</td>
-<td class="gt_row gt_right" headers="exclusivity">9.38</td>
+<td class="gt_row gt_right" headers="coherence">-73.5</td>
+<td class="gt_row gt_right" headers="exclusivity">9.54</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="topic">3</td>
-<td class="gt_row gt_right" headers="coherence">-97.0</td>
-<td class="gt_row gt_right" headers="exclusivity">9.20</td>
+<td class="gt_row gt_right" headers="coherence">-114.5</td>
+<td class="gt_row gt_right" headers="exclusivity">9.64</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="topic">4</td>
-<td class="gt_row gt_right" headers="coherence">-77.9</td>
-<td class="gt_row gt_right" headers="exclusivity">9.10</td>
+<td class="gt_row gt_right" headers="coherence">-111.1</td>
+<td class="gt_row gt_right" headers="exclusivity">9.36</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="topic">5</td>
-<td class="gt_row gt_right" headers="coherence">-105.6</td>
-<td class="gt_row gt_right" headers="exclusivity">9.39</td>
+<td class="gt_row gt_right" headers="coherence">-101.6</td>
+<td class="gt_row gt_right" headers="exclusivity">9.50</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="topic">6</td>
-<td class="gt_row gt_right" headers="coherence">-70.8</td>
-<td class="gt_row gt_right" headers="exclusivity">9.08</td>
+<td class="gt_row gt_right" headers="coherence">-48.7</td>
+<td class="gt_row gt_right" headers="exclusivity">9.09</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="topic">7</td>
-<td class="gt_row gt_right" headers="coherence">-98.3</td>
-<td class="gt_row gt_right" headers="exclusivity">9.67</td>
+<td class="gt_row gt_right" headers="coherence">-96.4</td>
+<td class="gt_row gt_right" headers="exclusivity">9.12</td>
 </tr>
 <tr>
 <td class="gt_row gt_right" headers="topic">8</td>
-<td class="gt_row gt_right" headers="coherence">-54.0</td>
-<td class="gt_row gt_right" headers="exclusivity">9.08</td>
+<td class="gt_row gt_right" headers="coherence">-119.9</td>
+<td class="gt_row gt_right" headers="exclusivity">9.35</td>
 </tr>
 </tbody>
 </table></div>
@@ -1324,7 +1324,7 @@ Figure 22.3: Estimated topic prevalence by publication year (STM).
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
