@@ -6,7 +6,7 @@
 
 *Bibliometrics, Network Science, and Research Evaluation*
 
-[Read online](https://cttir.github.io/scientometrics-in-r/) · [PDF](https://cttir.github.io/scientometrics-in-r/scientometrics-in-r.pdf) · [EPUB](https://cttir.github.io/scientometrics-in-r/scientometrics-in-r.epub) · [All CTTIR books](https://cttir.github.io/website/books/)
+[Read online](https://cttir.github.io/scientometrics-in-r/) · [PDF](https://cttir.github.io/scientometrics-in-r/scientometrics-in-r.pdf) · [EPUB](https://cttir.github.io/scientometrics-in-r/scientometrics-in-r.epub) · [All CTTIR books](https://cttir.github.io/website/books/) · [Public data in R](public-data/)
 
 By **Raban Heller**
 
