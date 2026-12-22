@@ -6,6 +6,19 @@ from urllib.parse import urlsplit
 from lxml import etree, html
 
 
+def add_extension(block, case):
+    part = etree.SubElement(block, "section", {"id": "worked-application"})
+    etree.SubElement(part, "h3").text = case["title"]
+    for paragraph in case["paragraphs"]:
+        etree.SubElement(part, "p").text = paragraph
+    for ref in case.get("references", []):
+        target = urlsplit(ref["url"])
+        if target.scheme != "https" or not target.hostname:
+            raise ValueError("Check the worked example reference")
+        link = etree.SubElement(part, "p")
+        etree.SubElement(link, "a", href=ref["url"]).text = ref["title"]
+
+
 def add_notes(root, readings):
     notes = json.loads(Path(__file__).with_name("field-notes.json").read_text(encoding="utf-8"))
     if not set(notes) <= set(readings):
@@ -30,7 +43,10 @@ def add_notes(root, readings):
             raise ValueError("Invalid reference in " + path)
         footer = etree.SubElement(block, "p")
         etree.SubElement(footer, "a", href=note["reference"]).text = note["label"]
-        etree.SubElement(footer, "small").text = " · Online note updated 18 December 2026"
+        day = 22 if note.get("extension") else 18
+        etree.SubElement(footer, "small").text = f" · Online note updated {day} December 2026"
+        if note.get("extension"):
+            add_extension(block, note["extension"])
         if note.get("abstract"):
             intro = html.Element("p", {"data-exclude-editorial": "true", "class": "chapter-abstract"})
             etree.SubElement(intro, "em").text = note["abstract"]

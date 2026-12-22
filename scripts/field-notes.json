@@ -5,7 +5,26 @@
     "paragraphs": [
       "Two readers select the same journal but request different years. A cache indexed only by journal can serve the first chart twice. Test the sequence in both orders, then repeat it after switching to a new data snapshot. Include each input that changes the result in the key and scope any user-specific result to its session."
     ],
-    "reference": "https://shiny.posit.co/r/articles/improve/caching/"
+    "reference": "https://shiny.posit.co/r/articles/improve/caching/",
+    "extension": {
+      "title": "What should the app show when a rate has no denominator?",
+      "paragraphs": [
+        "A Shiny app reports the share of papers with an open copy. In a teaching fixture, three journals each return twelve works. Journal A has five open works, five closed works and two unresolved records. Journal B has eight closed works and four unresolved records. Journal C has twelve unresolved records. What should the three result cards display?",
+        "Define the rate among works with a known status. A displays 5 of 10, or 50%. B displays 0 of 8, or 0%. For C the denominator is zero. Display “No known access status for these 12 works” and leave the rate blank. A fourth search that returns no works deserves a separate message. The distinction tells a reader whether to inspect the metadata or change the search.",
+        "Keep the counts in one reactive expression so the coverage panel can always show them. Put the rate calculation in a second expression. Use validate(need(known > 0, \"No known access status\")) before dividing. Posit’s reference explains how a validation failure propagates to outputs using that expression. Keeping the record table attached to the counts lets the reader inspect unresolved rows even when the rate cannot be drawn.",
+        "Test the transition from A to C and back to B. The percentage must disappear for C, the table must still have twelve rows, and the next card must display a genuine zero for B. Export the numerator, denominator and unresolved count alongside the percentage so that the distinction survives a spreadsheet import."
+      ],
+      "references": [
+        {
+          "title": "Posit on caching in Shiny",
+          "url": "https://shiny.posit.co/r/articles/improve/caching/"
+        },
+        {
+          "title": "Posit on validate and need in Shiny",
+          "url": "https://shiny.posit.co/r/reference/shiny/latest/validate.html"
+        }
+      ]
+    }
   },
   "building-reproducible-corpora.html": {
     "abstract": "A bibliometric analysis is only as good as its corpus. This chapter covers the critical data-cleaning steps between raw retrieval and analysis: deduplication by DOI and fuzzy title matching, identifier resolution across databases, author name disambiguation, and affiliation standardization via ROR.",
@@ -14,7 +33,26 @@
     "paragraphs": [
       "Records A and B share a DOI. B and C have nearly identical titles but describe a conference abstract and a later paper. Merging all three by transitivity would erase a publication. Keep the matching evidence for each pair and inspect clusters where a title match connects distinct identifiers."
     ],
-    "reference": "https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html"
+    "reference": "https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html",
+    "extension": {
+      "title": "When two reviewers agree on almost every record",
+      "paragraphs": [
+        "Two reviewers independently apply an inclusion rule to 100 records in a pilot corpus. Both exclude 90 and both include four. Reviewer A alone includes four more. Reviewer B alone includes two more. An agreement rate of 94% sounds reassuring until the team examines which records it plans to analyse.",
+        "Make a second calculation using the ten records that at least one reviewer would keep. Only four appear in both inclusion sets. Their intersection divided by their union is 4/10, or 0.40. The difference between 94% overall agreement and 40% overlap among proposed inclusions comes from the ninety easy exclusions. Both calculations are correct. Neither reveals who applied the rule correctly.",
+        "Read the six disputed records together. Suppose three are conference abstracts, two describe teaching exercises and one is a research article in an unfamiliar journal. The protocol admits empirical research articles regardless of venue and excludes the first two groups. Applying that rule adds the unfamiliar article to the four agreed inclusions. The final pilot corpus has five records. A random check of some jointly excluded records can still uncover a shared misunderstanding.",
+        "Preserve each initial vote, the adjudicated decision and the wording of the rule that settled it. When the rule changes, find earlier decisions affected by the new wording. The Cochrane Handbook describes independent assessment and resolving disagreements. A bibliometric project can adopt the same discipline and publish the pilot table with the import settings."
+      ],
+      "references": [
+        {
+          "title": "Aria and Cuccurullo on importing bibliographic records",
+          "url": "https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html"
+        },
+        {
+          "title": "Cochrane Handbook, chapter 4, section 4.6 on study selection",
+          "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04"
+        }
+      ]
+    }
   },
   "case-study-1-crispr-field-review-20102024.html": {
     "heading": "Would the field still grow under the old search?",
@@ -23,7 +61,30 @@
       "Freeze the vocabulary at the terms available in 2014. Run that search and the expanded 2024 search over the same archive, keeping publication years fixed. A paper found only by the newer search can still be ten years old. Read a sample of the additional titles from the earliest and latest years before attributing a change in the curve to the field itself.",
       "Report the yearly intersection and the records unique to each search. If both curves rise at a similar rate despite different totals, the growth finding is less sensitive to vocabulary. A widening gap calls for examples showing which new terms account for it."
     ],
-    "reference": "https://www.prisma-statement.org/prisma-search"
+    "reference": "https://www.prisma-statement.org/prisma-search",
+    "extension": {
+      "title": "Counting reports of the same study",
+      "paragraphs": [
+        "A student finds 60 records in two indexes for the CRISPR field review. Twelve rows in the second export point to reports already present in the first. After matching those rows, the student has 48 reports. A colleague reading the bibliography recognises a conference abstract and a later paper describing the same study. Should both disappear into one row?",
+        "Give every report its own identifier and add a column for the study it describes. Imagine six studies each produced two reports and another study produced three. Those seven studies account for 15 reports. The other 33 reports each describe a different study. The publication map now has 48 points, while a review of the underlying studies has 40. Keeping both identifiers lets a reader move between the two without losing the publication history.",
+        "Consider a pair in which the abstract appeared in 2019 and the article in 2021. A graph of publications adds one point to each year. A graph of first public reports adds one study to 2019. Assigning the study to 2021 instead would measure the arrival of the journal article. Write the event being dated in the axis label and check the earliest report before interpreting a change in the trend.",
+        "PRISMA-S helps document how the records were found. The Cochrane Handbook describes how to link reports during study selection. For a disputed pair, preserve the reason for the link and recompute the study count with that pair separated. In this example, splitting one of the six pairs raises the count to 41 and leaves the publication map unchanged."
+      ],
+      "references": [
+        {
+          "title": "PRISMA-S guidance on reporting searches",
+          "url": "https://www.prisma-statement.org/prisma-search"
+        },
+        {
+          "title": "Cochrane Handbook, chapter 4, section 4.6 on study selection",
+          "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04"
+        },
+        {
+          "title": "PRISMA 2020 flow diagrams for records and reports",
+          "url": "https://www.prisma-statement.org/prisma-2020-flow-diagram"
+        }
+      ]
+    }
   },
   "case-study-2-institutional-benchmarking.html": {
     "heading": "Can the ranking survive a shared denominator?",
@@ -31,7 +92,22 @@
     "paragraphs": [
       "Take ten papers, four credited to both institutions. If A has seven and B has seven, their combined tally is fourteen. Giving each institution half of each shared paper returns five apiece. State the unit explicitly before comparing either tally against a benchmark that counts each paper only once."
     ],
-    "reference": "https://help.openalex.org/data/works/attributes/"
+    "reference": "https://help.openalex.org/data/works/attributes/",
+    "extension": {
+      "title": "How a university can lead in both fields and trail overall",
+      "paragraphs": [
+        "Two fictional universities each report 100 articles. A paper counts as highly cited in this exercise if it has received at least ten citations within three years. Every paper has a complete observation window. Divide the papers into two mutually exclusive fields before looking at the results.",
+        "In field X, university A has 9 qualifying papers out of 10 and B has 63 out of 90. In field Y, A has 27 out of 90 and B has 2 out of 10. A leads in both fields, with rates of 90% versus 70% in X and 30% versus 20% in Y. Pool the papers and the order reverses. A has 36 qualifying papers and B has 65. Most of B’s output lies in the field where the threshold is easier to reach.",
+        "Now give each institution a hypothetical portfolio split equally between the fields. For A the standardised rate is half of 90% plus half of 30%, or 60%. For B it is half of 70% plus half of 20%, or 45%. This answers what each rate would look like under a common field mix. The observed proportions still describe the papers the universities actually published.",
+        "To repeat the calculation with OpenAlex, record the rule mapping each primary topic to a field. Show papers lacking a usable classification separately. Publish the four denominators beside the standardised rates. In A’s smaller cell, changing the status of one paper moves the field rate by ten percentage points and the equal-weight result by five."
+      ],
+      "references": [
+        {
+          "title": "OpenAlex on work attributes and field classifications",
+          "url": "https://help.openalex.org/data/works/attributes/"
+        }
+      ]
+    }
   },
   "case-study-5-detecting-emerging-topics.html": {
     "heading": "A burst that disappears after indexing",
@@ -40,7 +116,22 @@
       "Imagine 20 mentions among 2,000 records last year and 30 among 2,000 this year. The share appears to rise from 1% to 1.5%. Six months later the current cohort has grown to 4,000 records, with only two extra mentions. Its revised share is 0.8%. An alert that looked persuasive has changed direction.",
       "Keep the first snapshot and replay the alert at a fixed delay after each publication year. Distinguish a missing abstract from an abstract that contains no match. A record without searchable text cannot give the same evidence as a negative search."
     ],
-    "reference": "https://help.openalex.org/data/works/attributes/"
+    "reference": "https://help.openalex.org/data/works/attributes/",
+    "extension": {
+      "title": "How many alerts can a research team investigate?",
+      "paragraphs": [
+        "Imagine an editor who can commission eight short field reports each quarter. A detector flags twenty of sixty candidate topics. The editor asks whether to raise the alert threshold. Counting how many of the twenty alerts later became popular gives only half the evidence needed to answer.",
+        "Before opening the next two years of records, define a follow-up test. For this exercise, a topic must appear in at least five distinct works in each year and across at least two journals per year. Use the same topic dictionary and date rule for all sixty candidates. OpenAlex documents the distinction between publication date and later metadata activity. That distinction matters when reconstructing what a reader could have seen at the decision date.",
+        "Suppose ten topics eventually pass the test. The broad rule flagged eight of them and twelve others. Its precision is 8 out of 20, or 40%, and its recall is 8 out of 10, or 80%. A higher threshold leaves eight alerts, six of which pass. Precision rises to 75% and recall falls to 60%. The editor can now review every alert, at the cost of missing two additional topics that meet the follow-up test.",
+        "A fair comparison also gives the broad rule eight slots. Rank its twenty alerts using only information available that quarter and score its first eight separately. If they are the same eight as under the higher threshold, the editorial choices are identical. The threshold changed the size of the queue, while the ranking determined what the team read."
+      ],
+      "references": [
+        {
+          "title": "OpenAlex work attributes and publication dates",
+          "url": "https://help.openalex.org/data/works/attributes/"
+        }
+      ]
+    }
   },
   "co-word-and-keyword-co-occurrence.html": {
     "heading": "A pair created by a synonym",
@@ -48,7 +139,22 @@
     "paragraphs": [
       "One record contains both “heart attack” and “myocardial infarction” alongside “recovery”. Merge the first two labels after counting pairs and the link to recovery gets two votes from a single paper. Standardise terms first, collapse duplicates within each work, then rebuild the edges. Save both vocabularies so a reader can trace the difference."
     ],
-    "reference": "https://www.vosviewer.com/documentation/Manual_VOSviewer_1.6.20.pdf"
+    "reference": "https://www.vosviewer.com/documentation/Manual_VOSviewer_1.6.20.pdf",
+    "extension": {
+      "title": "Which keyword link depends on a single paper?",
+      "paragraphs": [
+        "A map of one hundred abstracts shows a thick edge between “network” and “citation” and a thin edge between “archive” and “memory”. A colleague wants to label the thick edge the most distinctive association. Check how often each term could have met its partner simply because both were common.",
+        "“Network” occurs in 40 abstracts and “citation” in 25. Twenty abstracts contain both. Under independent placement with these frequencies, the expected overlap is 40 × 25 / 100, or ten. The observed count is twice the expectation. “Archive” occurs in five abstracts and “memory” in one. The expected overlap is 5 × 1 / 100, or 0.05, and their single shared abstract gives an observed-to-expected ratio of twenty.",
+        "The rare pair has the larger ratio and the weaker evidence for recurrence. Remove its one supporting paper and “memory” disappears. The ratio becomes undefined because the denominator is zero. Losing any one of the twenty papers supporting the common pair still leaves nineteen shared documents. That difference is easy to miss when a map shows only normalised weights.",
+        "For a reproducible figure, include a raw support column beside the ratio and mark edges carried by fewer than two documents. Keep the low-support rows available for readers looking for new vocabulary. The VOSviewer manual describes several normalisation choices. This hand calculation uses document frequencies and an explicit independence reference so a reader can recreate both edges from the counts."
+      ],
+      "references": [
+        {
+          "title": "VOSviewer manual on network construction and normalisation",
+          "url": "https://www.vosviewer.com/documentation/Manual_VOSviewer_1.6.20.pdf"
+        }
+      ]
+    }
   },
   "embeddings-for-scientometrics.html": {
     "heading": "What makes two papers neighbours?",
@@ -56,7 +162,22 @@
     "paragraphs": [
       "Find two papers about the same method in different fields and two about different methods in the same field. Rank these pairs in the full embedding, then after projection. A reversal confined to the map points to the projection. A reversal already present in the vectors is a reason to inspect how the representation was trained."
     ],
-    "reference": "https://aclanthology.org/2020.acl-main.207/"
+    "reference": "https://aclanthology.org/2020.acl-main.207/",
+    "extension": {
+      "title": "A close score at the edge of a reading list",
+      "paragraphs": [
+        "A librarian wants the three closest papers to a seed article. In a small worked example the cosine similarities are 0.910 for A, 0.870 for B, 0.842 for C, 0.841 for D and 0.720 for E. The first reading list contains A, B and C. How much confidence should the librarian place in the choice of C over D?",
+        "Calculate the margin at the cut. The third score exceeds the fourth by 0.001. A display rounded to two decimals prints 0.84 for both. Retain the full scores for sorting, use a stable identifier to settle exact ties and make the display precise enough to explain why the last item was selected.",
+        "Suppose a correction to D’s abstract changes its score to 0.844 while the other scores stay fixed. The list now contains A, B and D. Two of the three slots survive. The two lists have two identifiers in common and four in their union, so their Jaccard similarity is 0.50. That value sounds modest for a change confined to the last slot. Reporting the position and the score margin makes its practical effect clearer.",
+        "Ask a subject reader to compare C and D without seeing their scores. If both papers answer the question, a useful service might show D alongside C as a close alternative. If only one does, record which passage settled the choice. Cohan and colleagues trained SPECTER using citation information. A reader’s judgement about suitability for a particular review supplies a separate evaluation of the resulting ranking."
+      ],
+      "references": [
+        {
+          "title": "Cohan and colleagues on SPECTER and citation-informed document representations",
+          "url": "https://aclanthology.org/2020.acl-main.207/"
+        }
+      ]
+    }
   },
   "funding-analysis-and-grant-to-publication-linkage.html": {
     "abstract": "Funding acknowledgements in publications provide a link between research investment and scholarly output. This chapter extracts funder information from OpenAlex, computes funder-level publication and citation statistics, and analyses the relationship between funding and research output. We discuss coverage limitations and the challenges of attributing impact to specific funding sources.",
@@ -65,7 +186,22 @@
     "paragraphs": [
       "A paper names two grants from the same funder. Counting award links gives two and counting distinct papers for that funder gives one. Retain the award identifiers in a separate relation. When a grant number is missing, keep the funder-level evidence while leaving the award unresolved."
     ],
-    "reference": "https://www.crossref.org/documentation/funder-registry/funding-data-overview/"
+    "reference": "https://www.crossref.org/documentation/funder-registry/funding-data-overview/",
+    "extension": {
+      "title": "Giving each grant the same time to produce a paper",
+      "paragraphs": [
+        "A programme officer compares two funding rounds on 31 December 2025. Four awards began on 1 January 2023 and four on 1 January 2025. The register contains twelve distinct linked articles for the earlier round and six for the later one. Assume each article acknowledges one award in the exercise. The raw comparison gives three papers per earlier grant and one and a half per later grant.",
+        "Draw a timeline with the award start at month zero. Four of the earlier round’s articles appeared during its first twelve months, five during its second year and three during its third. All six articles in the recent round appeared in year one. On an equal first-year basis the comparison is one article per earlier grant against one and a half per later grant. The observation window changes which cohort appears to lead.",
+        "Build the denominator from the award register. Imagine one recent grant has no linked papers. Removing it by starting the calculation from acknowledgements alone changes the recent rate to six divided by three, or two. Keep all four awards and report that one has no observed link. An incomplete award number could explain the gap.",
+        "Crossref describes how funding metadata connect outputs to funders and awards. Pair the identifiers with verified award dates from the programme records. Flag links to articles dated before the grant began and inspect them individually. Acknowledgement establishes a documented connection, while the size of the grant’s contribution to the research remains a separate question."
+      ],
+      "references": [
+        {
+          "title": "Crossref on funder and award metadata",
+          "url": "https://www.crossref.org/documentation/funder-registry/funding-data-overview/"
+        }
+      ]
+    }
   },
   "interactive-dashboards.html": {
     "heading": "The empty year between two bars",
@@ -73,7 +209,26 @@
     "paragraphs": [
       "Filter a publication trend to a small journal. A missing year might mean zero matching papers or an incomplete import. Build a calendar with one row per year and mark coverage before drawing the chart. Show a zero only for a covered year and leave a visible gap where the source is missing."
     ],
-    "reference": "https://quarto.org/docs/dashboards/"
+    "reference": "https://quarto.org/docs/dashboards/",
+    "extension": {
+      "title": "A citation chart that changes when the reader sorts a table",
+      "paragraphs": [
+        "A dashboard pairs a cumulative citation curve with a table that readers can sort by title. The five papers have 6, 2, 1, 1 and 0 citations. When the curve is ordered by decreasing citation count, the first two papers account for eight of ten citations. A reader clicks the title column. The curve suddenly suggests that the first two papers account for just one citation.",
+        "Reproduce the problem with titles that place the uncited paper first and a once-cited paper second. The chart has inherited the table’s display order. It now answers how many citations belong to the first two titles alphabetically. The intended question was how concentrated the citations are among the most cited papers.",
+        "Separate the selected set of identifiers from the order used to display them. After a filter changes the set, recompute the citation ranking and its running total. For the original selection, check that the five cumulative shares are 60%, 80%, 90%, 100% and 100% under every table sort. Removing the leading paper is a different operation. Four citations remain and the next two leading papers hold three, so the two-paper share becomes 75%.",
+        "Give the chart its own small table of rank, citations and cumulative share. The W3C guidance on complex images illustrates how a text summary and a table can carry the information in a chart. On a Quarto dashboard, place the sentence “Two of five papers received eight of ten citations” beside the curve and update it from the same ranked data."
+      ],
+      "references": [
+        {
+          "title": "Quarto on dashboards and layout",
+          "url": "https://quarto.org/docs/dashboards/"
+        },
+        {
+          "title": "W3C guidance on complex images and data tables",
+          "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+        }
+      ]
+    }
   },
   "keyword-extraction.html": {
     "heading": "When a phrase splits across two candidates",
@@ -81,7 +236,26 @@
     "paragraphs": [
       "Suppose the reference phrase is “social network analysis” and the extractor returns “social network” and “network analysis”. Exact matching gives zero hits. A permissive overlap rule could give two hits for one concept. Pair predictions with references at most once and publish an example of a partial match alongside the aggregate score."
     ],
-    "reference": "https://aclanthology.org/W04-3252/"
+    "reference": "https://aclanthology.org/W04-3252/",
+    "extension": {
+      "title": "How many reference keywords can the extractor possibly find?",
+      "paragraphs": [
+        "An abstract has ten author-supplied keyphrases. A reader highlights each one that appears as a continuous string in the abstract after lowercasing and normalising spaces. Six can be highlighted. The other four describe the paper in language the authors used elsewhere. How well could an extractor that only copies phrases from this abstract possibly score?",
+        "With exact matching and an unrestricted output list, recall cannot exceed six out of ten. Now inspect the system’s candidates before ranking. One of the six phrases spans a word that the candidate generator treats as a boundary. Only five reference phrases reach the ranker. Four survive in the final list of eight proposed phrases.",
+        "The final list scores 50% precision and 40% recall against the full reference set. The ranking step retained four of the five available matches, or 80%. Even a perfect reranking could add only one correct phrase. Recovering a second one requires changing candidate generation. Reaching the remaining four would require another text source, a different prediction task or a different matching rule.",
+        "TextRank offers one way to rank salient words and form phrases. Meng and colleagues explicitly distinguish keyphrases present in the input from absent ones. Use that distinction when choosing an intervention. For a missed phrase, record its first matching position, whether it entered the candidate list and its final rank. Those three fields locate the first stage at which recovery became impossible."
+      ],
+      "references": [
+        {
+          "title": "Mihalcea and Tarau on TextRank",
+          "url": "https://aclanthology.org/W04-3252/"
+        },
+        {
+          "title": "Meng and colleagues on present and absent keyphrases",
+          "url": "https://aclanthology.org/P17-1054/"
+        }
+      ]
+    }
   },
   "open-science-indicators.html": {
     "heading": "Can the missing records reverse the trend?",
@@ -89,7 +263,26 @@
     "paragraphs": [
       "Of 100 papers, 45 have a confirmed open copy and 20 lack a reliable status. The proportion compatible with these observations runs from 45% to 65%. A previous year at 55% sits inside that interval. Investigate the records without status before interpreting the apparent decline."
     ],
-    "reference": "https://help.openalex.org/data/works/attributes/"
+    "reference": "https://help.openalex.org/data/works/attributes/",
+    "extension": {
+      "title": "Did readers have access in the publication year?",
+      "paragraphs": [
+        "Suppose a librarian checks each of twenty articles on its publication date and again twelve months later. Eight have a freely accessible copy on the first visit. A year later those eight remain available and five more have appeared in repositories. An analyst who retrieves only the later snapshot reports 65% open access. A reader asking about immediate availability would have needed the earlier figure of 40%.",
+        "Pair the two observations by work identifier. In this example the change is five additional accessible works out of twenty, or 25 percentage points. The denominator for a different question is smaller. Among the twelve works initially unavailable, five became accessible, giving a transition rate of about 41.7%. Report which question the percentage answers.",
+        "Now imagine the librarian finds that one of the first eight links has stopped working and no other open copy exists for that paper. The later total falls to twelve. Five works gained access and one lost it. A single net change of four hides the loss. Retaining separate counts of gains and losses gives the library a list of links worth investigating.",
+        "OpenAlex documents the distinction between an open copy anywhere and a repository holding the full text. Preserve the observation date, the location and the version when collecting either measure. Two checks establish an interval during which access changed. They cannot establish the exact opening date or the reason for the change without further records."
+      ],
+      "references": [
+        {
+          "title": "OpenAlex on work attributes and dates",
+          "url": "https://help.openalex.org/data/works/attributes/"
+        },
+        {
+          "title": "OpenAlex on open copies, locations and access status",
+          "url": "https://help.openalex.org/data/works/open-access/"
+        }
+      ]
+    }
   },
   "parameterized-quarto-reports.html": {
     "heading": "Test the default by overriding it",
@@ -97,7 +290,22 @@
     "paragraphs": [
       "Render a report once without arguments and once with the default parameter explicitly supplied. The included work identifiers should match. Now change just the year and check the earliest and latest dates in every table. A figure that still contains the old years may rely on an unfiltered object or a cached result."
     ],
-    "reference": "https://quarto.org/docs/computations/parameters.html"
+    "reference": "https://quarto.org/docs/computations/parameters.html",
+    "extension": {
+      "title": "Reconciling a batch of journal reports with the annual summary",
+      "paragraphs": [
+        "A Quarto template renders one report per journal. The first reports eight open papers out of ten. The second reports eighteen out of ninety. Both percentages pass their individual checks. The annual page averages 80% and 20% and announces that half the papers are open. Can that sentence be reconciled with the reports?",
+        "Collect the two integer counts from each render before formatting any percentages. The combined numerator is 8 + 18 = 26 and the combined denominator is 10 + 90 = 100. A paper selected uniformly from the pooled set has a 26% chance of being open. Selecting a journal with equal probability and then one paper from that journal gives 50%. The choice of sampling unit explains the discrepancy.",
+        "Save a small results file alongside each report with the journal identifier, reporting year, data release and counts. Use the same parameter file that Quarto reads for the render. Have the annual build check that every expected journal-year combination appears exactly once. If a batch fails after rendering journal A, the directory may still contain an older file for B. Comparing release identifiers catches that mixture even when every filename looks correct.",
+        "Finally, reconcile the total against the distinct work identifiers in the source extract. The arithmetic assumes the two journal sets are disjoint. A duplicate assignment requires a rule for choosing the journal or sharing the paper’s contribution. Keep that decision with the annual summary so another analyst can reproduce both the total and the weighting."
+      ],
+      "references": [
+        {
+          "title": "Quarto documentation on parameter files and execution",
+          "url": "https://quarto.org/docs/computations/parameters.html"
+        }
+      ]
+    }
   },
   "parsing-native-exports.html": {
     "heading": "A title is a poor row delimiter",
@@ -105,7 +313,26 @@
     "paragraphs": [
       "Use a fixture with a quoted title containing a comma, a name with an accent and an abstract spanning two lines. Inspect the parsed fields and the number of distinct identifiers. A reader that splits every line at every comma can produce a plausible table while shifting the journal name into the wrong column."
     ],
-    "reference": "https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html"
+    "reference": "https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html",
+    "extension": {
+      "title": "Whose identifier belongs to the third author?",
+      "paragraphs": [
+        "A native export lists four authors in order, Ali, Bell, Chen and Diaz. The source record associates identifiers only with Bell and Diaz. A conversion step produces a four-name vector and a two-identifier vector after dropping blank values. The parser pairs the first two names with the first two identifiers. Both identifiers still pass a format check. Both now belong to the wrong person.",
+        "Represent the byline as four rows keyed by paper and contributor position. Keep the missing values in positions one and three. The second row carries Bell’s identifier and the fourth carries Diaz’s. Crossref’s contributor examples illustrate how an identifier can be attached to a particular person. Preserving that nesting gives the parser stronger evidence than the relative order of two shortened lists.",
+        "Build a fixture with those four positions. Check that the conversion preserves the order of the four names, the two non-empty identifiers and the two exact position-to-identifier links. A test that checks only the first two properties would accept the broken export. Then remove the third name in a copy of the input. A safe importer should flag the inconsistent structure before constructing a new relationship.",
+        "Some exports supply an unordered set of identifiers for the whole record. In that case retain the set with the paper and leave the person-level links unresolved. When moving the result into a bibliographic data frame, keep the separate contributor table beside it. That table gives the next analyst a way to audit an apparent author collaboration against the source positions."
+      ],
+      "references": [
+        {
+          "title": "Aria and Cuccurullo on bibliographic data frames",
+          "url": "https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html"
+        },
+        {
+          "title": "Crossref on contributor-level identifiers and affiliations",
+          "url": "https://www.crossref.org/documentation/schema-library/markup-guide-metadata-segments/contributors/"
+        }
+      ]
+    }
   },
   "retraction-analysis.html": {
     "abstract": "Retracted papers continue to be cited long after retraction, raising questions about the self-correcting nature of science. This chapter analyses retraction patterns using OpenAlex metadata, examines citation persistence after retraction, and discusses the challenges of detecting and propagating retraction notices through the scholarly literature.",
@@ -123,7 +350,30 @@
       "Suppose three works have two, one and zero recorded authorships. Expanding the lists produces three rows in total. The row count looks unchanged even though the first work appears twice and the last has disappeared. Counting distinct work identifiers now gives two.",
       "Start with a relation containing exactly one row per work. Aggregate the expanded authorships by identifier, then left join the counts to that relation. Compare missing lists with known empty lists before replacing any missing count with zero. This also protects citation totals from multiplying with the number of authors."
     ],
-    "reference": "https://duckdb.org/docs/2.0/sql/query_syntax/unnest.html"
+    "reference": "https://duckdb.org/docs/2.0/sql/query_syntax/unnest.html",
+    "extension": {
+      "title": "A missing identifier can empty an exclusion query",
+      "paragraphs": [
+        "A snapshot import contains four distinct work identifiers, W1 through W4. A separate table records works excluded during manual review. Its first row contains W2. The second row has a note about an unreadable identifier and a SQL NULL in the identifier column. A query intended to keep the other three works returns no rows.",
+        "Try the predicate W1 NOT IN (W2, NULL), treating the W labels as text values. The comparison with W2 rules out one match. The comparison with the missing value remains unknown. SQL cannot establish that W1 differs from every value in the list, so the WHERE clause drops the row. The same happens to W3 and W4. W2 fails because it has a definite match. DuckDB documents this behaviour for the SQL tuple form of IN.",
+        "Use an equality-based anti join to ask which works have no recorded match. In DuckDB, SELECT w.id FROM works w ANTI JOIN exclusions e ON w.id = e.id returns W1, W3 and W4 for this fixture. Save the row with the missing identifier in a separate review table. Three retained works plus one matched work reconcile to the four inputs. The unresolved exclusion is still a task for the reviewer.",
+        "Repeat the test with a second exclusion row for W2. The retained set must stay unchanged. Then introduce a missing identifier on the works side. Separate that record before reporting a count of identified works, since a missing key can survive the anti join without identifying any publication."
+      ],
+      "references": [
+        {
+          "title": "DuckDB on unnesting lists",
+          "url": "https://duckdb.org/docs/2.0/sql/query_syntax/unnest.html"
+        },
+        {
+          "title": "DuckDB on IN and NULL values",
+          "url": "https://duckdb.org/docs/2.0/sql/expressions/in"
+        },
+        {
+          "title": "DuckDB on semi joins and anti joins",
+          "url": "https://duckdb.org/docs/2.0/sql/query_syntax/from"
+        }
+      ]
+    }
   },
   "working-with-full-text.html": {
     "heading": "What would a lost minus sign cost?",
@@ -131,6 +381,25 @@
     "paragraphs": [
       "Transcribe a short passage from the page image and compare it with extracted text. A missed minus sign in a result and a misplaced comma in the prose each count as one character error, yet they affect interpretation differently. Track numeric signs, decimal points and units separately when assessing whether the extraction is usable."
     ],
-    "reference": "https://docs.ropensci.org/tesseract/"
+    "reference": "https://docs.ropensci.org/tesseract/",
+    "extension": {
+      "title": "When two columns invent a phrase",
+      "paragraphs": [
+        "A researcher searches thirty scanned pages for “citation network”. On one page the left column ends a line with “citation” and the right column begins at the same height with “network”. The OCR engine recognises both words correctly. A text file ordered only by vertical position puts them next to each other. The phrase never appears in either paragraph.",
+        "Draw a box around each word on that page. The rOpenSci documentation for ocr_data describes the word coordinates and recognition confidence it returns. Use the horizontal gap between repeated groups of boxes to locate the gutter. Read lines within each column before moving to the next. A heading that spans the page needs its own region so it stays above both columns.",
+        "Suppose the first search flags twelve pages. Manual inspection confirms eight and finds four false matches across the gutter. The initial result suggests a prevalence of 12/30, or 40%. The eight verified pages establish a lower bound of 8/30, about 26.7%. They also give a precision of 8/12, about 66.7%, among flagged pages. None of those calculations measures missed phrases on the other eighteen pages.",
+        "For this small exercise, inspect the eighteen remaining pages too. If two contain a phrase split across a line break, the verified prevalence becomes 10/30 and the original search retrieved eight of ten true pages. Save one example of each error with its boxes. A future extraction can then be checked for both false joins and broken phrases."
+      ],
+      "references": [
+        {
+          "title": "rOpenSci introduction to Tesseract",
+          "url": "https://docs.ropensci.org/tesseract/"
+        },
+        {
+          "title": "rOpenSci on word boxes and confidence in ocr_data",
+          "url": "https://docs.ropensci.org/tesseract/reference/ocr.html"
+        }
+      ]
+    }
   }
 }
