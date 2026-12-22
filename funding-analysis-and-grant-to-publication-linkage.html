@@ -243,7 +243,7 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">display_name</span>, <span class="va">cited_by_count</span>, <span class="va">funders</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Works with observed funder IDs: {nrow(funded)} / {nrow(works)} ({scales::percent(nrow(funded)/nrow(works))})\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Works with observed funder IDs: 246 / 400 (62%)</code></pre>
+<pre><code>#&gt; Works with observed funder IDs: 248 / 400 (62%)</code></pre>
 <div class="sourceCode" id="cb448"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">funded</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"No usable funder records occur in this sample. Funder summaries are unavailable; missing metadata does not establish that the papers were unfunded.\n"</span><span class="op">)</span></span>
@@ -260,10 +260,10 @@
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Funder-work pairs: {nrow(funder_data)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Funder-work pairs: 521</code></pre>
+<pre><code>#&gt; Funder-work pairs: 525</code></pre>
 <div class="sourceCode" id="cb451"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Unique funders: {n_distinct(funder_data$funder_id)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Unique funders: 267</code></pre>
+<pre><code>#&gt; Unique funders: 272</code></pre>
 </div>
 <div class="section level3" id="top-funders-by-publication-count" number="30.4.2">
 <h3>
@@ -791,7 +791,7 @@ Figure 30.1: Up to 15 funders by the number of sampled publications with observe
 <td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321114</td>
 <td class="gt_row gt_left" headers="funder">Bundesministerium für Forschung, Technologie und Raumfahrt</td>
 <td class="gt_row gt_right" headers="n_pubs">9</td>
-<td class="gt_row gt_right" headers="mean_cites">36.1</td>
+<td class="gt_row gt_right" headers="mean_cites">36.2</td>
 <td class="gt_row gt_right" headers="median_cites">31.0</td>
 </tr>
 <tr>
@@ -800,20 +800,6 @@ Figure 30.1: Up to 15 funders by the number of sampled publications with observe
 <td class="gt_row gt_right" headers="n_pubs">6</td>
 <td class="gt_row gt_right" headers="mean_cites">30.2</td>
 <td class="gt_row gt_right" headers="median_cites">18.5</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320327557</td>
-<td class="gt_row gt_left" headers="funder">National Office for Philosophy and Social Sciences</td>
-<td class="gt_row gt_right" headers="n_pubs">7</td>
-<td class="gt_row gt_right" headers="mean_cites">30.1</td>
-<td class="gt_row gt_right" headers="median_cites">21.0</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321001</td>
-<td class="gt_row gt_left" headers="funder">National Natural Science Foundation of China</td>
-<td class="gt_row gt_right" headers="n_pubs">60</td>
-<td class="gt_row gt_right" headers="mean_cites">29.8</td>
-<td class="gt_row gt_right" headers="median_cites">21.0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322930</td>
@@ -830,6 +816,13 @@ Figure 30.1: Up to 15 funders by the number of sampled publications with observe
 <td class="gt_row gt_right" headers="median_cites">22.0</td>
 </tr>
 <tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320321001</td>
+<td class="gt_row gt_left" headers="funder">National Natural Science Foundation of China</td>
+<td class="gt_row gt_right" headers="n_pubs">61</td>
+<td class="gt_row gt_right" headers="mean_cites">28.8</td>
+<td class="gt_row gt_right" headers="median_cites">22.0</td>
+</tr>
+<tr>
 <td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320328359</td>
 <td class="gt_row gt_left" headers="funder">Ministry of Science and ICT, South Korea</td>
 <td class="gt_row gt_right" headers="n_pubs">5</td>
@@ -837,11 +830,18 @@ Figure 30.1: Up to 15 funders by the number of sampled publications with observe
 <td class="gt_row gt_right" headers="median_cites">21.0</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320335869</td>
-<td class="gt_row gt_left" headers="funder">National Social Science Fund of China</td>
-<td class="gt_row gt_right" headers="n_pubs">15</td>
-<td class="gt_row gt_right" headers="mean_cites">28.3</td>
-<td class="gt_row gt_right" headers="median_cites">18.0</td>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320322120</td>
+<td class="gt_row gt_left" headers="funder">National Research Foundation of Korea</td>
+<td class="gt_row gt_right" headers="n_pubs">13</td>
+<td class="gt_row gt_right" headers="mean_cites">27.0</td>
+<td class="gt_row gt_right" headers="median_cites">21.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="funder_id">https://openalex.org/F4320334764</td>
+<td class="gt_row gt_left" headers="funder">Japan Society for the Promotion of Science</td>
+<td class="gt_row gt_right" headers="n_pubs">8</td>
+<td class="gt_row gt_right" headers="mean_cites">25.4</td>
+<td class="gt_row gt_right" headers="median_cites">19.5</td>
 </tr>
 </tbody>
 </table></div>
@@ -935,7 +935,7 @@ Figure 30.2: Citation distribution by presence of observed funder metadata; miss
 <strong>Using funder data for individual evaluation.</strong> Whether a researcher has funding reflects many factors beyond research quality: field norms, career stage, institutional support, and luck.</li>
 </ul>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Two awards, one research output</h2><p>A paper names two grants from the same funder. Counting award links gives two and counting distinct papers for that funder gives one. Retain the award identifiers in a separate relation. When a grant number is missing, keep the funder-level evidence while leaving the award unresolved.</p><p><a href="https://www.crossref.org/documentation/funder-registry/funding-data-overview/">Crossref · Funding data</a><small> · Online note updated 18 December 2026</small></p></section><div class="section level2" id="funding-exercises" number="30.10">
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Two awards, one research output</h2><p>A paper names two grants from the same funder. Counting award links gives two and counting distinct papers for that funder gives one. Retain the award identifiers in a separate relation. When a grant number is missing, keep the funder-level evidence while leaving the award unresolved.</p><p><a href="https://www.crossref.org/documentation/funder-registry/funding-data-overview/">Crossref · Funding data</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Giving each grant the same time to produce a paper</h3><p>A programme officer compares two funding rounds on 31 December 2025. Four awards began on 1 January 2023 and four on 1 January 2025. The register contains twelve distinct linked articles for the earlier round and six for the later one. Assume each article acknowledges one award in the exercise. The raw comparison gives three papers per earlier grant and one and a half per later grant.</p><p>Draw a timeline with the award start at month zero. Four of the earlier round’s articles appeared during its first twelve months, five during its second year and three during its third. All six articles in the recent round appeared in year one. On an equal first-year basis the comparison is one article per earlier grant against one and a half per later grant. The observation window changes which cohort appears to lead.</p><p>Build the denominator from the award register. Imagine one recent grant has no linked papers. Removing it by starting the calculation from acknowledgements alone changes the recent rate to six divided by three, or two. Keep all four awards and report that one has no observed link. An incomplete award number could explain the gap.</p><p>Crossref describes how funding metadata connect outputs to funders and awards. Pair the identifiers with verified award dates from the programme records. Flag links to articles dated before the grant began and inspect them individually. Acknowledgement establishes a documented connection, while the size of the grant’s contribution to the research remains a separate question.</p><p><a href="https://www.crossref.org/documentation/funder-registry/funding-data-overview/">Crossref on funder and award metadata</a></p></section></section><div class="section level2" id="funding-exercises" number="30.10">
 <h2>
 <span class="header-section-number">30.10</span> Exercises<a aria-label="anchor" class="anchor" href="#funding-exercises"><i class="fas fa-link"></i></a>
 </h2>
@@ -1474,7 +1474,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -247,7 +247,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents: 119</code></pre>
+<pre><code>#&gt; Documents: 121</code></pre>
 <div class="sourceCode" id="cb392"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Year range: {min(text_df$year)}--{max(text_df$year)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Year range: 2015--2023</code></pre>
@@ -270,7 +270,7 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Terms tracked: {n_distinct(kw_by_year$term)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Terms tracked: 282</code></pre>
+<pre><code>#&gt; Terms tracked: 293</code></pre>
 </div>
 <div class="section level3" id="growth-rate-detection" number="25.4.2">
 <h3>
@@ -767,23 +767,13 @@
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">article</td>
-<td class="gt_row gt_right" headers="mean_growth">439%</td>
-<td class="gt_row gt_right" headers="total">27</td>
+<td class="gt_row gt_right" headers="mean_growth">436%</td>
+<td class="gt_row gt_right" headers="total">29</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">author</td>
 <td class="gt_row gt_right" headers="mean_growth">405%</td>
-<td class="gt_row gt_right" headers="total">26</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="term">database</td>
-<td class="gt_row gt_right" headers="mean_growth">386%</td>
-<td class="gt_row gt_right" headers="total">22</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="term">bias</td>
-<td class="gt_row gt_right" headers="mean_growth">367%</td>
-<td class="gt_row gt_right" headers="total">28</td>
+<td class="gt_row gt_right" headers="total">25</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">early</td>
@@ -791,29 +781,34 @@
 <td class="gt_row gt_right" headers="total">25</td>
 </tr>
 <tr>
+<td class="gt_row gt_left" headers="term">database</td>
+<td class="gt_row gt_right" headers="mean_growth">361%</td>
+<td class="gt_row gt_right" headers="total">24</td>
+</tr>
+<tr>
 <td class="gt_row gt_left" headers="term">may</td>
 <td class="gt_row gt_right" headers="mean_growth">324%</td>
 <td class="gt_row gt_right" headers="total">35</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="term">text</td>
-<td class="gt_row gt_right" headers="mean_growth">311%</td>
-<td class="gt_row gt_right" headers="total">23</td>
-</tr>
-<tr>
 <td class="gt_row gt_left" headers="term">factors</td>
-<td class="gt_row gt_right" headers="mean_growth">257%</td>
-<td class="gt_row gt_right" headers="total">24</td>
+<td class="gt_row gt_right" headers="mean_growth">289%</td>
+<td class="gt_row gt_right" headers="total">20</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">model</td>
-<td class="gt_row gt_right" headers="mean_growth">256%</td>
+<td class="gt_row gt_right" headers="mean_growth">287%</td>
 <td class="gt_row gt_right" headers="total">34</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">collaboration</td>
 <td class="gt_row gt_right" headers="mean_growth">233%</td>
-<td class="gt_row gt_right" headers="total">56</td>
+<td class="gt_row gt_right" headers="total">55</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="term">bias</td>
+<td class="gt_row gt_right" headers="mean_growth">217%</td>
+<td class="gt_row gt_right" headers="total">29</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">identify</td>
@@ -826,9 +821,14 @@
 <td class="gt_row gt_right" headers="total">23</td>
 </tr>
 <tr>
+<td class="gt_row gt_left" headers="term">impact</td>
+<td class="gt_row gt_right" headers="mean_growth">186%</td>
+<td class="gt_row gt_right" headers="total">48</td>
+</tr>
+<tr>
 <td class="gt_row gt_left" headers="term">number</td>
 <td class="gt_row gt_right" headers="mean_growth">186%</td>
-<td class="gt_row gt_right" headers="total">74</td>
+<td class="gt_row gt_right" headers="total">70</td>
 </tr>
 </tbody>
 </table></div>
@@ -1324,7 +1324,7 @@
 <tr>
 <td class="gt_row gt_left" headers="term">scientific</td>
 <td class="gt_row gt_right" headers="burst_years">2023</td>
-<td class="gt_row gt_right" headers="max_count">32</td>
+<td class="gt_row gt_right" headers="max_count">33</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">papers</td>
@@ -1347,19 +1347,29 @@
 <td class="gt_row gt_right" headers="max_count">23</td>
 </tr>
 <tr>
+<td class="gt_row gt_left" headers="term">topics</td>
+<td class="gt_row gt_right" headers="burst_years">2020</td>
+<td class="gt_row gt_right" headers="max_count">23</td>
+</tr>
+<tr>
 <td class="gt_row gt_left" headers="term">researchers</td>
 <td class="gt_row gt_right" headers="burst_years">2021</td>
 <td class="gt_row gt_right" headers="max_count">22</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="term">topics</td>
-<td class="gt_row gt_right" headers="burst_years">2020</td>
-<td class="gt_row gt_right" headers="max_count">20</td>
+<td class="gt_row gt_left" headers="term">can</td>
+<td class="gt_row gt_right" headers="burst_years">2023</td>
+<td class="gt_row gt_right" headers="max_count">19</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">citations</td>
 <td class="gt_row gt_right" headers="burst_years">2020</td>
 <td class="gt_row gt_right" headers="max_count">19</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="term">articles</td>
+<td class="gt_row gt_right" headers="burst_years">2023</td>
+<td class="gt_row gt_right" headers="max_count">18</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">publication</td>
@@ -1377,24 +1387,14 @@
 <td class="gt_row gt_right" headers="max_count">17</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="term">articles</td>
-<td class="gt_row gt_right" headers="burst_years">2023</td>
+<td class="gt_row gt_left" headers="term">cited</td>
+<td class="gt_row gt_right" headers="burst_years">2017</td>
 <td class="gt_row gt_right" headers="max_count">17</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="term">gender</td>
 <td class="gt_row gt_right" headers="burst_years">2018</td>
 <td class="gt_row gt_right" headers="max_count">17</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="term">collaboration</td>
-<td class="gt_row gt_right" headers="burst_years">2022</td>
-<td class="gt_row gt_right" headers="max_count">16</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="term">information</td>
-<td class="gt_row gt_right" headers="burst_years">2020</td>
-<td class="gt_row gt_right" headers="max_count">16</td>
 </tr>
 </tbody>
 </table></div>
@@ -2064,7 +2064,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

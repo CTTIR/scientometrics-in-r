@@ -285,7 +285,7 @@
 #&gt; $ publication_year              &lt;int&gt; 2020, 2017, 2020, 2021, 2022, 2021, 2021…
 #&gt; $ relevance_score               &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…
 #&gt; $ fwci                          &lt;dbl&gt; NA, 0.000, 0.280, 0.573, 2.720, 0.000, N…
-#&gt; $ cited_by_count                &lt;int&gt; 0, 0, 3, 68, 49, 0, 1, 57, 2, 12, 6, 34,…
+#&gt; $ cited_by_count                &lt;int&gt; 0, 0, 3, 68, 49, 0, 1, 57, 2, 12, 34, 15…
 #&gt; $ counts_by_year                &lt;list&gt; NA, NA, [&lt;data.frame[2 x 2]&gt;], [&lt;data.f…
 #&gt; $ ids                           &lt;list&gt; &lt;"https://openalex.org/W3021979189", "h…
 #&gt; $ type                          &lt;chr&gt; "other", "article", "article", "review",…
@@ -304,7 +304,7 @@
 #&gt; $ license                       &lt;chr&gt; "cc-by", "cc-by", "cc-by-nc-sa", "cc-by-…
 #&gt; $ version                       &lt;chr&gt; NA, "publishedVersion", "publishedVersio…
 #&gt; $ referenced_works              &lt;list&gt; NA, NA, &lt;"https://openalex.org/W1543198…
-#&gt; $ referenced_works_count        &lt;int&gt; 0, 0, 41, 224, 44, 24, 27, 91, 12, 40, 5…
+#&gt; $ referenced_works_count        &lt;int&gt; 0, 0, 41, 224, 44, 24, 27, 91, 12, 40, 4…
 #&gt; $ related_works                 &lt;list&gt; &lt;"https://openalex.org/W6962425843", "h…
 #&gt; $ concepts                      &lt;list&gt; [&lt;data.frame[3 x 5]&gt;], [&lt;data.frame[1 x…
 #&gt; $ topics                        &lt;list&gt; [&lt;tbl_df[12 x 5]&gt;], [&lt;tbl_df[12 x 5]&gt;],…
@@ -342,7 +342,7 @@
 <pre><code>#&gt; # A tibble: 1 × 6
 #&gt;   n_works doi_coverage median_cites mean_cites max_cites zero_cites
 #&gt;     &lt;int&gt; &lt;chr&gt;               &lt;dbl&gt;      &lt;dbl&gt;     &lt;int&gt;      &lt;int&gt;
-#&gt; 1     500 89%                     8       29.4      1820         83</code></pre>
+#&gt; 1     500 89%                   7.5       24.7       823         85</code></pre>
 <p>The large gap between the mean and median is a hallmark of citation distributions: most papers receive few citations while a small number accumulate many. This skewness is one of the most robust empirical regularities in scientometrics, and we will return to its theoretical basis in <a href="theoretical-underpinnings.html#theory-background">2.3</a>.</p>
 </div>
 <div class="section level3" id="top-journals" number="1.4.3">
@@ -360,16 +360,16 @@
 <pre><code>#&gt; # A tibble: 10 × 2
 #&gt;    source_display_name                                                         n
 #&gt;    &lt;chr&gt;                                                                   &lt;int&gt;
-#&gt;  1 Sustainability                                                             15
+#&gt;  1 Sustainability                                                             12
 #&gt;  2 Scientometrics                                                              9
-#&gt;  3 Journal of Informetrics                                                     6
-#&gt;  4 arXiv                                                                       6
+#&gt;  3 Journal of Informetrics                                                     5
+#&gt;  4 arXiv                                                                       5
 #&gt;  5 PLoS ONE                                                                    4
 #&gt;  6 Zenodo (CERN European Organization for Nuclear Research)                    4
-#&gt;  7 E-LIS Repository (University of Naples Federico II)                         3
-#&gt;  8 Heliyon                                                                     3
-#&gt;  9 Institutional Repository of the Federal Technological University of Pa…     3
-#&gt; 10 International Journal of Environmental Research and Public Health           3</code></pre>
+#&gt;  7 CEUR Workshop Proceedings                                                   3
+#&gt;  8 E-LIS Repository (University of Naples Federico II)                         3
+#&gt;  9 Heliyon                                                                     3
+#&gt; 10 Institutional Repository of the Federal Technological University of Pa…     3</code></pre>
 </div>
 <div class="section level3" id="publication-trend-over-time" number="1.4.4">
 <h3>
@@ -457,10 +457,10 @@ Figure 1.3: Citation distribution of sampled scientometrics works (log-scaled x-
 <pre><code>#&gt; Date range: 2014-01-01 to 2023-12-31</code></pre>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Works with zero citations: {sum(works$cited_by_count == 0)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Works with zero citations: 83</code></pre>
+<pre><code>#&gt; Works with zero citations: 85</code></pre>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Unique journals: {n_distinct(works$source_display_name, na.rm = TRUE)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Unique journals: 402</code></pre>
+<pre><code>#&gt; Unique journals: 406</code></pre>
 </div>
 <div class="section level2" id="what-limitations" number="1.6">
 <h2>
@@ -1020,7 +1020,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

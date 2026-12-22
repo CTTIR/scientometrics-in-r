@@ -245,10 +245,10 @@
 <pre><code>#&gt; ORCID: https://orcid.org/0000-0001-8249-1752</code></pre>
 <div class="sourceCode" id="cb167"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Works count: {author_info$works_count}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Works count: 410</code></pre>
+<pre><code>#&gt; Works count: 416</code></pre>
 <div class="sourceCode" id="cb169"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Cited by count: {author_info$cited_by_count}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Cited by count: 79218</code></pre>
+<pre><code>#&gt; Cited by count: 79334</code></pre>
 </div>
 <div class="section level3" id="fetching-the-authors-works" number="12.4.2">
 <h3>
@@ -267,7 +267,7 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/year.html">year</a></span><span class="op">(</span><span class="va">publication_date</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Works retrieved: {nrow(works_slim)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Works retrieved: 188</code></pre>
+<pre><code>#&gt; Works retrieved: 192</code></pre>
 </div>
 <div class="section level3" id="author-level-statistics" number="12.4.3">
 <h3>
@@ -749,31 +749,31 @@
 <tbody class="gt_table_body">
 <tr>
 <td class="gt_row gt_left" headers="Metric">Total works</td>
-<td class="gt_row gt_right" headers="Value">188</td>
+<td class="gt_row gt_right" headers="Value">192.0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">Total citations</td>
-<td class="gt_row gt_right" headers="Value">44361</td>
+<td class="gt_row gt_right" headers="Value">44414.0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">h-index</td>
-<td class="gt_row gt_right" headers="Value">56</td>
+<td class="gt_row gt_right" headers="Value">56.0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">Mean citations/paper</td>
-<td class="gt_row gt_right" headers="Value">236</td>
+<td class="gt_row gt_right" headers="Value">231.3</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">Median citations/paper</td>
-<td class="gt_row gt_right" headers="Value">9</td>
+<td class="gt_row gt_right" headers="Value">8.5</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">First publication year</td>
-<td class="gt_row gt_right" headers="Value">2010</td>
+<td class="gt_row gt_right" headers="Value">2010.0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">Most recent year</td>
-<td class="gt_row gt_right" headers="Value">2023</td>
+<td class="gt_row gt_right" headers="Value">2023.0</td>
 </tr>
 </tbody>
 </table></div>
@@ -1440,7 +1440,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

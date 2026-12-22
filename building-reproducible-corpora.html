@@ -294,8 +294,8 @@
 #&gt;  2 Tianjin University                                                         13
 #&gt;  3 Centre for Marine Socioecology                                             11
 #&gt;  4 University of Tasmania                                                     11
-#&gt;  5 Shanghai Jiao Tong University                                              10
-#&gt;  6 Aarhus University                                                           9
+#&gt;  5 Aarhus University                                                           9
+#&gt;  6 Shanghai Jiao Tong University                                               9
 #&gt;  7 Affiliated Hospital of Jiangxi University of Traditional Chinese Medic…     8
 #&gt;  8 Academician Yuriy Bugay International Scientific and Technical Univers…     7
 #&gt;  9 Commonwealth Scientific and Industrial Research Organisation                7
@@ -403,7 +403,7 @@ Figure 7.1: Top 15 institutions by publication count in the sample corpus.
 <strong>Not documenting cleaning steps.</strong> Every deduplication or name-standardization step should be logged for reproducibility.</li>
 </ul>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A chain of plausible duplicates</h2><p>Records A and B share a DOI. B and C have nearly identical titles but describe a conference abstract and a later paper. Merging all three by transitivity would erase a publication. Keep the matching evidence for each pair and inspect clusters where a title match connects distinct identifiers.</p><p><a href="https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html">Aria and Cuccurullo · Working with bibliometrix</a><small> · Online note updated 18 December 2026</small></p></section><div class="section level2" id="corpora-exercises" number="7.10">
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A chain of plausible duplicates</h2><p>Records A and B share a DOI. B and C have nearly identical titles but describe a conference abstract and a later paper. Merging all three by transitivity would erase a publication. Keep the matching evidence for each pair and inspect clusters where a title match connects distinct identifiers.</p><p><a href="https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html">Aria and Cuccurullo · Working with bibliometrix</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>When two reviewers agree on almost every record</h3><p>Two reviewers independently apply an inclusion rule to 100 records in a pilot corpus. Both exclude 90 and both include four. Reviewer A alone includes four more. Reviewer B alone includes two more. An agreement rate of 94% sounds reassuring until the team examines which records it plans to analyse.</p><p>Make a second calculation using the ten records that at least one reviewer would keep. Only four appear in both inclusion sets. Their intersection divided by their union is 4/10, or 0.40. The difference between 94% overall agreement and 40% overlap among proposed inclusions comes from the ninety easy exclusions. Both calculations are correct. Neither reveals who applied the rule correctly.</p><p>Read the six disputed records together. Suppose three are conference abstracts, two describe teaching exercises and one is a research article in an unfamiliar journal. The protocol admits empirical research articles regardless of venue and excludes the first two groups. Applying that rule adds the unfamiliar article to the four agreed inclusions. The final pilot corpus has five records. A random check of some jointly excluded records can still uncover a shared misunderstanding.</p><p>Preserve each initial vote, the adjudicated decision and the wording of the rule that settled it. When the rule changes, find earlier decisions affected by the new wording. The Cochrane Handbook describes independent assessment and resolving disagreements. A bibliometric project can adopt the same discipline and publish the pilot table with the import settings.</p><p><a href="https://www.bibliometrix.org/vignettes/Introduction_to_bibliometrix.html">Aria and Cuccurullo on importing bibliographic records</a></p><p><a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04">Cochrane Handbook, chapter 4, section 4.6 on study selection</a></p></section></section><div class="section level2" id="corpora-exercises" number="7.10">
 <h2>
 <span class="header-section-number">7.10</span> Exercises<a aria-label="anchor" class="anchor" href="#corpora-exercises"><i class="fas fa-link"></i></a>
 </h2>
@@ -927,7 +927,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

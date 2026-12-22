@@ -257,7 +257,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents for embedding: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents for embedding: 98</code></pre>
+<pre><code>#&gt; Documents for embedding: 100</code></pre>
 </div>
 <div class="section level3" id="training-word2vec-embeddings" number="24.4.2">
 <h3>
@@ -273,7 +273,7 @@
 <span>                  type <span class="op">=</span> <span class="st">"skip-gram"</span>, threads <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Vocabulary size: {nrow(as.matrix(model))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Vocabulary size: 1283</code></pre>
+<pre><code>#&gt; Vocabulary size: 1312</code></pre>
 <div class="sourceCode" id="cb374"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="st">"citation"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">nn</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model</span>, newdata <span class="op">=</span> <span class="st">"citation"</span>, type <span class="op">=</span> <span class="st">"nearest"</span>, top_n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
@@ -282,17 +282,17 @@
 <span><span class="op">}</span></span></code></pre></div>
 <pre><code>#&gt; Nearest neighbours of 'citation':
 #&gt; $citation
-#&gt;       term1         term2 similarity rank
-#&gt; 1  citation      criteria      0.726    1
-#&gt; 2  citation heterogeneous      0.707    2
-#&gt; 3  citation    percentile      0.705    3
-#&gt; 4  citation          here      0.696    4
-#&gt; 5  citation    equivalent      0.693    5
-#&gt; 6  citation       discuss      0.690    6
-#&gt; 7  citation           hcp      0.690    7
-#&gt; 8  citation           mcr      0.680    8
-#&gt; 9  citation     analytics      0.673    9
-#&gt; 10 citation           cpr      0.669   10</code></pre>
+#&gt;       term1       term2 similarity rank
+#&gt; 1  citation  percentile      0.714    1
+#&gt; 2  citation     discuss      0.686    2
+#&gt; 3  citation       title      0.685    3
+#&gt; 4  citation         hcp      0.681    4
+#&gt; 5  citation  equivalent      0.675    5
+#&gt; 6  citation    criteria      0.674    6
+#&gt; 7  citation exploration      0.669    7
+#&gt; 8  citation         cpr      0.668    8
+#&gt; 9  citation   promising      0.667    9
+#&gt; 10 citation        here      0.665   10</code></pre>
 </div>
 <div class="section level3" id="computing-document-embeddings-via-mean-pooling" number="24.4.3">
 <h3>
@@ -320,7 +320,7 @@ acronyms when matching them to the learned word vectors.</p>
 <span><span class="va">text_df_valid</span> <span class="op">&lt;-</span> <span class="va">text_df</span><span class="op">[</span><span class="va">valid</span>, <span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Valid document embeddings: {nrow(embed_mat)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Valid document embeddings: 98</code></pre>
+<pre><code>#&gt; Valid document embeddings: 100</code></pre>
 </div>
 <div class="section level3" id="dimensionality-reduction-with-umap" number="24.4.4">
 <h3>
@@ -368,7 +368,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">top_similar</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"  [{round(sims[i], 3)}] {text_df_valid$title[i]}\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; [0.907] Mapping the technology evolution path: a novel model for dynamic topic detection and tracking[0.902] ABCal: a Python package for author bias computation and scientometric plotting for reviews and meta-analyses[0.897] The rivalry between Bernini and Borromini from a scientometric perspective[0.893] Measuring academic entities’ impact by content-based citation analysis in a heterogeneous academic network[0.892] Embedding models for supervised automatic extraction and classification of named entities in scientific acknowledgements</code></pre>
+<pre><code>#&gt; [0.91] ABCal: a Python package for author bias computation and scientometric plotting for reviews and meta-analyses[0.896] Mapping the technology evolution path: a novel model for dynamic topic detection and tracking[0.894] Linking the dimensions of policy-related research on obesity: a hybrid mapping with multicluster topics and interdisciplinarity maps[0.894] The rivalry between Bernini and Borromini from a scientometric perspective[0.891] Thirty years of research into hate speech: topics of interest and their evolution</code></pre>
 </div>
 <div class="section level3" id="embedding-clusters-vs.-citation-impact" number="24.4.6">
 <h3>
@@ -452,7 +452,7 @@ Figure 24.2: UMAP embedding coloured by citation impact (log scale).
 <strong>Comparing embeddings from different models.</strong> Embedding spaces are not aligned across different training runs. Cosine similarity is only meaningful within a single embedding space.</li>
 </ul>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>What makes two papers neighbours?</h2><p>Find two papers about the same method in different fields and two about different methods in the same field. Rank these pairs in the full embedding, then after projection. A reversal confined to the map points to the projection. A reversal already present in the vectors is a reason to inspect how the representation was trained.</p><p><a href="https://aclanthology.org/2020.acl-main.207/">Cohan et al. · SPECTER document embeddings</a><small> · Online note updated 18 December 2026</small></p></section><div class="section level2" id="embed-exercises" number="24.10">
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>What makes two papers neighbours?</h2><p>Find two papers about the same method in different fields and two about different methods in the same field. Rank these pairs in the full embedding, then after projection. A reversal confined to the map points to the projection. A reversal already present in the vectors is a reason to inspect how the representation was trained.</p><p><a href="https://aclanthology.org/2020.acl-main.207/">Cohan et al. · SPECTER document embeddings</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A close score at the edge of a reading list</h3><p>A librarian wants the three closest papers to a seed article. In a small worked example the cosine similarities are 0.910 for A, 0.870 for B, 0.842 for C, 0.841 for D and 0.720 for E. The first reading list contains A, B and C. How much confidence should the librarian place in the choice of C over D?</p><p>Calculate the margin at the cut. The third score exceeds the fourth by 0.001. A display rounded to two decimals prints 0.84 for both. Retain the full scores for sorting, use a stable identifier to settle exact ties and make the display precise enough to explain why the last item was selected.</p><p>Suppose a correction to D’s abstract changes its score to 0.844 while the other scores stay fixed. The list now contains A, B and D. Two of the three slots survive. The two lists have two identifiers in common and four in their union, so their Jaccard similarity is 0.50. That value sounds modest for a change confined to the last slot. Reporting the position and the score margin makes its practical effect clearer.</p><p>Ask a subject reader to compare C and D without seeing their scores. If both papers answer the question, a useful service might show D alongside C as a close alternative. If only one does, record which passage settled the choice. Cohan and colleagues trained SPECTER using citation information. A reader’s judgement about suitability for a particular review supplies a separate evaluation of the resulting ranking.</p><p><a href="https://aclanthology.org/2020.acl-main.207/">Cohan and colleagues on SPECTER and citation-informed document representations</a></p></section></section><div class="section level2" id="embed-exercises" number="24.10">
 <h2>
 <span class="header-section-number">24.10</span> Exercises<a aria-label="anchor" class="anchor" href="#embed-exercises"><i class="fas fa-link"></i></a>
 </h2>
@@ -993,7 +993,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

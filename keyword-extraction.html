@@ -255,7 +255,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents with abstracts: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents with abstracts: 56</code></pre>
+<pre><code>#&gt; Documents with abstracts: 59</code></pre>
 </div>
 <div class="section level3" id="rake-keyword-extraction" number="23.4.2">
 <h3>
@@ -735,12 +735,12 @@
 <td class="gt_row gt_left" headers="rake_keywords">tools can help researchers automate; method uses entity linking; entity linking systems; coding textual data; diverse literature types; literature review process; literature review framework; coding process</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="title">Brain drain and brain gain in Russia: Analyzing international migration of researchers by discipline using Scopus bibliometric data 1996–2020</td>
-<td class="gt_row gt_left" headers="rake_keywords">discipline using scopus bibliometric data; substantive results shed light; handling big data can; affiliation across different years; net migration rates indicate; million scopus publications; national science system; publication venues shows</td>
-</tr>
-<tr>
 <td class="gt_row gt_left" headers="title">Some thoughts on transparency of the data and analysis behind the Highly Cited Researchers list</td>
 <td class="gt_row gt_left" headers="rake_keywords">important quantitative performance indicators; s highly cited researchers; highly cited researchers list; influences individual careers; complete hcr lists; s hcr list; many researchers; s method</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="title">Insights from the co-authorship network of the Italian academic statisticians</td>
+<td class="gt_row gt_left" headers="rake_keywords">scholars may present different working styles; results provide policy makers; sub-fields present significant differences; favored communication among scholars; italian academic statisticians relying; scientific works published since; italian academic statisticians; particularly relevant role</td>
 </tr>
 </tbody>
 </table></div>
@@ -882,7 +882,7 @@ Figure 23.2: Distribution of Jaccard similarity between RAKE and TF-IDF keyword 
 <strong>Ignoring multi-word terms.</strong> Single-word extraction misses important phrases (“citation analysis”, “open access”). Use n-grams or phrase detection.</li>
 </ul>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>When a phrase splits across two candidates</h2><p>Suppose the reference phrase is “social network analysis” and the extractor returns “social network” and “network analysis”. Exact matching gives zero hits. A permissive overlap rule could give two hits for one concept. Pair predictions with references at most once and publish an example of a partial match alongside the aggregate score.</p><p><a href="https://aclanthology.org/W04-3252/">Mihalcea and Tarau · TextRank</a><small> · Online note updated 18 December 2026</small></p></section><div class="section level2" id="kwextract-exercises" number="23.10">
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>When a phrase splits across two candidates</h2><p>Suppose the reference phrase is “social network analysis” and the extractor returns “social network” and “network analysis”. Exact matching gives zero hits. A permissive overlap rule could give two hits for one concept. Pair predictions with references at most once and publish an example of a partial match alongside the aggregate score.</p><p><a href="https://aclanthology.org/W04-3252/">Mihalcea and Tarau · TextRank</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>How many reference keywords can the extractor possibly find?</h3><p>An abstract has ten author-supplied keyphrases. A reader highlights each one that appears as a continuous string in the abstract after lowercasing and normalising spaces. Six can be highlighted. The other four describe the paper in language the authors used elsewhere. How well could an extractor that only copies phrases from this abstract possibly score?</p><p>With exact matching and an unrestricted output list, recall cannot exceed six out of ten. Now inspect the system’s candidates before ranking. One of the six phrases spans a word that the candidate generator treats as a boundary. Only five reference phrases reach the ranker. Four survive in the final list of eight proposed phrases.</p><p>The final list scores 50% precision and 40% recall against the full reference set. The ranking step retained four of the five available matches, or 80%. Even a perfect reranking could add only one correct phrase. Recovering a second one requires changing candidate generation. Reaching the remaining four would require another text source, a different prediction task or a different matching rule.</p><p>TextRank offers one way to rank salient words and form phrases. Meng and colleagues explicitly distinguish keyphrases present in the input from absent ones. Use that distinction when choosing an intervention. For a missed phrase, record its first matching position, whether it entered the candidate list and its final rank. Those three fields locate the first stage at which recovery became impossible.</p><p><a href="https://aclanthology.org/W04-3252/">Mihalcea and Tarau on TextRank</a></p><p><a href="https://aclanthology.org/P17-1054/">Meng and colleagues on present and absent keyphrases</a></p></section></section><div class="section level2" id="kwextract-exercises" number="23.10">
 <h2>
 <span class="header-section-number">23.10</span> Exercises<a aria-label="anchor" class="anchor" href="#kwextract-exercises"><i class="fas fa-link"></i></a>
 </h2>
@@ -1420,7 +1420,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

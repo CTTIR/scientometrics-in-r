@@ -743,7 +743,7 @@
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">mean_citations</td>
-<td class="gt_row gt_right" headers="Value">27.1</td>
+<td class="gt_row gt_right" headers="Value">27.3</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">median_citations</td>
@@ -755,7 +755,7 @@
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="Metric">oa_rate</td>
-<td class="gt_row gt_right" headers="Value">49</td>
+<td class="gt_row gt_right" headers="Value">50.3</td>
 </tr>
 </tbody>
 </table></div>
@@ -869,7 +869,7 @@ Figure 36.1: Annual publication count for the selected journal.
 <strong>Forgetting output format compatibility.</strong> Interactive widgets work in HTML but not PDF. Ensure your template degrades gracefully.</li>
 </ul>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Test the default by overriding it</h2><p>Render a report once without arguments and once with the default parameter explicitly supplied. The included work identifiers should match. Now change just the year and check the earliest and latest dates in every table. A figure that still contains the old years may rely on an unfiltered object or a cached result.</p><p><a href="https://quarto.org/docs/computations/parameters.html">Quarto · Report parameters</a><small> · Online note updated 18 December 2026</small></p></section><div class="section level2" id="paramreport-exercises" number="36.10">
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Test the default by overriding it</h2><p>Render a report once without arguments and once with the default parameter explicitly supplied. The included work identifiers should match. Now change just the year and check the earliest and latest dates in every table. A figure that still contains the old years may rely on an unfiltered object or a cached result.</p><p><a href="https://quarto.org/docs/computations/parameters.html">Quarto · Report parameters</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Reconciling a batch of journal reports with the annual summary</h3><p>A Quarto template renders one report per journal. The first reports eight open papers out of ten. The second reports eighteen out of ninety. Both percentages pass their individual checks. The annual page averages 80% and 20% and announces that half the papers are open. Can that sentence be reconciled with the reports?</p><p>Collect the two integer counts from each render before formatting any percentages. The combined numerator is 8 + 18 = 26 and the combined denominator is 10 + 90 = 100. A paper selected uniformly from the pooled set has a 26% chance of being open. Selecting a journal with equal probability and then one paper from that journal gives 50%. The choice of sampling unit explains the discrepancy.</p><p>Save a small results file alongside each report with the journal identifier, reporting year, data release and counts. Use the same parameter file that Quarto reads for the render. Have the annual build check that every expected journal-year combination appears exactly once. If a batch fails after rendering journal A, the directory may still contain an older file for B. Comparing release identifiers catches that mixture even when every filename looks correct.</p><p>Finally, reconcile the total against the distinct work identifiers in the source extract. The arithmetic assumes the two journal sets are disjoint. A duplicate assignment requires a rule for choosing the journal or sharing the paper’s contribution. Keep that decision with the annual summary so another analyst can reproduce both the total and the weighting.</p><p><a href="https://quarto.org/docs/computations/parameters.html">Quarto documentation on parameter files and execution</a></p></section></section><div class="section level2" id="paramreport-exercises" number="36.10">
 <h2>
 <span class="header-section-number">36.10</span> Exercises<a aria-label="anchor" class="anchor" href="#paramreport-exercises"><i class="fas fa-link"></i></a>
 </h2>
@@ -1408,7 +1408,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Scientometrics in R</strong>: Bibliometrics, Network Science, and Research Evaluation" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
