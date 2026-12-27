@@ -262,10 +262,10 @@
 <span>        name <span class="op">=</span> <span class="st">"weight"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Authors: {n_distinct(c(edges$author_id_1, edges$author_id_2))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Authors: 693</code></pre>
+<pre><code>#&gt; Authors: 710</code></pre>
 <div class="sourceCode" id="cb204"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Edges: {nrow(edges)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Edges: 1317</code></pre>
+<pre><code>#&gt; Edges: 1391</code></pre>
 </div>
 <div class="section level3" id="building-the-network" number="15.4.3">
 <h3>
@@ -280,7 +280,7 @@
 <span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/simplify.html">simplify</a></span><span class="op">(</span><span class="va">g</span>, edge.attr.comb <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Nodes: {vcount(g)}, Edges: {ecount(g)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Nodes: 693, Edges: 1317</code></pre>
+<pre><code>#&gt; Nodes: 710, Edges: 1391</code></pre>
 <div class="sourceCode" id="cb208"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Components: {components(g)$no}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Components: 183</code></pre>
@@ -315,16 +315,16 @@
 <pre><code>#&gt; # A tibble: 10 × 4
 #&gt;    author_name                degree betweenness clustering
 #&gt;    &lt;chr&gt;                       &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;
-#&gt;  1 Philipp Mayr                   33 0.00419          0.585
-#&gt;  2 Rodrigo Costas                 29 0.00111          0.741
-#&gt;  3 Torben Schubert                29 0.00109          0.754
-#&gt;  4 Mike A Thelwall                29 0.00161          0.744
-#&gt;  5 Zaida Chinchilla‐Rodríguez     27 0.00182          0.858
-#&gt;  6 Nicolás Robinson‐García        27 0.000561         0.858
-#&gt;  7 Vincent Larivière              27 0.000561         0.858
-#&gt;  8 Ciriaco Andrea D’Angelo        26 0.000140         0.926
-#&gt;  9 Giovanni Abramo                26 0.000140         0.926
-#&gt; 10 Isidro F. Aguillo              25 0.000000174      1</code></pre>
+#&gt;  1 Philipp Mayr                   35    0.00315       0.524
+#&gt;  2 Zaida Chinchilla‐Rodríguez     31    0.00548       0.660
+#&gt;  3 Mike A Thelwall                31    0.00228       0.656
+#&gt;  4 Ciriaco Andrea D’Angelo        27    0.000969      0.860
+#&gt;  5 Giovanni Abramo                27    0.000969      0.860
+#&gt;  6 Peter van den Besselaar        27    0.000312      0.863
+#&gt;  7 Rodrigo Costas                 27    0.000680      0.858
+#&gt;  8 Loet Leydesdorff               27    0.00347       0.858
+#&gt;  9 Isabella Peters                27    0.000291      0.863
+#&gt; 10 Vincent Larivière              27    0.000680      0.858</code></pre>
 </div>
 <div class="section level3" id="community-detection" number="15.4.5">
 <h3>
@@ -339,10 +339,10 @@
 <span><span class="fu"><a href="https://r.igraph.org/reference/V.html">V</a></span><span class="op">(</span><span class="va">giant</span><span class="op">)</span><span class="op">$</span><span class="va">community_louvain</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/communities.html">membership</a></span><span class="op">(</span><span class="va">louvain</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Louvain communities: {length(unique(membership(louvain)))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Louvain communities: 9</code></pre>
+<pre><code>#&gt; Louvain communities: 11</code></pre>
 <div class="sourceCode" id="cb216"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Louvain modularity: {round(modularity(louvain), 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Louvain modularity: 0.329</code></pre>
+<pre><code>#&gt; Louvain modularity: 0.356</code></pre>
 <div class="sourceCode" id="cb218"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">leiden_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/cluster_leiden.html">cluster_leiden</a></span><span class="op">(</span><span class="va">giant</span>, resolution_parameter <span class="op">=</span> <span class="fl">1.0</span>,</span>
 <span>                                objective_function <span class="op">=</span> <span class="st">"modularity"</span><span class="op">)</span></span>
@@ -352,7 +352,7 @@
 <pre><code>#&gt; Leiden communities: 9</code></pre>
 <div class="sourceCode" id="cb220"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Leiden modularity: {round(modularity(giant, membership(leiden_result)), 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Leiden modularity: 0.329</code></pre>
+<pre><code>#&gt; Leiden modularity: 0.364</code></pre>
 </div>
 <div class="section level3" id="comparing-community-assignments" number="15.4.6">
 <h3>
@@ -370,7 +370,7 @@
 <span>  method <span class="op">=</span> <span class="st">"nmi"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Normalized Mutual Information (Louvain vs Leiden): {round(nmi, 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Normalized Mutual Information (Louvain vs Leiden): 0.961</code></pre>
+<pre><code>#&gt; Normalized Mutual Information (Louvain vs Leiden): 0.955</code></pre>
 </div>
 <div class="section level3" id="visualization-7" number="15.4.7">
 <h3>
@@ -439,13 +439,13 @@ Figure 15.2: Degree distribution of the co-authorship network.
 <div class="sourceCode" id="cb226"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">giant_ratio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r.igraph.org/reference/gorder.html">vcount</a></span><span class="op">(</span><span class="va">giant</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://r.igraph.org/reference/gorder.html">vcount</a></span><span class="op">(</span><span class="va">g</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Giant component: {vcount(giant)}/{vcount(g)} nodes ({scales::percent(giant_ratio)})\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Giant component: 70/693 nodes (10%)</code></pre>
+<pre><code>#&gt; Giant component: 88/710 nodes (12%)</code></pre>
 <div class="sourceCode" id="cb228"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Mean degree: {round(mean(degree(giant)), 1)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Mean degree: 11.9</code></pre>
+<pre><code>#&gt; Mean degree: 10.2</code></pre>
 <div class="sourceCode" id="cb230"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Transitivity (global): {round(transitivity(giant, type = 'global'), 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Transitivity (global): 0.911</code></pre>
+<pre><code>#&gt; Transitivity (global): 0.883</code></pre>
 </div>
 <div class="section level2" id="coauth-limitations" number="15.6">
 <h2>

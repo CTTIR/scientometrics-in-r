@@ -246,16 +246,16 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents with abstracts: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents with abstracts: 124</code></pre>
+<pre><code>#&gt; Documents with abstracts: 130</code></pre>
 <div class="sourceCode" id="cb328"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">corp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://quanteda.io/reference/corpus.html">corpus</a></span><span class="op">(</span><span class="va">text_df</span>, docid_field <span class="op">=</span> <span class="st">"doc_id"</span>, text_field <span class="op">=</span> <span class="st">"text"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://quanteda.io/reference/docvars.html">docvars</a></span><span class="op">(</span><span class="va">corp</span>, <span class="st">"year"</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">text_df</span><span class="op">$</span><span class="va">year</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Corpus size: {ndoc(corp)} documents\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Corpus size: 124 documents</code></pre>
+<pre><code>#&gt; Corpus size: 130 documents</code></pre>
 <div class="sourceCode" id="cb330"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Total tokens: {sum(ntoken(corp))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Total tokens: 30049</code></pre>
+<pre><code>#&gt; Total tokens: 31908</code></pre>
 </div>
 <div class="section level3" id="tokenisation-and-preprocessing" number="21.4.2">
 <h3>
@@ -273,7 +273,7 @@
 <span>  <span class="fu"><a href="https://quanteda.io/reference/tokens_wordstem.html">tokens_wordstem</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Tokens after preprocessing: {sum(ntoken(toks))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Tokens after preprocessing: 15074</code></pre>
+<pre><code>#&gt; Tokens after preprocessing: 16070</code></pre>
 </div>
 <div class="section level3" id="document-feature-matrix" number="21.4.3">
 <h3>
@@ -284,7 +284,7 @@
 <span>  <span class="fu"><a href="https://quanteda.io/reference/dfm_trim.html">dfm_trim</a></span><span class="op">(</span>min_termfreq <span class="op">=</span> <span class="fl">5</span>, min_docfreq <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"DFM dimensions: {nrow(dfmat)} docs x {ncol(dfmat)} features\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; DFM dimensions: 124 docs x 664 features</code></pre>
+<pre><code>#&gt; DFM dimensions: 130 docs x 682 features</code></pre>
 <div class="sourceCode" id="cb336"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Sparsity: {scales::percent(sparsity(dfmat))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Sparsity: 91%</code></pre>
@@ -786,116 +786,116 @@ Figure 21.1: Top 20 most frequent terms in the Scientometrics corpus.
 <th class="gt_group_heading" colspan="2" id="a2019" scope="colgroup">2019</th>
 </tr>
 <tr class="gt_row_group_first">
-<td class="gt_row gt_left" headers="a2019 term">paper</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">15.5</td>
+<td class="gt_row gt_left" headers="a2019 term">subset</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">19.6</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="a2019 term">doctor</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">14.9</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">14.1</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2019 term">cooper</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">13.7</td>
+<td class="gt_row gt_left" headers="a2019 term">technolog</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">13.4</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2019 term">origin</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">11.8</td>
+<td class="gt_row gt_left" headers="a2019 term">earli</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">11.1</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2019 term">network</td>
-<td class="gt_row gt_right" headers="a2019 tfidf">11.3</td>
+<td class="gt_row gt_left" headers="a2019 term">collabor</td>
+<td class="gt_row gt_right" headers="a2019 tfidf">10.9</td>
 </tr>
 <tr class="gt_group_heading_row">
 <th class="gt_group_heading" colspan="2" id="a2020" scope="colgroup">2020</th>
 </tr>
 <tr class="gt_row_group_first">
 <td class="gt_row gt_left" headers="a2020 term">topic</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">28.5</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">21.5</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2020 term">event</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">25.9</td>
+<td class="gt_row gt_left" headers="a2020 term">path</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">18.0</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2020 term">evolut</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">17.9</td>
+<td class="gt_row gt_left" headers="a2020 term">altmetr</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">16.4</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="a2020 term">citat</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">15.7</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">15.8</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2020 term">public</td>
-<td class="gt_row gt_right" headers="a2020 tfidf">15.5</td>
+<td class="gt_row gt_left" headers="a2020 term">paper</td>
+<td class="gt_row gt_right" headers="a2020 tfidf">15.6</td>
 </tr>
 <tr class="gt_group_heading_row">
 <th class="gt_group_heading" colspan="2" id="a2021" scope="colgroup">2021</th>
 </tr>
 <tr class="gt_row_group_first">
+<td class="gt_row gt_left" headers="a2021 term">oa</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">27.8</td>
+</tr>
+<tr>
 <td class="gt_row gt_left" headers="a2021 term">book</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">27.9</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2021 term">articl</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">20.9</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2021 term">softwar</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">20.9</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2021 term">retract</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">20.9</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">26.7</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="a2021 term">hold</td>
-<td class="gt_row gt_right" headers="a2021 tfidf">20.9</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">22.9</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2021 term">articl</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">22.6</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2021 term">research</td>
+<td class="gt_row gt_right" headers="a2021 tfidf">21.1</td>
 </tr>
 <tr class="gt_group_heading_row">
 <th class="gt_group_heading" colspan="2" id="a2022" scope="colgroup">2022</th>
 </tr>
 <tr class="gt_row_group_first">
-<td class="gt_row gt_left" headers="a2022 term">univers</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">25.3</td>
+<td class="gt_row gt_left" headers="a2022 term">acknowledg</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">28.3</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2022 term">acknowledg</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">23.7</td>
+<td class="gt_row gt_left" headers="a2022 term">univers</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">28.0</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="a2022 term">perform</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">22.5</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="a2022 term">innov</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">20.0</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">21.8</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2022 term">global</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">18.3</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="a2022 term">collabor</td>
-<td class="gt_row gt_right" headers="a2022 tfidf">17.9</td>
+<td class="gt_row gt_left" headers="a2022 term">fund</td>
+<td class="gt_row gt_right" headers="a2022 tfidf">20.6</td>
 </tr>
 <tr class="gt_group_heading_row">
 <th class="gt_group_heading" colspan="2" id="a2023" scope="colgroup">2023</th>
 </tr>
 <tr class="gt_row_group_first">
-<td class="gt_row gt_left" headers="a2023 term">oa</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">27.5</td>
+<td class="gt_row gt_left" headers="a2023 term">journal</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">24.6</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2023 term">mention</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">25.0</td>
+<td class="gt_row gt_left" headers="a2023 term">male</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">21.6</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2023 term">scientif</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">20.2</td>
+<td class="gt_row gt_left" headers="a2023 term">femal</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">19.0</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2023 term">field</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">20.0</td>
+<td class="gt_row gt_left" headers="a2023 term">author</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">17.7</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="a2023 term">document</td>
-<td class="gt_row gt_right" headers="a2023 tfidf">19.7</td>
+<td class="gt_row gt_left" headers="a2023 term">gender</td>
+<td class="gt_row gt_right" headers="a2023 tfidf">17.2</td>
 </tr>
 </tbody>
 </table></div>

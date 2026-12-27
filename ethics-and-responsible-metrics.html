@@ -323,10 +323,10 @@
 <span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">authors</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Rows: 30
 #&gt; Columns: 4
-#&gt; $ id             &lt;chr&gt; "https://openalex.org/A5041355502", "https://openalex.o…
-#&gt; $ display_name   &lt;chr&gt; "D. Thompson", "Simon Briscoe", "Anita Papić", "Adrián …
-#&gt; $ works_count    &lt;int&gt; 75, 155, 68, 132, 82, 126, 98, 71, 96, 257, 183, 58, 78…
-#&gt; $ cited_by_count &lt;int&gt; 307, 4066, 88, 950, 289, 7296, 3201, 11, 1862, 3315, 6,…</code></pre>
+#&gt; $ id             &lt;chr&gt; "https://openalex.org/A5075371460", "https://openalex.o…
+#&gt; $ display_name   &lt;chr&gt; "Harrisen Scells", "Kunwar Pal Singh", "Pierre‐Philippe…
+#&gt; $ works_count    &lt;int&gt; 96, 69, 116, 51, 57, 65, 58, 183, 58, 61, 187, 108, 67,…
+#&gt; $ cited_by_count &lt;int&gt; 2169, 686, 11197, 488, 3219, 2845, 117, 6, 157, 86, 291…</code></pre>
 </div>
 <div class="section level3" id="fetching-works-and-computing-self-citations" number="3.4.2">
 <h3>
@@ -869,89 +869,102 @@
 <div class="inline-table"><table class="gt_table" data-quarto-bootstrap="false" data-quarto-disable-processing="false">
 <thead>
 <tr class="gt_heading">
-<td class="gt_heading gt_title gt_font_normal" colspan="5" style="">Self-citation rates among sampled scientometrics authors</td>
+<td class="gt_heading gt_title gt_font_normal" colspan="7" style="">Self-citation rates among sampled scientometrics authors</td>
 </tr>
 <tr class="gt_heading">
-<td class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" colspan="5" style="">Based on references in up to 50 recent works per author</td>
+<td class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" colspan="7" style="">Based on references in up to 50 recent works per author</td>
 </tr>
 <tr class="gt_col_headings">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" colspan="1" id="author_name" rowspan="1" scope="col">Author</th>
 <th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="n_works" rowspan="1" scope="col">Works sampled</th>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="total_citations" rowspan="1" scope="col">total_citations</th>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="self_citations" rowspan="1" scope="col">self_citations</th>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="self_cite_rate" rowspan="1" scope="col">Self-citation rate</th>
 <th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="total_references" rowspan="1" scope="col">Total references</th>
 <th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="self_references" rowspan="1" scope="col">Self-references</th>
-<th class="gt_col_heading gt_columns_bottom_border gt_right" colspan="1" id="self_cite_rate" rowspan="1" scope="col">Self-citation rate</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr>
-<td class="gt_row gt_left" headers="author_name">Daniel W. Hook</td>
-<td class="gt_row gt_right" headers="n_works">45</td>
-<td class="gt_row gt_right" headers="total_references">938</td>
-<td class="gt_row gt_right" headers="self_references">34</td>
-<td class="gt_row gt_right" headers="self_cite_rate">3.6%</td>
+<td class="gt_row gt_left" headers="author_name">Peter Keenan</td>
+<td class="gt_row gt_right" headers="n_works">23</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+<td class="gt_row gt_right" headers="self_cite_rate">2.5%</td>
+<td class="gt_row gt_right" headers="total_references">876</td>
+<td class="gt_row gt_right" headers="self_references">22</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="author_name">Kim Holmberg</td>
-<td class="gt_row gt_right" headers="n_works">33</td>
-<td class="gt_row gt_right" headers="total_references">691</td>
-<td class="gt_row gt_right" headers="self_references">14</td>
+<td class="gt_row gt_right" headers="n_works">32</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 <td class="gt_row gt_right" headers="self_cite_rate">2.0%</td>
+<td class="gt_row gt_right" headers="total_references">690</td>
+<td class="gt_row gt_right" headers="self_references">14</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Lars Willighagen</td>
+<td class="gt_row gt_left" headers="author_name">Karina Valdivia Delgado</td>
 <td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">155</td>
-<td class="gt_row gt_right" headers="self_references">3</td>
-<td class="gt_row gt_right" headers="self_cite_rate">1.9%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+<td class="gt_row gt_right" headers="self_cite_rate">1.1%</td>
+<td class="gt_row gt_right" headers="total_references">913</td>
+<td class="gt_row gt_right" headers="self_references">10</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Carmen Pérez Esparrells</td>
-<td class="gt_row gt_right" headers="n_works">23</td>
-<td class="gt_row gt_right" headers="total_references">480</td>
-<td class="gt_row gt_right" headers="self_references">8</td>
-<td class="gt_row gt_right" headers="self_cite_rate">1.7%</td>
+<td class="gt_row gt_left" headers="author_name">Cristóbal Urbano</td>
+<td class="gt_row gt_right" headers="n_works">42</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+<td class="gt_row gt_right" headers="self_cite_rate">1.0%</td>
+<td class="gt_row gt_right" headers="total_references">730</td>
+<td class="gt_row gt_right" headers="self_references">7</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Taha Hussein Musa</td>
+<td class="gt_row gt_left" headers="author_name">Letícia Regina Morello Sartori</td>
+<td class="gt_row gt_right" headers="n_works">43</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+<td class="gt_row gt_right" headers="self_cite_rate">0.8%</td>
+<td class="gt_row gt_right" headers="total_references">1092</td>
+<td class="gt_row gt_right" headers="self_references">9</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="author_name">Sami F Shaban</td>
+<td class="gt_row gt_right" headers="n_works">35</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+<td class="gt_row gt_right" headers="self_cite_rate">0.6%</td>
+<td class="gt_row gt_right" headers="total_references">770</td>
+<td class="gt_row gt_right" headers="self_references">5</td>
+</tr>
+<tr>
+<td class="gt_row gt_left" headers="author_name">Şükran Dertli</td>
 <td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">2012</td>
-<td class="gt_row gt_right" headers="self_references">25</td>
-<td class="gt_row gt_right" headers="self_cite_rate">1.2%</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+<td class="gt_row gt_right" headers="self_cite_rate">0.6%</td>
+<td class="gt_row gt_right" headers="total_references">1175</td>
+<td class="gt_row gt_right" headers="self_references">7</td>
 </tr>
 <tr>
-<td class="gt_row gt_left" headers="author_name">Ian McNay</td>
-<td class="gt_row gt_right" headers="n_works">8</td>
-<td class="gt_row gt_right" headers="total_references">225</td>
-<td class="gt_row gt_right" headers="self_references">1</td>
-<td class="gt_row gt_right" headers="self_cite_rate">0.4%</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="author_name">Adrián Alejandro Vitón-Castillo</td>
-<td class="gt_row gt_right" headers="n_works">50</td>
-<td class="gt_row gt_right" headers="total_references">1196</td>
-<td class="gt_row gt_right" headers="self_references">3</td>
-<td class="gt_row gt_right" headers="self_cite_rate">0.3%</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="author_name">Ángeles Franco-López</td>
-<td class="gt_row gt_right" headers="n_works">23</td>
-<td class="gt_row gt_right" headers="total_references">43</td>
-<td class="gt_row gt_right" headers="self_references">0</td>
+<td class="gt_row gt_left" headers="author_name">Alma P. Swan</td>
+<td class="gt_row gt_right" headers="n_works">2</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
 <td class="gt_row gt_right" headers="self_cite_rate">0.0%</td>
+<td class="gt_row gt_right" headers="total_references">10</td>
+<td class="gt_row gt_right" headers="self_references">0</td>
 </tr>
 <tr>
 <td class="gt_row gt_left" headers="author_name">OA.Works</td>
 <td class="gt_row gt_right" headers="n_works">50</td>
+<td class="gt_row gt_right" headers="total_citations">NA</td>
+<td class="gt_row gt_right" headers="self_citations">NA</td>
+<td class="gt_row gt_right" headers="self_cite_rate">0.0%</td>
 <td class="gt_row gt_right" headers="total_references">50</td>
 <td class="gt_row gt_right" headers="self_references">0</td>
-<td class="gt_row gt_right" headers="self_cite_rate">0.0%</td>
-</tr>
-<tr>
-<td class="gt_row gt_left" headers="author_name">Daniel J. Simons</td>
-<td class="gt_row gt_right" headers="n_works">32</td>
-<td class="gt_row gt_right" headers="total_references">32</td>
-<td class="gt_row gt_right" headers="self_references">0</td>
-<td class="gt_row gt_right" headers="self_cite_rate">0.0%</td>
 </tr>
 </tbody>
 </table></div>

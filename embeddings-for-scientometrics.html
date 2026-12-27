@@ -257,7 +257,7 @@
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Documents for embedding: {nrow(text_df)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Documents for embedding: 100</code></pre>
+<pre><code>#&gt; Documents for embedding: 105</code></pre>
 </div>
 <div class="section level3" id="training-word2vec-embeddings" number="24.4.2">
 <h3>
@@ -273,7 +273,7 @@
 <span>                  type <span class="op">=</span> <span class="st">"skip-gram"</span>, threads <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Vocabulary size: {nrow(as.matrix(model))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Vocabulary size: 1312</code></pre>
+<pre><code>#&gt; Vocabulary size: 1357</code></pre>
 <div class="sourceCode" id="cb374"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="st">"citation"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">nn</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model</span>, newdata <span class="op">=</span> <span class="st">"citation"</span>, type <span class="op">=</span> <span class="st">"nearest"</span>, top_n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
@@ -282,17 +282,17 @@
 <span><span class="op">}</span></span></code></pre></div>
 <pre><code>#&gt; Nearest neighbours of 'citation':
 #&gt; $citation
-#&gt;       term1       term2 similarity rank
-#&gt; 1  citation  percentile      0.714    1
-#&gt; 2  citation     discuss      0.686    2
-#&gt; 3  citation       title      0.685    3
-#&gt; 4  citation         hcp      0.681    4
-#&gt; 5  citation  equivalent      0.675    5
-#&gt; 6  citation    criteria      0.674    6
-#&gt; 7  citation exploration      0.669    7
-#&gt; 8  citation         cpr      0.668    8
-#&gt; 9  citation   promising      0.667    9
-#&gt; 10 citation        here      0.665   10</code></pre>
+#&gt;       term1         term2 similarity rank
+#&gt; 1  citation        counts      0.697    1
+#&gt; 2  citation     introduce      0.678    2
+#&gt; 3  citation         ratio      0.678    3
+#&gt; 4  citation      purposes      0.668    4
+#&gt; 5  citation    percentile      0.667    5
+#&gt; 6  citation   exploration      0.664    6
+#&gt; 7  citation  measurements      0.663    7
+#&gt; 8  citation         eight      0.663    8
+#&gt; 9  citation heterogeneous      0.651    9
+#&gt; 10 citation      estimate      0.648   10</code></pre>
 </div>
 <div class="section level3" id="computing-document-embeddings-via-mean-pooling" number="24.4.3">
 <h3>
@@ -320,7 +320,7 @@ acronyms when matching them to the learned word vectors.</p>
 <span><span class="va">text_df_valid</span> <span class="op">&lt;-</span> <span class="va">text_df</span><span class="op">[</span><span class="va">valid</span>, <span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Valid document embeddings: {nrow(embed_mat)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Valid document embeddings: 100</code></pre>
+<pre><code>#&gt; Valid document embeddings: 105</code></pre>
 </div>
 <div class="section level3" id="dimensionality-reduction-with-umap" number="24.4.4">
 <h3>
@@ -360,7 +360,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <span><span class="va">top_similar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">sims</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Query: {text_df_valid$title[query_idx]}\n\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Query: Entity linking systems for literature reviews</code></pre>
+<pre><code>#&gt; Query: Towards a Triple Helix based efficiency index of innovation systems</code></pre>
 <div class="sourceCode" id="cb382"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Most similar documents:\n"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>#&gt; Most similar documents:</code></pre>
@@ -368,7 +368,7 @@ Figure 24.1: UMAP projection of document embeddings, coloured by publication yea
 <code class="sourceCode R"><span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">top_similar</span>, \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"  [{round(sims[i], 3)}] {text_df_valid$title[i]}\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; [0.91] ABCal: a Python package for author bias computation and scientometric plotting for reviews and meta-analyses[0.896] Mapping the technology evolution path: a novel model for dynamic topic detection and tracking[0.894] Linking the dimensions of policy-related research on obesity: a hybrid mapping with multicluster topics and interdisciplinarity maps[0.894] The rivalry between Bernini and Borromini from a scientometric perspective[0.891] Thirty years of research into hate speech: topics of interest and their evolution</code></pre>
+<pre><code>#&gt; [0.917] Combining reference point based composite indicators with data envelopment analysis: application to the assessment of universities[0.897] A novel methodology to disambiguate organization names: an application to EU Framework Programmes data[0.883] What motivates ‘free’ revealing? Measuring outbound non-pecuniary openness, innovation types and expectations of future profit growth[0.876] Measuring academic entities’ impact by content-based citation analysis in a heterogeneous academic network[0.873] Academic social networks metrics: an effective indicator for university performance?</code></pre>
 </div>
 <div class="section level3" id="embedding-clusters-vs.-citation-impact" number="24.4.6">
 <h3>

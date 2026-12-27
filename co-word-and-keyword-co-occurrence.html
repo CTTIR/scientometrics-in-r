@@ -264,7 +264,7 @@
 <pre><code>#&gt; Total keyword occurrences: 1500</code></pre>
 <div class="sourceCode" id="cb258"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Unique keywords: {n_distinct(keywords$keyword)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Unique keywords: 144</code></pre>
+<pre><code>#&gt; Unique keywords: 145</code></pre>
 <div class="sourceCode" id="cb260"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kw_counts</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -309,7 +309,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
 <span>  <span class="fu"><a href="https://r.igraph.org/reference/simplify.html">simplify</a></span><span class="op">(</span>edge.attr.comb <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Keyword network: {vcount(g_kw)} nodes, {ecount(g_kw)} edges\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Keyword network: 28 nodes, 61 edges</code></pre>
+<pre><code>#&gt; Keyword network: 33 nodes, 66 edges</code></pre>
 </div>
 <div class="section level3" id="community-detection-for-topical-clusters" number="17.4.3">
 <h3>
@@ -324,10 +324,10 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
 <span><span class="fu"><a href="https://r.igraph.org/reference/V.html">V</a></span><span class="op">(</span><span class="va">g_kw</span><span class="op">)</span><span class="op">$</span><span class="va">community</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">as.factor</a></span><span class="op">(</span><span class="fu"><a href="https://r.igraph.org/reference/communities.html">membership</a></span><span class="op">(</span><span class="va">communities</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Communities: {length(unique(membership(communities)))}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Communities: 5</code></pre>
+<pre><code>#&gt; Communities: 4</code></pre>
 <div class="sourceCode" id="cb265"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html">glue</a></span><span class="op">(</span><span class="st">"Modularity: {round(modularity(g_kw, membership(communities)), 3)}\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>#&gt; Modularity: 0.046</code></pre>
+<pre><code>#&gt; Modularity: 0.053</code></pre>
 <div class="sourceCode" id="cb267"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">community_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>  keyword <span class="op">=</span> <span class="fu"><a href="https://r.igraph.org/reference/V.html">V</a></span><span class="op">(</span><span class="va">g_kw</span><span class="op">)</span><span class="op">$</span><span class="va">name</span>,</span>
@@ -340,23 +340,23 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
 <span>            n_keywords <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">community_summary</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://gt.rstudio.com/reference/gt.html">gt</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div id="zeicghgywh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zeicghgywh table {
+<div id="onzpngtgof" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#onzpngtgof table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zeicghgywh thead, #zeicghgywh tbody, #zeicghgywh tfoot, #zeicghgywh tr, #zeicghgywh td, #zeicghgywh th {
+#onzpngtgof thead, #onzpngtgof tbody, #onzpngtgof tfoot, #onzpngtgof tr, #onzpngtgof td, #onzpngtgof th {
   border-style: none;
 }
 
-#zeicghgywh p {
+#onzpngtgof p {
   margin: 0;
   padding: 0;
 }
 
-#zeicghgywh .gt_table {
+#onzpngtgof .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -382,12 +382,12 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-left-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_caption {
+#onzpngtgof .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zeicghgywh .gt_title {
+#onzpngtgof .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -399,7 +399,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-bottom-width: 0;
 }
 
-#zeicghgywh .gt_subtitle {
+#onzpngtgof .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -411,7 +411,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-top-width: 0;
 }
 
-#zeicghgywh .gt_heading {
+#onzpngtgof .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -423,13 +423,13 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-right-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_bottom_border {
+#onzpngtgof .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_col_headings {
+#onzpngtgof .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -444,7 +444,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-right-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_col_heading {
+#onzpngtgof .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -464,7 +464,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   overflow-x: hidden;
 }
 
-#zeicghgywh .gt_column_spanner_outer {
+#onzpngtgof .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -476,15 +476,15 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   padding-right: 4px;
 }
 
-#zeicghgywh .gt_column_spanner_outer:first-child {
+#onzpngtgof .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zeicghgywh .gt_column_spanner_outer:last-child {
+#onzpngtgof .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zeicghgywh .gt_column_spanner {
+#onzpngtgof .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -496,11 +496,11 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   width: 100%;
 }
 
-#zeicghgywh .gt_spanner_row {
+#onzpngtgof .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zeicghgywh .gt_group_heading {
+#onzpngtgof .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -526,7 +526,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   text-align: left;
 }
 
-#zeicghgywh .gt_empty_group_heading {
+#onzpngtgof .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -541,15 +541,15 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   vertical-align: middle;
 }
 
-#zeicghgywh .gt_from_md > :first-child {
+#onzpngtgof .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zeicghgywh .gt_from_md > :last-child {
+#onzpngtgof .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zeicghgywh .gt_row {
+#onzpngtgof .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -568,7 +568,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   overflow-x: hidden;
 }
 
-#zeicghgywh .gt_stub {
+#onzpngtgof .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -581,7 +581,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   padding-right: 5px;
 }
 
-#zeicghgywh .gt_stub_row_group {
+#onzpngtgof .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -595,15 +595,15 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   vertical-align: top;
 }
 
-#zeicghgywh .gt_row_group_first td {
+#onzpngtgof .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zeicghgywh .gt_row_group_first th {
+#onzpngtgof .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zeicghgywh .gt_summary_row {
+#onzpngtgof .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -613,16 +613,16 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   padding-right: 5px;
 }
 
-#zeicghgywh .gt_first_summary_row {
+#onzpngtgof .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_first_summary_row.thick {
+#onzpngtgof .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zeicghgywh .gt_last_summary_row {
+#onzpngtgof .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -632,7 +632,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-bottom-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_grand_summary_row {
+#onzpngtgof .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -642,7 +642,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   padding-right: 5px;
 }
 
-#zeicghgywh .gt_first_grand_summary_row {
+#onzpngtgof .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -652,7 +652,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-top-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_last_grand_summary_row_top {
+#onzpngtgof .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -662,11 +662,11 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-bottom-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_striped {
+#onzpngtgof .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zeicghgywh .gt_table_body {
+#onzpngtgof .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -675,7 +675,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-bottom-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_footnotes {
+#onzpngtgof .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -689,7 +689,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-right-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_footnote {
+#onzpngtgof .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -698,7 +698,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   padding-right: 5px;
 }
 
-#zeicghgywh .gt_sourcenotes {
+#onzpngtgof .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -712,7 +712,7 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   border-right-color: #D3D3D3;
 }
 
-#zeicghgywh .gt_sourcenote {
+#onzpngtgof .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -720,72 +720,72 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
   padding-right: 5px;
 }
 
-#zeicghgywh .gt_left {
+#onzpngtgof .gt_left {
   text-align: left;
 }
 
-#zeicghgywh .gt_center {
+#onzpngtgof .gt_center {
   text-align: center;
 }
 
-#zeicghgywh .gt_right {
+#onzpngtgof .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zeicghgywh .gt_font_normal {
+#onzpngtgof .gt_font_normal {
   font-weight: normal;
 }
 
-#zeicghgywh .gt_font_bold {
+#onzpngtgof .gt_font_bold {
   font-weight: bold;
 }
 
-#zeicghgywh .gt_font_italic {
+#onzpngtgof .gt_font_italic {
   font-style: italic;
 }
 
-#zeicghgywh .gt_super {
+#onzpngtgof .gt_super {
   font-size: 65%;
 }
 
-#zeicghgywh .gt_footnote_marks {
+#onzpngtgof .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zeicghgywh .gt_asterisk {
+#onzpngtgof .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zeicghgywh .gt_indent_1 {
+#onzpngtgof .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zeicghgywh .gt_indent_2 {
+#onzpngtgof .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zeicghgywh .gt_indent_3 {
+#onzpngtgof .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zeicghgywh .gt_indent_4 {
+#onzpngtgof .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zeicghgywh .gt_indent_5 {
+#onzpngtgof .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zeicghgywh .katex-display {
+#onzpngtgof .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zeicghgywh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#onzpngtgof div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -803,8 +803,8 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
 </tr>
 <tr>
 <td class="gt_row gt_center" headers="community">2</td>
-<td class="gt_row gt_left" headers="top_keywords">computational and text analysis methods, topic modeling</td>
-<td class="gt_row gt_right" headers="n_keywords">2</td>
+<td class="gt_row gt_left" headers="top_keywords">academic writing and publishing, discourse analysis in language studies, topic modeling, advanced text analysis techniques</td>
+<td class="gt_row gt_right" headers="n_keywords">4</td>
 </tr>
 <tr>
 <td class="gt_row gt_center" headers="community">3</td>
@@ -813,13 +813,8 @@ Figure 17.1: Top 20 most frequent assigned topics used as terms in the Scientome
 </tr>
 <tr>
 <td class="gt_row gt_center" headers="community">4</td>
-<td class="gt_row gt_left" headers="top_keywords">intellectual property and patents, innovation and knowledge management, economic and technological innovation, firm innovation and growth</td>
+<td class="gt_row gt_left" headers="top_keywords">intellectual property and patents, innovation and knowledge management, firm innovation and growth, technology assessment and management</td>
 <td class="gt_row gt_right" headers="n_keywords">4</td>
-</tr>
-<tr>
-<td class="gt_row gt_center" headers="community">5</td>
-<td class="gt_row gt_left" headers="top_keywords">recommender systems and techniques, information retrieval and search behavior</td>
-<td class="gt_row gt_right" headers="n_keywords">2</td>
 </tr>
 </tbody>
 </table></div>
